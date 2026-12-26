@@ -538,7 +538,7 @@ function showTakes() {
       row.children[1].textContent = t.name + " ";
       const small = document.createElement("small");
       small.textContent =
-        t.part +
+        partLabel(t.part) +
         " · " +
         percent(t.speed) +
         " de la vitesse · " +

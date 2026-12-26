@@ -5,7 +5,7 @@ test("a personal build adds selected tabs without duplicates", () => {
   const songs = catalog([...examples, ...collect(["tests", "examples"])]);
   assert.deepEqual(
     songs.map((s) => s.name),
-    ["Glass Circuit", "Low Orbit", "Copper Rain", "Fault Lines", "Jeux interdits", "Bourrée en mi mineur", "Greensleeves", "Relay"],
+    ["Glass Circuit", "Low Orbit", "Copper Rain", "Fault Lines", "Jeux interdits", "Bourrée en mi mineur", "Greensleeves", "Blues 12 mesures en Mi", "House of the Rising Sun", "Étude rock en power chords", "Lágrima", "Malagueña", "Canon en ré", "Prélude en do", "Scarborough Fair", "Amazing Grace", "Ode à la joie", "Relay"],
   );
   assert.equal(songs[1].tracks[0][2].length, 7);
   assert.equal(songs[1].tracks[1][2].length, 5);

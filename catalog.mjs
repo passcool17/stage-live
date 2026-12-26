@@ -15,6 +15,16 @@ export const examples = [
   "examples/Jeux interdits.txt",
   "examples/Bourree en mi mineur.txt",
   "examples/Greensleeves.txt",
+  "examples/Blues 12 mesures en Mi.txt",
+  "examples/House of the Rising Sun.txt",
+  "examples/Etude rock en power chords.txt",
+  "examples/Lagrima.txt",
+  "examples/Malaguena.txt",
+  "examples/Canon en re.txt",
+  "examples/Prelude en do.txt",
+  "examples/Scarborough Fair.txt",
+  "examples/Amazing Grace.txt",
+  "examples/Ode a la joie.txt",
 ]);
 
 export function collect(inputs) {
