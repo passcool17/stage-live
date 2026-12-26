@@ -78,7 +78,7 @@ function placeParts() {
   else $("angleBtn").before($("views"));
   $(layout ? "views" : "viewTools").prepend($("focus"));
   fitWords();
-  if (!layout) $("tuneHead").append($("tuneKind"), $("pitchToggle"), $("tuneRef"));
+  if (!layout) $("tuneHead").append($("tuneKind"), $("pitchToggle"));
   tuneKey = "";
 }
 const foldLine = $("fold");
@@ -115,7 +115,11 @@ function fitLine(line) {
   const words = (line.lastElementChild ?? line).lastChild,
     wide = () => line.clientWidth / line.scrollWidth,
     high = () => line.clientHeight / line.scrollHeight;
-  for (const extra of [/ \([^)]*\)/g, /(?<=[↓↑])\s(?:down|up)\b/g, /, about .*? mm \w+/])
+  for (const extra of [
+    / \([^)]*\)/g,
+    /(?<=[↓↑])\s(?:down|up)\b/g,
+    /, about .*? mm \w+/,
+  ])
     if (Math.min(wide(), high()) < 0.85 && words?.data)
       words.data = words.data.replace(extra, "");
   if (wide() < 1)
@@ -153,7 +157,12 @@ const menuItems = () => [
     : []),
   ["mic", "Seulement ma partie", () => $("solo").click(), solo],
   ["look", "Apparence sobre", () => $("skin").click(), skinned],
-  ["sound", "Couper le son", () => $("mute").click(), $("mute").ariaPressed === "true"],
+  [
+    "sound",
+    "Couper le son",
+    () => $("mute").click(),
+    $("mute").ariaPressed === "true",
+  ],
   // Wide enough to be a phone that unfolds
   ...(matchMedia("(pointer: coarse)").matches &&
   Math.min(innerWidth, innerHeight) > 540 &&

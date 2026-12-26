@@ -1482,7 +1482,6 @@
   white-space: normal;
 }
 
-
 /* QA fixes: tuning sheet toolbar, exercise title, touch targets */
 #phraseList > .field {
   display: grid;
@@ -1499,15 +1498,11 @@
   font-size: 16px;
   text-overflow: clip;
 }
-#phraseList #tuneRef {
+#phraseList #pitchToggle {
   grid-column: 2;
   grid-row: 1;
-}
-#phraseList #pitchToggle {
-  grid-column: 1 / -1;
-  grid-row: 2;
   display: flex;
-  gap: 8px;
+  gap: 0;
 }
 #phraseList #pitchToggle button {
   flex: 1;
@@ -1542,4 +1537,26 @@
   #openScore {
     min-height: 44px;
   }
+}
+
+/* Reference pitch badge in the song row of a small screen */
+#tuneChip {
+  max-width: none;
+  gap: 5px;
+  padding: 0 6px 0 9px;
+}
+#tuneChip #pitchNow {
+  padding: 2px 6px;
+  font-size: 13px;
+}
+/* Room for the pitch badge: the fork icon steps aside on a small screen */
+[data-layout] #tuneChip {
+  max-width: none;
+}
+[data-layout] #tuneChip .ico {
+  display: none;
+}
+[data-layout] #tuneChip span {
+  overflow: visible;
+  text-overflow: clip;
 }

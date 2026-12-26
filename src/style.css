@@ -2493,3 +2493,96 @@ dialog textarea {
 #pitchToggle button[aria-pressed="true"] {
   outline: 2px solid currentColor;
 }
+
+/* The reference pitch, always in sight beside the tuning */
+#tuneChip {
+  max-width: none;
+  gap: 6px;
+}
+#pitchNow {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 13px/1.3 var(--cond);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #fff8f0;
+  background: #c2410c;
+  box-shadow: inset 0 0 0 1px #9a3412;
+}
+[data-skin="clean"] #pitchNow {
+  color: #1a0e05;
+  background: #ff9a52;
+  box-shadow: none;
+}
+
+/* One segmented choice of reference pitch: 432 Hz or 440 Hz */
+#pitchToggle {
+  display: inline-flex;
+  flex: none;
+  gap: 0;
+  padding: 3px;
+  border-radius: 11px;
+  background: #00000038;
+  box-shadow: inset 0 0 0 1px #ffffff24;
+}
+#pitchToggle button {
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  font: 700 17px/1 var(--cond);
+  white-space: nowrap;
+  color: #d9cfc3;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+}
+#pitchToggle button[aria-pressed="true"] {
+  color: #fff;
+  background: #e86a17;
+  box-shadow:
+    inset 0 1px 0 #ffb27a,
+    0 1px 3px #0006;
+  outline: none;
+}
+#pitchToggle button:focus-visible {
+  outline: 2px solid #ffb55a;
+  outline-offset: 2px;
+}
+/* The pitch choice lent to the tuning list on a desk */
+#phraseList > #pitchToggle {
+  display: flex;
+  margin: 2px 0 10px;
+}
+#phraseList > #pitchToggle button {
+  flex: 1;
+}
+#pitchToggle {
+  background: #00000059;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+@media (hover: hover) {
+  #pitchToggle button:hover,
+  .dark #phraseList #pitchToggle button:hover,
+  [data-skin="clean"] #pitchToggle button:hover {
+    color: #fff;
+    background: #ffffff1a;
+    filter: none;
+  }
+  #pitchToggle button[aria-pressed="true"]:hover,
+  .dark #phraseList #pitchToggle button[aria-pressed="true"]:hover,
+  [data-skin="clean"] #pitchToggle button[aria-pressed="true"]:hover {
+    color: #fff;
+    background: #e86a17;
+    filter: brightness(1.06);
+  }
+}
+#pitchToggle button[aria-pressed="true"],
+#pitchToggle button[aria-pressed="true"]:active {
+  color: #fff;
+  background: #e86a17;
+}

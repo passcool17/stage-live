@@ -5,7 +5,6 @@ let tuneKind = "electric",
   tuneFrom = usual(6), // how the guitar was tuned when you started
   tuneBack = "", // the view you came from
   tuneA = clamp(+keep("tuneA") || 432, 430, 450),
-
   tuner = new Tuner(tuneTo),
   tuneHeard = null, // the last reading that went in
   tuneShown = null, // what the dial shows: { i, cents, turning, live }
@@ -162,9 +161,20 @@ function tuneListen() {
 
 /* The strings as keys, thickest first */
 const pegLetter = (i, tune = tuneTo) => letter(tune[i], inFlats(tune));
-const SOLFEGE = { C: "Do", D: "Ré", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+const SOLFEGE = {
+  C: "Do",
+  D: "Ré",
+  E: "Mi",
+  F: "Fa",
+  G: "Sol",
+  A: "La",
+  B: "Si",
+};
 const solfege = (name) =>
-  name.replace(/[A-G]/, (n) => SOLFEGE[n]).replace("♯", " dièse").replace("♭", " bémol");
+  name
+    .replace(/[A-G]/, (n) => SOLFEGE[n])
+    .replace("♯", " dièse")
+    .replace("♭", " bémol");
 function listStrings() {
   const n = tuneTo.length;
   $("pegs").replaceChildren(
@@ -199,9 +209,13 @@ function tuneWords() {
     name = (i) => "corde " + (n - i) + ", " + pegLetter(i),
     ends = (i) =>
       i === 0 ? ", la plus grave" : i === n - 1 ? ", la plus aiguë" : "";
-  if (tuneNote) return ["Voici la " + name(tuneNote.i) + ". Accorde-la pareil.", "wait"];
+  if (tuneNote)
+    return ["Voici la " + name(tuneNote.i) + ". Accorde-la pareil.", "wait"];
   if (!ears.on)
-    return ["Active ton entrée, ou touche une corde pour entendre sa note.", "wait"];
+    return [
+      "Active ton entrée, ou touche une corde pour entendre sa note.",
+      "wait",
+    ];
   const s = tuneShown,
     live = s && tuneHeard && tuneHeard.time - (s.at ?? 0) < 2.5;
   if (s?.live) s.at = tuneHeard.time;
@@ -232,7 +246,9 @@ function tuneWords() {
       name(s.i)[0].toUpperCase() +
         name(s.i).slice(1) +
         " est accordée." +
-        (tuner.only < 0 && !tuner.done[next] ? " Maintenant la " + name(next) + "." : ""),
+        (tuner.only < 0 && !tuner.done[next]
+          ? " Maintenant la " + name(next) + "."
+          : ""),
       "good",
     ];
   if (done && todo.length && todo.every((c) => tuner.done[c.i]))
@@ -652,6 +668,10 @@ function leaveTuner() {
 }
 
 /* The list of tunings */
+$("phrases").addEventListener("close", () => {
+  if (!layout && $("pitchToggle").parentElement !== $("tuneHead"))
+    $("tuneHead").append($("pitchToggle"));
+});
 function openTunings() {
   $("phrasesTitle").textContent = "Choisir un accordage";
   listTunings();
@@ -678,8 +698,11 @@ function listTunings() {
     // Small screens leave no room for these two on the page.
     const kinds = document.createElement("div");
     kinds.className = "field";
-    kinds.append($("tuneKind"), $("pitchToggle"), $("tuneRef"));
+    kinds.append($("tuneKind"), $("pitchToggle"));
     list.append(kinds);
+  } else {
+    // On a desk the pitch sits in the tuner head; lend it to the list.
+    list.append($("pitchToggle"));
   }
   // What this song asks for, part by part
   const asked = new Map();
@@ -695,7 +718,9 @@ function listTunings() {
       list.append(
         row(
           wants(p),
-          tuneTitle(wants(p), p[4]) + " · " + parts.slice(0, 3).map(partLabel).join(", "),
+          tuneTitle(wants(p), p[4]) +
+            " · " +
+            parts.slice(0, 3).map(partLabel).join(", "),
           spell(wants(p)),
           guitarOf(p),
         ),
@@ -718,21 +743,19 @@ $("tuneKind").onchange = (e) => {
   if ($("phrases").open) listTunings();
   e.target.blur();
 };
-for (let hz = 430; hz <= 450; hz++)
-  $("tuneRef").add(new Option("A = " + hz + " Hz", hz));
 function applyConcert(hz) {
   tuneA = clamp(+hz || 432, 430, 450);
   setConcertA(tuneA);
   keep("tuneA", tuneA);
-  $("tuneRef").value = tuneA;
+  $("pitchNow").textContent = tuneA + " Hz";
+  $("tuneChip").setAttribute(
+    "aria-label",
+    "Accordage, diapason " + tuneA + " Hz",
+  );
   $("pitch432").setAttribute("aria-pressed", tuneA === 432 ? "true" : "false");
   $("pitch440").setAttribute("aria-pressed", tuneA === 440 ? "true" : "false");
   tuneKey = "";
 }
-$("tuneRef").onchange = (e) => {
-  applyConcert(e.target.value);
-  e.target.blur();
-};
 $("pitch432").onclick = () => applyConcert(432);
 $("pitch440").onclick = () => applyConcert(440);
 applyConcert(tuneA);
@@ -746,7 +769,7 @@ function tuneChip() {
   const need = wants(part),
     have = tunedNow(guitarOf(part), need.length),
     off = need.join() !== have.join();
-  chip.lastElementChild.textContent = tuneTitle(need, part[4]);
+  chip.querySelector("span").textContent = tuneTitle(need, part[4]);
   chip.classList.toggle("off", off);
   chip.title = off
     ? changeWords(have, need) + ". Clique pour accorder ( T )"

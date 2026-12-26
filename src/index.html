@@ -17,6 +17,51 @@
     />
     <link rel="icon" type="image/svg+xml" href="/*ICON*/" />
     <title>Stage Live</title>
+    <meta
+      name="description"
+      content="Lecteur de tablatures Guitar Pro et texte en 3D, en français et hors ligne. Diapason 432 Hz par défaut, accordeur et 17 morceaux inclus."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta
+      property="og:title"
+      content="Stage Live — Tablatures de guitare en 3D (432 Hz)"
+    />
+    <meta
+      property="og:description"
+      content="Lecteur de tablatures Guitar Pro et texte en 3D, en français et hors ligne. Diapason 432 Hz par défaut, accordeur et 17 morceaux inclus."
+    />
+    <meta
+      property="og:url"
+      content="https://passcool17.github.io/stage-live/"
+    />
+    <meta
+      property="og:image"
+      content="https://passcool17.github.io/stage-live/og-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Stage Live — Tablatures de guitare en 3D en français"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Stage Live — Tablatures de guitare en 3D (432 Hz)"
+    />
+    <meta
+      name="twitter:description"
+      content="Lecteur de tablatures Guitar Pro et texte en 3D, en français et hors ligne. Diapason 432 Hz par défaut, accordeur et 17 morceaux inclus."
+    />
+    <meta
+      name="twitter:image"
+      content="https://passcool17.github.io/stage-live/og-card.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Stage Live — Tablatures de guitare en 3D en français"
+    />
     <script>
       // Before anything shows: how the page is laid out, and the look you chose
       {
@@ -232,7 +277,10 @@
               <i class="screw"></i>
               <strong id="brand">STAGE<i>/</i>LIVE</strong>
               <nav id="decks" aria-label="Vues">
-                <button data-to="practice" title="Le manche et la tablature ( 1 )">
+                <button
+                  data-to="practice"
+                  title="Le manche et la tablature ( 1 )"
+                >
                   <svg class="ico"><use href="#i-practice" /></svg>Pratique
                 </button>
                 <button
@@ -255,7 +303,11 @@
                 </button>
               </nav>
               <div id="tops">
-                <button id="songsBtn" title="Morceaux ( O )" aria-label="Morceaux">
+                <button
+                  id="songsBtn"
+                  title="Morceaux ( O )"
+                  aria-label="Morceaux"
+                >
                   <svg class="ico"><use href="#i-songs" /></svg>
                 </button>
                 <button
@@ -321,7 +373,8 @@
                   Solo
                 </button>
                 <button id="tuneChip" aria-label="Accordage">
-                  <svg class="ico"><use href="#i-fork" /></svg><span></span>
+                  <svg class="ico"><use href="#i-fork" /></svg><span></span
+                  ><b id="pitchNow">432 Hz</b>
                 </button>
               </div>
               <div id="phraseNav">
@@ -337,7 +390,8 @@
                   title="Choisir une phrase ( P )"
                   aria-haspopup="dialog"
                 >
-                  <b id="phraseNo">TOUT</b><span id="phraseName">Morceau entier</span
+                  <b id="phraseNo">TOUT</b
+                  ><span id="phraseName">Morceau entier</span
                   ><svg class="ico"><use href="#i-down" /></svg>
                 </button>
                 <button
@@ -359,7 +413,11 @@
                 ></canvas>
                 <canvas id="guide" aria-hidden="true"></canvas>
                 <div id="drillBar" data-in="training">
-                  <div class="segments" role="group" aria-label="Quoi travailler">
+                  <div
+                    class="segments"
+                    role="group"
+                    aria-label="Quoi travailler"
+                  >
                     <button data-drill="bend" class="on">Bend</button>
                     <button data-drill="vibrato">Vibrato</button>
                     <button data-drill="tune">Accordeur</button>
@@ -367,8 +425,7 @@
                 </div>
                 <div id="stageKeys">
                   <p id="dots">
-                    <span class="live">Joué</span
-                    ><span class="held">Tenu</span
+                    <span class="live">Joué</span><span class="held">Tenu</span
                     ><span class="next">Suivant</span>
                   </p>
                   <button
@@ -377,7 +434,9 @@
                   >
                     <svg class="ico"><use href="#i-flip" /></svg>Inverser
                   </button>
-                  <button id="whole" title="Afficher toutes les frettes">Tout le manche</button>
+                  <button id="whole" title="Afficher toutes les frettes">
+                    Tout le manche
+                  </button>
                 </div>
                 <div id="views">
                   <div class="row">
@@ -434,7 +493,10 @@
                       title="Voir chaque bout de doigt dans un trait rapide"
                     >
                       Trait rapide</button
-                    ><button id="focusChord" title="Voir chaque doigt d’un accord">
+                    ><button
+                      id="focusChord"
+                      title="Voir chaque doigt d’un accord"
+                    >
                       Accord
                     </button>
                   </div>
@@ -530,10 +592,13 @@
                     <option value="bass">Basse</option>
                   </select>
                   <span id="pitchToggle" role="group" aria-label="Diapason">
-                    <button type="button" id="pitch432" aria-pressed="true">432 Hz</button>
-                    <button type="button" id="pitch440" aria-pressed="false">440 Hz</button>
+                    <button type="button" id="pitch432" aria-pressed="true">
+                      432 Hz
+                    </button>
+                    <button type="button" id="pitch440" aria-pressed="false">
+                      440 Hz
+                    </button>
                   </span>
-                  <select id="tuneRef" aria-label="Diapason"></select>
                 </div>
                 <div id="pegs" role="group" aria-label="Cordes"></div>
                 <p id="tuneSays" role="status"></p>
@@ -594,7 +659,11 @@
                   <button id="zoomOut" aria-label="Voir plus" title="Voir plus">
                     −
                   </button>
-                  <button id="zoomIn" aria-label="Voir moins" title="Voir moins">
+                  <button
+                    id="zoomIn"
+                    aria-label="Voir moins"
+                    title="Voir moins"
+                  >
                     +
                   </button>
                 </div>
@@ -646,12 +715,7 @@
               <div id="desk" data-in="practice player"></div>
               <div id="keys">
                 <i class="screw"></i>
-                <div
-                  id="ab"
-                  data-in="takes"
-                  role="group"
-                  aria-label="Écouter"
-                >
+                <div id="ab" data-in="takes" role="group" aria-label="Écouter">
                   <b>A</b>
                   <button
                     id="abSwitch"
@@ -698,7 +762,8 @@
                   Corde auto
                 </button>
                 <button id="tuneBack" title="Revenir et jouer">
-                  <span>Retour au morceau</span><span class="brief">Terminé</span>
+                  <span>Retour au morceau</span
+                  ><span class="brief">Terminé</span>
                 </button>
                 <button
                   id="record"
@@ -711,7 +776,8 @@
                   aria-pressed="false"
                   title="Répéter cette phrase ( L )"
                 >
-                  <svg class="ico"><use href="#i-loop" /></svg><span>Boucle</span>
+                  <svg class="ico"><use href="#i-loop" /></svg
+                  ><span>Boucle</span>
                 </button>
                 <i class="rule"></i>
                 <label class="knob" title="Vitesse"
@@ -726,11 +792,19 @@
                     aria-label="Vitesse"
                 /></label>
                 <div class="trio">
-                  <button id="slower" aria-label="Plus lent" title="Plus lent ( - )">
+                  <button
+                    id="slower"
+                    aria-label="Plus lent"
+                    title="Plus lent ( - )"
+                  >
                     −
                   </button>
                   <output id="speedText" for="speed">100%</output>
-                  <button id="faster" aria-label="Plus vite" title="Plus vite ( = )">
+                  <button
+                    id="faster"
+                    aria-label="Plus vite"
+                    title="Plus vite ( = )"
+                  >
                     +
                   </button>
                 </div>
@@ -815,9 +889,15 @@
                 <h2>Boucle et tempo</h2>
                 <div class="row">
                   <select id="riffs" aria-label="Apprendre un riff"></select
-                  ><button id="loopA" title="Commencer la boucle à cette mesure ( [ )">
+                  ><button
+                    id="loopA"
+                    title="Commencer la boucle à cette mesure ( [ )"
+                  >
                     Boucle d’ici</button
-                  ><button id="loopB" title="Terminer la boucle à cette mesure ( ] )">
+                  ><button
+                    id="loopB"
+                    title="Terminer la boucle à cette mesure ( ] )"
+                  >
                     Boucle jusqu’ici</button
                   ><button
                     id="ramp"
@@ -859,7 +939,8 @@
               <div id="notePanel" hidden>
                 <div class="split">
                   <b>Labo de notes</b
-                  ><small>Choisis une note sur la tablature ou avance avec ← →</small
+                  ><small
+                    >Choisis une note sur la tablature ou avance avec ← →</small
                   ><button id="noteDone">Terminé</button>
                 </div>
                 <div id="noteTools" class="row">
@@ -880,14 +961,18 @@
                 <button id="pinch" class="on">Pinch</button
                 ><button id="vib">Vibrato</button
                 ><small
-                  >Maintiens un pad et glisse vers le haut pour un bend, vers le bas pour plonger. Les touches A à J
-                  et les flèches marchent aussi.</small
+                  >Maintiens un pad et glisse vers le haut pour un bend, vers le
+                  bas pour plonger. Les touches A à J et les flèches marchent
+                  aussi.</small
                 >
               </div>
               <div id="drill" hidden>
                 <h2>Batterie</h2>
                 <div class="row">
-                  <select id="fills" aria-label="Trouver des passages de batterie"></select>
+                  <select
+                    id="fills"
+                    aria-label="Trouver des passages de batterie"
+                  ></select>
                   <div id="stems" class="row"></div>
                 </div>
               </div>
@@ -978,12 +1063,19 @@
           Importer une tablature
         </button>
         <button id="pasteTab">Coller une tablature</button>
-        <button id="forget" title="Retirer ce morceau de ta bibliothèque" hidden>
+        <button
+          id="forget"
+          title="Retirer ce morceau de ta bibliothèque"
+          hidden
+        >
           Retirer
         </button>
         <button id="agent" type="button">Utiliser avec une IA</button>
       </div>
-      <small id="formats">Formats acceptés : Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et tablature texte (.txt, .tab).</small>
+      <small id="formats"
+        >Formats acceptés : Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et
+        tablature texte (.txt, .tab).</small
+      >
       <small id="status"></small>
     </dialog>
     <dialog id="phrases" class="dark" aria-labelledby="phrasesTitle">
@@ -1008,12 +1100,7 @@
         </div>
         <div class="field">
           <span>Canal</span>
-          <div
-            class="segments"
-            id="inputLane"
-            role="group"
-            aria-label="Canal"
-          >
+          <div class="segments" id="inputLane" role="group" aria-label="Canal">
             <button data-lane="-1">Auto</button><button data-lane="0">1</button
             ><button data-lane="1">2</button>
           </div>
@@ -1062,8 +1149,8 @@
       <form method="dialog"><button class="shut">Fermer</button></form>
       <h2 id="handoffTitle">Confier Stage à ton agent</h2>
       <p>
-        Copie ceci dans ton agent de programmation. Il peut construire le lecteur et ajouter un
-        dossier de tablatures de ton choix.
+        Copie ceci dans ton agent de programmation. Il peut construire le
+        lecteur et ajouter un dossier de tablatures de ton choix.
       </p>
       <textarea
         rows="6"
@@ -1108,13 +1195,13 @@ E|-----------------|-----------------|</textarea>
       <p id="description"></p>
       <h3>Cinq vues</h3>
       <p>
-        <b>Pratique</b> montre le manche et la tablature. Le bouton orange choisit
-        une phrase et Boucle la répète. Le chiffre dans chaque point est le doigt
-        à utiliser : les points orange sonnent maintenant, les bruns restent
-        posés avec le reste de l’accord, et les points creux viennent ensuite.
-        <b>Exercices</b> travaille un bend ou un vibrato à la fois face à un
-        cadran de hauteur, et contient un accordeur. <b>Guitariste</b> est le
-        guitariste 3D, avec des gros plans de la main gauche, du médiator, du
+        <b>Pratique</b> montre le manche et la tablature. Le bouton orange
+        choisit une phrase et Boucle la répète. Le chiffre dans chaque point est
+        le doigt à utiliser : les points orange sonnent maintenant, les bruns
+        restent posés avec le reste de l’accord, et les points creux viennent
+        ensuite. <b>Exercices</b> travaille un bend ou un vibrato à la fois face
+        à un cadran de hauteur, et contient un accordeur. <b>Guitariste</b> est
+        le guitariste 3D, avec des gros plans de la main gauche, du médiator, du
         pouce et du groupe. <b>Studio</b> règle l’ampli. <b>Prises</b> garde ce
         que tu enregistres.
       </p>
@@ -1133,19 +1220,19 @@ E|-----------------|-----------------|</textarea>
         moitié plié sur la table, ou s’ouvrir comme un livre : tu lis alors sur
         une moitié et tu appuies sur l’autre. Si la page ne le remarque pas
         toute seule, choisis <b>À moitié plié</b> derrière les trois points et
-        glisse la ligne sur la pliure. Depuis une adresse web, <b>Partager</b>
-        puis <b>Ajouter à l’écran d’accueil</b> l’ouvrent en plein écran, même
-        sans réseau.
+        glisse la ligne sur la pliure. Depuis une adresse web,
+        <b>Partager</b> puis <b>Ajouter à l’écran d’accueil</b> l’ouvrent en
+        plein écran, même sans réseau.
       </p>
       <h3>Accordage</h3>
       <p>
         Le diapason à côté de la partie montre l’accordage qu’il faut. Il
         devient orange quand ta guitare a été accordée autrement la dernière
-        fois. Appuie dessus pour ouvrir l’accordeur sur exactement cet
-        accordage : il trouve la corde que tu pinces et montre dans quel sens
-        tourner quelle mécanique. Touche une corde pour entendre comment elle
-        doit sonner. Il marche pour l’électrique, l’acoustique et la basse, avec
-        une liste d’autres accordages.
+        fois. Appuie dessus pour ouvrir l’accordeur sur exactement cet accordage
+        : il trouve la corde que tu pinces et montre dans quel sens tourner
+        quelle mécanique. Touche une corde pour entendre comment elle doit
+        sonner. Il marche pour l’électrique, l’acoustique et la basse, avec une
+        liste d’autres accordages.
       </p>
       <h3>Ta guitare</h3>
       <p>
@@ -1159,16 +1246,16 @@ E|-----------------|-----------------|</textarea>
         Le sélecteur au-dessus de la tablature décide de ce que fait la page
         pendant que tu joues. <b>Attends-moi</b> retient la tablature à chaque
         note jusqu’à ce que tu l’aies jouée, et dit ce qui n’allait pas : quelle
-        frette, quelle corde, de combien un bend était à côté. <b>Joue avec</b>
-        te laisse ta partie et colore chaque note : vert quand elle était juste,
-        jaune quand elle était en avance ou en retard, rouge quand elle a été
-        manquée. <b>Entraîneur</b> boucle une phrase après l’autre, plus vite chaque
-        fois que tu la réussis, plus lentement quand ça ne marche pas encore,
-        sans toucher la souris. La ligne sous la barre de position et les
-        voyants de la liste des phrases montrent ce que tu sais déjà jouer. Les
-        notes seules sont reconnues le plus sûrement. Dans les accords, les
-        cordes qui ne font que doubler une autre ne peuvent pas être
-        distinguées.
+        frette, quelle corde, de combien un bend était à côté.
+        <b>Joue avec</b> te laisse ta partie et colore chaque note : vert quand
+        elle était juste, jaune quand elle était en avance ou en retard, rouge
+        quand elle a été manquée. <b>Entraîneur</b> boucle une phrase après
+        l’autre, plus vite chaque fois que tu la réussis, plus lentement quand
+        ça ne marche pas encore, sans toucher la souris. La ligne sous la barre
+        de position et les voyants de la liste des phrases montrent ce que tu
+        sais déjà jouer. Les notes seules sont reconnues le plus sûrement. Dans
+        les accords, les cordes qui ne font que doubler une autre ne peuvent pas
+        être distinguées.
       </p>
       <h3>Enregistrement et scores</h3>
       <p>
@@ -1192,13 +1279,15 @@ E|-----------------|-----------------|</textarea>
       </p>
       <h3>Raccourcis</h3>
       <p id="shortcuts">
-        <kbd>Espace</kbd> lecture <kbd>←</kbd> <kbd>→</kbd> passer d’une note à l’autre
-        <kbd>,</kbd> <kbd>.</kbd> changer de phrase <kbd>L</kbd> boucle <kbd>-</kbd>
-        <kbd>=</kbd> vitesse <kbd>W</kbd> attends-moi <kbd>A</kbd> joue avec
-        <kbd>C</kbd> coach <kbd>R</kbd> enregistrer <kbd>M</kbd> clic
-        <kbd>T</kbd> accordeur <kbd>1</kbd> à <kbd>5</kbd> vues <kbd>O</kbd> morceaux
-        <kbd>P</kbd> phrases <kbd>F</kbd> main en gros plan <kbd>N</kbd> carte du manche
-        <kbd>D</kbd> apparence <kbd>[</kbd> <kbd>]</kbd> boucle depuis ou jusqu’à cette mesure
+        <kbd>Espace</kbd> lecture <kbd>←</kbd> <kbd>→</kbd> passer d’une note à
+        l’autre <kbd>,</kbd> <kbd>.</kbd> changer de phrase <kbd>L</kbd> boucle
+        <kbd>-</kbd> <kbd>=</kbd> vitesse <kbd>W</kbd> attends-moi
+        <kbd>A</kbd> joue avec <kbd>C</kbd> coach <kbd>R</kbd> enregistrer
+        <kbd>M</kbd> clic <kbd>T</kbd> accordeur <kbd>1</kbd> à
+        <kbd>5</kbd> vues <kbd>O</kbd> morceaux <kbd>P</kbd> phrases
+        <kbd>F</kbd> main en gros plan <kbd>N</kbd> carte du manche
+        <kbd>D</kbd> apparence <kbd>[</kbd> <kbd>]</kbd> boucle depuis ou
+        jusqu’à cette mesure
       </p>
       <h3>Détails</h3>
       <p>

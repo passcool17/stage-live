@@ -25,13 +25,18 @@ const page = process.argv[2] || "dist/Stage-Live.html",
       '<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">' +
       '<script>isSecureContext&&navigator.serviceWorker?.register("sw.js").catch(()=>{})</script></head>',
   ),
-  mark = createHash("sha256").update(html).update(manifest).digest("hex"),
+  card = readFileSync("assets/og-card.png"),
+  mark = createHash("sha256")
+    .update(html)
+    .update(manifest)
+    .update(card)
+    .digest("hex"),
   // Kept whole on the device. A new build replaces it the next time it opens.
   // It asks for its files by an address of its own, or a browser or a host
   // that keeps answers for a while would hand it the page of the last build.
   worker = `const kept="stage-live-${mark.slice(0, 12)}"
 const keep=async(name)=>{const answer=await fetch(name+"?"+kept,{cache:"reload"});if(!answer.ok)throw Error(name+" "+answer.status);await(await caches.open(kept)).put(name,answer)}
-addEventListener("install",(e)=>e.waitUntil(Promise.all(${JSON.stringify(["./", "app.webmanifest", ...icons])}.map(keep)).then(()=>skipWaiting())))
+addEventListener("install",(e)=>e.waitUntil(Promise.all(${JSON.stringify(["./", "app.webmanifest", "og-card.png", ...icons])}.map(keep)).then(()=>skipWaiting())))
 addEventListener("activate",(e)=>e.waitUntil(caches.keys().then((all)=>Promise.all(all.filter((n)=>n.startsWith("stage-live-")&&n!==kept).map((n)=>caches.delete(n)))).then(()=>clients.claim())))
 addEventListener("fetch",(e)=>{if(e.request.method==="GET")e.respondWith(caches.match(e.request.mode==="navigate"?"./":e.request).then((hit)=>hit||fetch(e.request)))})
 `;
@@ -40,4 +45,5 @@ writeFileSync(out + "index.html", html);
 writeFileSync(out + "app.webmanifest", manifest);
 writeFileSync(out + "sw.js", worker);
 for (const n of icons) copyFileSync("assets/icon/" + n, out + n);
+writeFileSync(out + "og-card.png", card);
 console.log(`Built ${out} from ${page}. Put it on any https address.`);
