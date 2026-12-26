@@ -48,7 +48,7 @@ function listDrills() {
   drillList = [...found.values()].sort((a, b) => b.times - a.times);
   for (const d of drillList) {
     d.name = d.top ? bendWord(d.top) : "Vibrato";
-    d.where = openLetter(d.e[2]) + " string, fret " + fret(d.e[3]);
+    d.where = "corde de " + openLetter(d.e[2]) + ", frette " + fret(d.e[3]);
   }
 }
 function pickDrill(i) {
@@ -103,14 +103,14 @@ for (const b of $("drillBar").querySelectorAll("button"))
   };
 const drillTitle = () =>
   tuning()
-    ? ["TUNE", tuneTitle(tuneTo)]
+    ? ["ACCORD", tuneTitle(tuneTo)]
     : drill
       ? [twoDigits(drillAt[drillMode] + 1), drill.name + " · " + drill.where]
       : [
           "––",
           drillMode === "bend"
-            ? "No bends in this part"
-            : "No vibrato in this part",
+            ? "Pas de bends dans cette partie"
+            : "Pas de vibrato dans cette partie",
         ];
 function stepDrill(way) {
   if (tuning()) return stepString(way);
@@ -118,7 +118,7 @@ function stepDrill(way) {
 }
 function openDrills() {
   if (tuning()) return openTunings();
-  $("phrasesTitle").textContent = "Choose a drill";
+  $("phrasesTitle").textContent = "Choisir un exercice";
   $("phraseList").replaceChildren(
     ...drillList.map((d, i) =>
       phraseRow(
@@ -139,9 +139,9 @@ function playDrill(rec = false) {
   if (drillRun) return stopDrill();
   if (!drill)
     return notifyImport(
-      "This part has nothing to drill here. Pick another part, or open the built-in bend workout.",
+      "Cette partie n’a rien à travailler ici. Choisis une autre partie, ou ouvre l’exercice de bends intégré.",
       false,
-      ["Bend workout", bendWorkout],
+      ["Exercice de bends", bendWorkout],
     );
   audio();
   silence();
@@ -153,7 +153,7 @@ function playDrill(rec = false) {
   if (rec) {
     taping = { blocks: [], drill: true };
     document.body.dataset.rec = "";
-    $("record").lastElementChild.textContent = "Stop";
+    $("record").lastElementChild.textContent = "Arrêter";
     drillMine = null;
   }
   if (!rec || bandMayPlay()) soundDrill(start);
@@ -208,13 +208,13 @@ function gradeDrill(blocks) {
       mark.wrong &&
       tuningName(part[2]) &&
       !tuningName(part[2].map((m) => m + mark.wrong))
-        ? ["Your guitar is in standard tuning. " + retune()]
+        ? ["Ta guitare est en accordage standard. " + retune()]
         : r.parts[0].tips,
     // Where it settled, in cents above the fretted note
     settled: mark.bend ? mark.bend.got * 100 : (mark.off ?? 0),
   };
   if (!r.heard)
-    return notifyImport("Nothing was heard. Check your microphone or input.");
+    return notifyImport("Rien n’a été entendu. Vérifie ton micro ou ton entrée.");
   drillMine.best = r.score > (bests[drill.key] || 0);
   if (drillMine.best) {
     bests[drill.key] = +r.score.toFixed(3);
@@ -279,18 +279,18 @@ function drillFrame() {
   );
   const best = drill && bests[drill.key];
   $("hint").textContent = !drill
-    ? "Pick another part, or press Play for a workout"
+    ? "Choisis une autre partie, ou appuie sur Lecture pour un exercice"
     : drillRun?.rec
-      ? "Recording…"
+      ? "Enregistrement…"
       : drillMine?.heard
-        ? "Take " +
+        ? "Prise " +
           percent(drillMine.score) +
-          (drillMine.best ? " · new best" : "") +
+          (drillMine.best ? " · nouveau record" : "") +
           " · " +
-          (drillMine.tips.slice(0, 2).join(". ") || "Spot on")
+          (drillMine.tips.slice(0, 2).join(". ") || "Pile poil")
         : best
-          ? "Best " + percent(best)
-          : "Press Play to hear it, then Record to try it";
+          ? "Record " + percent(best)
+          : "Appuie sur Lecture pour l’entendre, puis sur Enregistrer pour l’essayer";
 }
 
 /* The dial */
@@ -692,7 +692,7 @@ function drawGraph() {
   if (deck === "takes")
     return takeGraph(g, { w, h, top, low, left, right, key, curve });
   if (!drill)
-    return say(g, "Nothing to show yet", w / 2, h / 2, "#8f8373", face(18));
+    return say(g, "Rien à montrer pour l’instant", w / 2, h / 2, "#8f8373", face(18));
   const up = Math.max(1, drill.top),
     range = drill.mode === "vibrato" ? [-1, 1] : [-0.35, up + 0.45],
     x = (t) => mix(left, right, t / DRILL),
@@ -707,8 +707,8 @@ function drawGraph() {
     ...[left + 4, 25, "#f1e8db", face(23), "left"],
   );
   if (w > 330) {
-    key(w - 190, "#ff8426", "Target");
-    key(w - 86, "#f4eadc", "You");
+    key(w - 190, "#ff8426", "Cible");
+    key(w - 86, "#f4eadc", "Toi");
   }
   curve(
     Array.from({ length: 241 }, (_, i) => [

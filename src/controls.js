@@ -85,11 +85,11 @@ $("file").onchange = (e) => {
   local.onloadedmetadata = () => {
     $("offset").value =
       local.duration > song.dur / 1000 + song.offset - 1 ? song.offset : 0;
-    $("msg").textContent = " Ready";
+    $("msg").textContent = " Prêt";
     seek(pos);
   };
   local.onerror = () => {
-    $("msg").textContent = " Choose a playable audio file";
+    $("msg").textContent = " Choisis un fichier audio lisible";
     pause();
     url = "";
   };
@@ -98,7 +98,7 @@ local.onended = pause;
 $("offset").onchange = () => seek(pos);
 for (let i = 0; i < 8; i++) {
   let b = document.createElement("button");
-  b.title = "Shift-click to loop from here to another bar";
+  b.title = "Maj + clic pour boucler d’ici à une autre mesure";
   b.onclick = (e) => {
     const i = +b.dataset.index;
     if (e.shiftKey) {
@@ -124,7 +124,7 @@ document.onkeydown = (e) => {
 function display(e) {
   if (k < 2)
     return e[3] < 0
-      ? "Mute"
+      ? "Étouffée"
       : pitch(part[2][e[2]]).slice(0, -1) +
           " " +
           fret(e[3]) +
@@ -203,7 +203,7 @@ function render() {
     $("seek").value = pos;
     $("seek").style.setProperty("--p", (100 * pos) / song.dur + "%");
     $("meter").textContent =
-      k === 4 ? "4 seconds" : Math.round(bpm * speed) + " BPM · " + a + "/" + b;
+      k === 4 ? "4 secondes" : Math.round(bpm * speed) + " BPM · " + a + "/" + b;
     $("jump").selectedIndex = [...$("jump").options].findLastIndex(
       (o) => +o.value <= pos,
     );
@@ -285,12 +285,12 @@ function playerNotes(start, end) {
   } else if (k === 2) {
     let data = part[3],
       n = ix(data, end - 1) - ix(data, start - 1);
-    badge.textContent = "Bar " + (bar + 1) + "  ·  " + n + " hits";
+    badge.textContent = "Mesure " + (bar + 1) + "  ·  " + n + " coups";
     let small = document.createElement("small");
-    small.textContent = iso < 0 ? "Full kit" : groups[iso] + " only";
+    small.textContent = iso < 0 ? "Batterie complète" : groups[iso] + " seulement";
     badge.append(small);
     if (stage.clientWidth > 660) {
-      for (let [idx, label] of ["L", "R", "Feet"].entries()) {
+      for (let [idx, label] of ["L", "R", "Pieds"].entries()) {
         let el = document.createElement("small");
         let hit = active(part).find((o) =>
           idx === 2 ? family[piece(o[2])] === 0 || o[2] === 44 : o.hand === idx,
@@ -307,8 +307,8 @@ function playerNotes(start, end) {
     (current.length
       ? current.slice(0, 3).map(display).join(" · ")
       : pos < part[3][0][0]
-        ? "Enters " + fmt(part[3][0][0])
-        : "Rest");
+        ? "Entre à " + fmt(part[3][0][0])
+        : "Silence");
 }
 const editsKey = "stage.live.edits.1";
 let savedNotes = {},
@@ -346,7 +346,7 @@ function updateNote() {
     base = originals.get(e),
     tune = channels[j][2];
   $("noteValue").textContent =
-    pitch(tune[e[2]] + e[3]) + " · fret " + fret(e[3]) + " · " + e[1] + " ms";
+    pitch(tune[e[2]] + e[3]) + " · frette " + fret(e[3]) + " · " + e[1] + " ms";
   $("noteUndo").disabled = !savedNotes[base.id];
   $("pitchDn").disabled = e[3] <= 0;
   $("pitchUp").disabled = e[3] >= 24;
@@ -368,7 +368,7 @@ function pickNote() {
   for (let [i, { e }] of noteRefs.entries())
     sel.add(
       new Option(
-        "String " +
+        "Corde " +
           (part[2].length - e[2]) +
           " · " +
           noteName(part[2][e[2]], inFlats(part[2])),
@@ -516,12 +516,12 @@ function bandScore() {
       pen.fillStyle = lit ? "#ede7da" : "#929599";
       pen.fillText(
         !lit
-          ? "Muted"
+          ? "Étouffé"
           : recent.length
             ? type === 2
               ? drumName(recent[0][2])
               : type === 4
-                ? "Pulse"
+                ? "Pulsation"
                 : pitch(
                     type < 2
                       ? notes[recent[0][2]] + Math.max(0, recent[0][3])
@@ -606,7 +606,7 @@ function resetTap() {
   tapLast = null;
   tapTime = -1;
   points = attempted = combo = 0;
-  $("tapStat").textContent = "Tap each note with T or the pad";
+  $("tapStat").textContent = "Tape chaque note avec T ou le pad";
 }
 function setTap(on) {
   tapMode = on;
@@ -651,12 +651,12 @@ function hitTap() {
     points += Math.abs(diff) <= 52 ? 100 : 60;
   } else combo = 0;
   let result = !ok
-    ? "Miss"
+    ? "Raté"
     : Math.abs(diff) <= 52
-      ? "Tight"
-      : Math.abs(Math.round(diff)) + " ms " + (diff < 0 ? "early" : "late");
+      ? "Pile"
+      : Math.abs(Math.round(diff)) + " ms " + (diff < 0 ? "en avance" : "en retard");
   $("tapStat").textContent =
-    result + " · " + points + " pts · " + combo + " in a row";
+    result + " · " + points + " pts · " + combo + " de suite";
   $("tapPad").style.background = ok ? "#8ff0d6" : "#ff9a78";
   tapTime = performance.now();
 }

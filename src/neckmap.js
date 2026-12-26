@@ -50,7 +50,7 @@ neckBox.onclick = () => {
 // Frets shrink towards the body, gently enough that the top ones stay readable.
 const neckAt = (f) => f * (1 - f * 0.008);
 const bendName = (semis) =>
-  ({ 0.5: "¼", 1: "½", 2: "full", 3: "1½", 4: "2" })[
+  ({ 0.5: "¼", 1: "½", 2: "1", 3: "1½", 4: "2" })[
     Math.round(semis * 2) / 2
   ] || semis.toFixed(1);
 // The lowest and highest frets the hand needs around now.
@@ -325,7 +325,7 @@ function drawNeck(changed = false) {
   const lead = live.findLast((o) => o.top || o.e[5]?.s > 0) || live.at(-1);
   const tone = (e, up = 0) => pitch(tune[e[2]] + e[3] + up);
   let title = "",
-    under = neckWhole ? "Tap to zoom in" : "Tap for whole neck";
+    under = neckWhole ? "Touche pour zoomer" : "Touche pour tout le manche";
   if (lead && lead.e[3] >= 0) {
     const { e, top: goal } = lead,
       fx = e[5] || {},
@@ -335,15 +335,15 @@ function drawNeck(changed = false) {
         .map((o) => tone(o.e));
     title = goal ? tone(e) + " → " + tone(e, goal) : names.slice(-4).join(" ");
     const pct = goal ? Math.round(clamp(lead.bend / goal, 0, 1.1) * 20) * 5 : 0;
-    if (goal) under = steps(goal).replace(/^an? /, "") + " bend · " + pct + "%";
-    else if (fx.s > 0 && fx.d) under = "Slide to " + fret(e[3] + fx.d);
+    if (goal) under = steps(goal).replace(/^une? /, "") + " bend · " + pct + "%";
+    else if (fx.s > 0 && fx.d) under = "Slide vers " + fret(e[3] + fx.d);
     else if (fx.v) under = "Vibrato";
     else if (fx.a === "tapping") under = "Tap";
     else if (fx.j === "H") under = "Hammer-on";
     else if (fx.j === "P") under = "Pull-off";
     else if (e[4] < 0) under = "Palm mute";
     under = under[0].toUpperCase() + under.slice(1);
-  } else if (lead) title = "Muted";
+  } else if (lead) title = "Étouffé";
   say(title, w / 2, h - 30, "#f1eee5", title.length > 14 ? 13 : 17);
   say(under, w / 2, h - 11, "#a6a9ab", 11);
 }

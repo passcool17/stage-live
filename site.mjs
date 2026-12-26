@@ -14,7 +14,7 @@ const page = process.argv[2] || "dist/Stage-Live.html",
   manifest = JSON.stringify({
     ...{ id: "./", start_url: "./", scope: "./" },
     ...{ name: "Stage Live", short_name: "Stage Live" },
-    description: "Learn guitar songs, riffs and solos from your own tabs.",
+    description: "Apprends des morceaux, des riffs et des solos de guitare à partir de tes tablatures.",
     ...{ display: "standalone", orientation: "any" },
     ...{ background_color: "#e9ddcc", theme_color: "#100f0e" },
     icons: [icon(192), icon(512), icon(512, { purpose: "maskable" })],

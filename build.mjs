@@ -35,6 +35,7 @@ import {HumanStage} from './src/human/stage.js';
 import {findPhrases,splitGroups,nameGroup,attacks,worth,tuningName,bendTop,bendWord} from './src/phrases.mjs';
 import {Tuner,advice,changes,changeWords,inFlats,letter,noteName,spell,tunings,usual} from './src/tuning.mjs';
 import {Listener,trackPitch,halve,pluck,exact} from './src/pitch.mjs';
+import {setConcertA,concertPitch,concertRatio} from './src/concert.mjs';
 import {grade,demoVoices} from './src/grade.mjs';
 import {Ear,Follower,written} from './src/follow.mjs';
 import {CLEAN,dayOf,daysInRow,level,newBook,nextUp,passed,phraseKey,played} from './src/progress.mjs';
@@ -86,7 +87,7 @@ const boot = `(async()=>{
  window.instrumentData=audio.getChannelData(0);window.songsData=JSON.parse(score)
  const tag=document.createElement('script');tag.textContent=code;document.body.appendChild(tag)
  if(document.querySelector('main').inert)throw Error('Player failed to initialize.')
- }catch(error){document.querySelector('#curtain')?.remove();document.querySelector('#name').textContent='Open in a current browser with WebGL 2 and audio enabled.';console.error(error)}
+ }catch(error){document.querySelector('#curtain')?.remove();document.querySelector('#name').textContent='Ouvre dans un navigateur récent avec WebGL 2 et le son activé.';console.error(error)}
 })()`;
 const notices = [
   "LICENSE",

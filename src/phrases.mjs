@@ -34,12 +34,12 @@ export const bendTop = (fx) =>
   fx?.b ? Math.max(...fx.b.filter((_, i) => i % 2)) / 2 : 0;
 export const bendWord = (semis) =>
   ({
-    0.5: "Quarter bend",
-    1: "Half bend",
-    1.5: "Three-quarter bend",
-    2: "Full bend",
-    3: "Step-and-a-half bend",
-    4: "Two-step bend",
+    0.5: "Bend d’un quart de ton",
+    1: "Bend d’un demi-ton",
+    1.5: "Bend de trois quarts de ton",
+    2: "Bend d’un ton",
+    3: "Bend d’un ton et demi",
+    4: "Bend de deux tons",
   })[Math.round(semis * 2) / 2] || "Bend";
 
 function facts(list) {
@@ -95,24 +95,20 @@ function facts(list) {
     strings: new Set(real.map((a) => a.top.e[2])).size,
   };
 }
-const th = (n) =>
-  n +
-  (n % 100 > 10 && n % 100 < 14
-    ? "th"
-    : ["th", "st", "nd", "rd"][n % 10] || "th");
+const th = (n) => n + (n === 1 ? "re" : "e");
 const place = (f) =>
   f.high === 0
-    ? "open strings"
+    ? "cordes à vide"
     : f.low <= 2 && f.high <= 5
-      ? "open position"
+      ? "position ouverte"
       : f.high - f.low > 6
-        ? "frets " + f.low + " to " + f.high
+        ? "frettes " + f.low + " à " + f.high
         : th(f.low) + " position";
-const way = (f) => (f.trend > 4 ? "climb" : f.trend < -4 ? "descent" : "");
+const way = (f) => (f.trend > 4 ? "montée" : f.trend < -4 ? "descente" : "");
 
 export function namePhrase(list) {
   const f = facts(list);
-  if (!f.n) return f.dead ? "Muted scratches" : "Rest";
+  if (!f.n) return f.dead ? "Grattés étouffés" : "Silence";
   const most = (n) => n >= f.n * 0.5 && n > 1,
     some = (n) => n >= Math.max(2, f.n * 0.22),
     dir = way(f),
@@ -121,45 +117,45 @@ export function namePhrase(list) {
   if (f.n === 1) {
     const a = f.real[0],
       top = bendTop(a.fx);
-    if (a.notes.length > 1) return "Held chord, " + at;
+    if (a.notes.length > 1) return "Accord tenu, " + at;
     if (top)
       return (
         bendWord(top) +
-        (a.fx.v ? " with vibrato" : "") +
-        " on " +
+        (a.fx.v ? " avec vibrato" : "") +
+        " sur " +
         letter(a.top.midi)
       );
-    return (a.fx.v ? "Vibrato on " : "Held ") + noteName(a.top.midi);
+    return (a.fx.v ? "Vibrato sur " : "Tenu ") + noteName(a.top.midi);
   }
-  if (some(f.taps)) return "Tapping, frets " + f.low + " to " + f.high;
-  if (some(f.slaps)) return "Slap and pop, " + at;
-  if (most(f.trems)) return "Tremolo picking, " + at;
-  if (most(f.harms)) return "Harmonics";
+  if (some(f.taps)) return "Tapping, frettes " + f.low + " à " + f.high;
+  if (some(f.slaps)) return "Slap et pop, " + at;
+  if (most(f.trems)) return "Trémolo au médiator, " + at;
+  if (most(f.harms)) return "Harmoniques";
   if (most(f.chords)) {
-    const kind = f.fifths > f.chords * 0.6 ? "Power chords" : "Chords";
-    if (some(f.mutes)) return kind + " with palm mutes";
-    if (some(f.dead)) return kind + " with muted strums";
+    const kind = f.fifths > f.chords * 0.6 ? "Power chords" : "Accords";
+    if (some(f.mutes)) return kind + " avec palm mutes";
+    if (some(f.dead)) return kind + " avec grattés étouffés";
     return kind + ", " + at;
   }
   if (some(f.chords) && f.chords + f.mutes > f.n * 0.6)
-    return "Chord and palm-mute riff";
-  if (most(f.mutes)) return "Palm-muted riff, " + at;
-  if (some(f.chords)) return "Chords and fills, " + at;
+    return "Riff d’accords et de palm mute";
+  if (most(f.mutes)) return "Riff en palm mute, " + at;
+  if (some(f.chords)) return "Accords et fills, " + at;
   const fast = f.gap < 135,
     bits = [];
   if (f.bends >= 4 || (f.bends > 1 && most(f.bends)))
     bits.push(f.bends + " bends");
-  else if (f.bends && first) bits.push("Opening bend");
-  else if (f.bends) bits.push(f.bends > 1 ? "Two bends" : "Run into a bend");
+  else if (f.bends && first) bits.push("Bend d’ouverture");
+  else if (f.bends) bits.push(f.bends > 1 ? "Deux bends" : "Trait vers un bend");
   if (some(f.pulls) && some(f.hams)) bits.push("legato");
   else if (some(f.pulls)) bits.push("pull-offs");
   else if (some(f.hams)) bits.push("hammer-ons");
   else if (some(f.slides)) bits.push("slides");
-  if (bits.length < 2 && dir) bits.push(fast ? "fast " + dir : dir);
+  if (bits.length < 2 && dir) bits.push(fast ? dir + " rapide" : dir);
   if (bits.length < 2 && f.vibs && !fast) bits.push("vibrato");
   if (!bits.length) {
     bits.push(
-      fast ? "Fast run" : f.strings > 2 ? "String crossings" : "Melody",
+      fast ? "Trait rapide" : f.strings > 2 ? "Changements de corde" : "Mélodie",
     );
     return bits[0] + ", " + at;
   }
@@ -298,8 +294,8 @@ export function findPhrases({ bars, dur }, [, kind, tune, events]) {
         kind < 2
           ? namePhrase(mine)
           : to > from
-            ? "Bars " + (from + 1) + " to " + (to + 1)
-            : "Bar " + (from + 1);
+            ? "Mesures " + (from + 1) + " à " + (to + 1)
+            : "Mesure " + (from + 1);
       const used = names.get(section + name) || 0;
       names.set(section + name, used + 1);
       if (used && kind < 2) name += " (" + (used + 1) + ")";
@@ -366,21 +362,21 @@ export function nameGroup(list) {
   if (f.n === 1) {
     const top = bendTop(a.fx);
     if (a.notes.length > 1)
-      return "Chord on " + letter(Math.min(...a.notes.map((n) => n.midi)));
+      return "Accord sur " + letter(Math.min(...a.notes.map((n) => n.midi)));
     if (top) return bendWord(top);
-    if (a.notes[0].e[5]?.s > 0) return "Slide from " + letter(a.top.midi);
-    return (a.fx.v ? "Vibrato " : "Held ") + noteName(a.top.midi);
+    if (a.notes[0].e[5]?.s > 0) return "Slide depuis " + letter(a.top.midi);
+    return (a.fx.v ? "Vibrato " : "Tenu ") + noteName(a.top.midi);
   }
-  const twin = f.n === 2 ? "Twin " : "";
+  const twin = f.n === 2 ? "Double " : "";
   if (f.chords > f.n / 2) return f.n + " chords";
   if (f.bends > 1) return f.bends + " bends";
-  if (f.pulls > 1) return twin ? "Twin pull-offs" : "Pull-offs";
-  if (f.hams > 1) return twin ? "Twin hammer-ons" : "Hammer-ons";
-  if (f.slides) return "Slide to " + letter(z.top.midi);
-  if (f.trend > 4) return "Climb to " + letter(z.top.midi);
-  if (f.trend < -4) return "Down to " + letter(z.top.midi);
-  if (!f.span) return "Repeated " + letter(a.top.midi);
+  if (f.pulls > 1) return twin ? "Doubles pull-offs" : "Pull-offs";
+  if (f.hams > 1) return twin ? "Doubles hammer-ons" : "Hammer-ons";
+  if (f.slides) return "Slide vers " + letter(z.top.midi);
+  if (f.trend > 4) return "Montée vers " + letter(z.top.midi);
+  if (f.trend < -4) return "Descente vers " + letter(z.top.midi);
+  if (!f.span) return "Répété " + letter(a.top.midi);
   return letter(a.top.midi) === letter(z.top.midi)
-    ? letter(a.top.midi) + " and back"
-    : letter(a.top.midi) + " to " + letter(z.top.midi);
+    ? letter(a.top.midi) + " et retour"
+    : letter(a.top.midi) + " à " + letter(z.top.midi);
 }

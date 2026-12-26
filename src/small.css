@@ -1471,3 +1471,13 @@
     grid-row: view 1 / span 2;
   }
 }
+
+#angles #views button {
+  min-width: 0;
+  height: auto;
+  min-height: 46px;
+  padding: 4px;
+  font-size: 14px;
+  line-height: 1.15;
+  white-space: normal;
+}

@@ -132,10 +132,10 @@ const header = (text, key) =>
     .trim()
     .slice(0, 80);
 
-export function readTab(text, filename = "Text tab") {
-  if (!text.trim()) throw Error("Choose a non-empty tab.");
+export function readTab(text, filename = "Tablature texte") {
+  if (!text.trim()) throw Error("Choisis une tablature non vide.");
   if (text.length > 1048576)
-    throw Error("Choose a text tab smaller than 1 MiB.");
+    throw Error("Choisis une tablature texte de moins de 1 Mio.");
   const lines = text
     .replace(/\r\n?/g, "\n")
     .replace(/\t/g, "    ")
@@ -153,7 +153,7 @@ export function readTab(text, filename = "Text tab") {
     i += Math.max(1, rows.length);
   }
   if (!systems.length)
-    throw Error("No tab found. Expected 4 to 7 lines such as e|--5--7b9--|.");
+    throw Error("Aucune tablature trouvée. Il faut 4 à 7 lignes comme e|--5--7b9--|.");
   const count = systems[0].rows.length;
   const tuned = /tuning\s*[:=]\s*(.+)$/im
     .exec(text)?.[1]
@@ -186,7 +186,7 @@ export function readTab(text, filename = "Text tab") {
 
   for (const { rows, first } of systems) {
     if (rows.length !== count) {
-      warnings.push("Skipped a system with " + rows.length + " strings");
+      warnings.push("Système ignoré avec " + rows.length + " cordes");
       continue;
     }
     const strings = rows.map((r) => readString(r.body, r.at));
@@ -319,10 +319,10 @@ export function readTab(text, filename = "Text tab") {
       }
       clock += barBeats;
       if (bars.length > 4000 || events.length > 150000)
-        throw Error("Score exceeds the import limits.");
+        throw Error("La partition dépasse les limites d’import.");
     }
   }
-  if (!events.length) throw Error("No notes found in this tab.");
+  if (!events.length) throw Error("Aucune note trouvée dans cette tablature.");
   events.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
   // Text gives no durations: a string rings to its next note, up to the bar's end.
   const next = new Map(),
@@ -349,14 +349,14 @@ export function readTab(text, filename = "Text tab") {
     delete e.fx;
     delete e.bar;
   }
-  if (guessed) warnings.push("Rhythm estimated from spacing");
+  if (guessed) warnings.push("Rythme estimé d’après l’espacement");
   const name =
     header(text, "title") ||
     header(text, "song") ||
     filename.replace(/\.(txt|tab)$/i, "");
   return {
-    artist: header(text, "artist") || "My tabs",
-    name: name || "Text tab",
+    artist: header(text, "artist") || "Mes tablatures",
+    name: name || "Tablature texte",
     album: "",
     offset: 0,
     dur: Math.max(100, dur),
@@ -374,7 +374,7 @@ export function readTab(text, filename = "Text tab") {
         ...(capo ? [capo] : []),
       ],
     ],
-    format: "Text tab",
+    format: "Tablature texte",
     warnings,
   };
 }

@@ -97,11 +97,11 @@ test("a flat bend and a wide, slow vibrato are named with their amounts", () => 
     r = grade({ pcm, rate: RATE, groups: group(notes) });
   const [bend, run, vib] = r.parts;
   assert.equal(r.parts.toSorted((a, b) => a.score - b.score)[0], bend);
-  const short = +/Raise the bend by (\d+) cents/.exec(bend.tips[0])[1];
+  const short = +/Monte le bend de (\d+) cents/.exec(bend.tips[0])[1];
   assert(Math.abs(short - 60) < 9, bend.tips[0]);
   assert(run.score > 0.88, "the run was fine: " + run.score);
-  assert(vib.tips.some((t) => /Speed up your vibrato from 3\.[2-6]/.test(t)));
-  assert(vib.tips.some((t) => /Narrow your vibrato from ±(7|8)\d/.test(t)));
+  assert(vib.tips.some((t) => /Accélère ton vibrato de 3\.[2-6]/.test(t)));
+  assert(vib.tips.some((t) => /Réduis ton vibrato de ±(7|8)\d/.test(t)));
 });
 
 test("missed and wrong notes cost marks", () => {
@@ -121,7 +121,7 @@ test("missed and wrong notes cost marks", () => {
   assert.equal(wrong.move, 0);
   const gap = play(notes.filter((_, i) => i !== 2)),
     r = grade({ pcm: gap, rate: RATE, groups: group(notes) });
-  assert(r.parts[1].tips.some((t) => /1 note did not come through/.test(t)));
+  assert(r.parts[1].tips.some((t) => /1 note n’est pas passée/.test(t)));
 });
 
 test("a wrong note is named, also when it is bent", () => {
@@ -133,14 +133,14 @@ test("a wrong note is named, also when it is bent", () => {
         r = grade({ pcm: play(played), rate: RATE, groups: group(notes) });
       return r.parts.flatMap((p) => p.tips);
     };
-  assert(tips(1, 2).includes("You played B4 instead of A4"));
-  assert(tips(0, -3).includes("You played B3 instead of D4"));
+  assert(tips(1, 2).includes("Tu as joué B4 au lieu de A4"));
+  assert(tips(0, -3).includes("Tu as joué B3 au lieu de D4"));
   // The bend is short here, not the note wrong.
   const short = grade({
     ...{ pcm: play(notes, { bend: 0.5 }), rate: RATE },
     groups: group(notes),
   });
-  assert.match(short.parts[0].tips[0], /^Raise the bend by (9|10)\d cents/);
+  assert.match(short.parts[0].tips[0], /^Monte le bend de (9|10)\d cents/);
 });
 
 test("a guitar in another tuning is told so and still scored", () => {
@@ -161,7 +161,7 @@ test("a guitar in another tuning is told so and still scored", () => {
       groups: [{ name: "Bend", notes: one }],
     });
   assert.equal(r.move, 0);
-  assert.deepEqual(r.parts[0].tips, ["You played D♯4 instead of D4"]);
+  assert.deepEqual(r.parts[0].tips, ["Tu as joué D♯4 au lieu de D4"]);
 });
 
 test("power chords are recognised", () => {

@@ -9,8 +9,8 @@ self.onmessage = ({ data: { bytes, name } }) => {
   } catch (e) {
     self.postMessage({
       error:
-        "Could not read this chart. " +
-        String(e.message || "Check the file format.").slice(0, 150),
+        "Impossible de lire cette partition. " +
+        String(e.message || "Vérifie le format du fichier.").slice(0, 150),
     });
   }
 };

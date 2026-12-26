@@ -1,10 +1,10 @@
 // Studio: the amp's knobs and switches, its valves and the level meters.
 const RIG = {
     gain: ["Gain", 0, 100, 35],
-    bass: ["Bass", -12, 12, 0],
-    mid: ["Mid", -12, 12, 0],
-    treble: ["Treble", -12, 12, 0],
-    room: ["Room", 0, 200, 100],
+    bass: ["Graves", -12, 12, 0],
+    mid: ["Médiums", -12, 12, 0],
+    treble: ["Aigus", -12, 12, 0],
+    room: ["Pièce", 0, 200, 100],
     master: ["Master", 0, 140, 100],
   },
   rig = Object.fromEntries(Object.entries(RIG).map(([n, r]) => [n, r[3]])),
@@ -88,7 +88,7 @@ for (const [name, [label, low, high, usual]] of Object.entries(RIG)) {
     input = document.createElement("input");
   title.textContent = label;
   dialKnob.className = "knob";
-  dialKnob.title = label + ". Drag up or down, double-click to reset.";
+  dialKnob.title = label + ". Glisse vers le haut ou le bas, double-clic pour remettre.";
   input.type = "range";
   input.min = low;
   input.max = high;

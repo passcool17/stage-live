@@ -9,7 +9,7 @@ let bookTurn = 0; // how often something was written into the book
 function startCoach() {
   aimCoach(loopRange || rangeOf(phraseList[phraseAt(pos)]));
   coachRound(
-    "Starts at " + percent(tutor.speed) + ". Play when the count ends.",
+    "Départ à " + percent(tutor.speed) + ". Joue quand le décompte finit.",
   );
 }
 // From which speed on? From what was clean last time.
@@ -44,14 +44,14 @@ function coachOn(round) {
   if (!round.heard) return tell(...noSound);
   // Somebody went to another phrase, or paused and went on.
   if (loopRange !== coachRange()) return startCoach();
-  if (round.from > lo + 2) return coachRound("Now from the start.");
+  if (round.from > lo + 2) return coachRound("On reprend du début.");
   if (focus) {
     focus.left--;
     if (share < CLEAN && focus.left)
-      return coachRound(percent(share) + ". This bit once more.");
+      return coachRound(percent(share) + ". Ce passage encore une fois.");
     tutor.focus = null;
     return coachRound(
-      (share < CLEAN ? "" : "That is it! ") + "Back to the whole phrase.",
+      (share < CLEAN ? "" : "C’est ça ! ") + "Retour à la phrase entière.",
     );
   }
   const { speed: pace } = round;
@@ -61,26 +61,26 @@ function coachOn(round) {
     if (pace > 0.99) return nextPhrase(share);
     tutor.speed = Math.min(1, pace + (share < 0.97 ? 0.1 : 0.15));
     return coachRound(
-      percent(share) + ", clean. Up to " + percent(tutor.speed) + ".",
+      percent(share) + ", propre. On monte à " + percent(tutor.speed) + ".",
     );
   }
   if (share < 0.7 && ++tutor.slow > 1 && pace > SLOWEST) {
     tutor.slow = 0;
     tutor.speed = Math.max(SLOWEST, pace - 0.1);
-    return coachRound("Slower for now: " + percent(tutor.speed) + ".");
+    return coachRound("Plus lent pour l’instant : " + percent(tutor.speed) + ".");
   }
   // The same spot twice, while the rest is fine: only that for a moment
   const weak = weakest(round);
   if (weak && weak.name === tutor.weak && share >= 0.6) {
     tutor.weak = "";
     tutor.focus = { range: spotRange(weak), left: 3 };
-    return coachRound("Just this bit for a moment: " + weak.name + ".");
+    return coachRound("Juste ce passage pour un moment : " + weak.name + ".");
   }
   tutor.weak = weak?.name || "";
   coachRound(
     percent(share) +
-      ". Once more." +
-      (weak ? " Watch: " + weak.name + "." : ""),
+      ". Encore une fois." +
+      (weak ? " À surveiller : " + weak.name + "." : ""),
   );
 }
 function nextPhrase(share) {
@@ -89,11 +89,11 @@ function nextPhrase(share) {
     next = i < 0 ? null : phraseList.slice(i + 1).find(hasNotes);
   if (!next)
     return tell(
-      percent(share) + " at full speed. You have got it!",
-      i < 0 ? null : ["Play the whole song", wholeSong],
+      percent(share) + " à vitesse normale. Tu l’as !",
+      i < 0 ? null : ["Jouer le morceau entier", wholeSong],
     );
   aimCoach(rangeOf(next));
-  coachRound("Learned! Next: " + next.name + ", " + percent(tutor.speed) + ".");
+  coachRound("Appris ! Suivant : " + next.name + ", " + percent(tutor.speed) + ".");
 }
 const hasNotes = (p) => groupsOf(p.start - 1, p.end - 1).length > 0;
 async function wholeSong() {
@@ -110,7 +110,7 @@ function showSteps() {
   if (row.hidden) return;
   while (row.children.length < 7) row.append(document.createElement("i"));
   const best = bestOf(tutor.range);
-  row.title = best ? "Clean at " + percent(best) : "Not clean yet";
+  row.title = best ? "Propre à " + percent(best) : "Pas encore propre";
   [...row.children].forEach((el, i) => {
     const step = SLOWEST + i * 0.1;
     el.classList.toggle("done", best > step - 0.05);
@@ -167,10 +167,10 @@ function levelLamp(row, p) {
     lamp = document.createElement("i");
   lamp.dataset.level = level(known);
   lamp.title = !known
-    ? "New"
+    ? "Nouveau"
     : known.best
-      ? "Clean at " + percent(known.best)
-      : "Tried";
+      ? "Propre à " + percent(known.best)
+      : "Essayé";
   row.append(lamp);
 }
 // What to practise next, on top of the list of phrases
@@ -182,10 +182,10 @@ function nextRows() {
   if (k > 1 || !Object.keys(book.phrases).length) return [];
   const title = document.createElement("h3"),
     small = document.createElement("small");
-  title.textContent = "Next up";
+  title.textContent = "À travailler";
   small.textContent = [
-    today && Math.max(1, Math.round(today.seconds / 60)) + " min today",
-    days > 1 && days + " days in a row",
+    today && Math.max(1, Math.round(today.seconds / 60)) + " min aujourd’hui",
+    days > 1 && days + " jours de suite",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -197,12 +197,12 @@ function nextRows() {
       row = phraseRow(
         ...[twoDigits(n + 1), p.name],
         why === "review"
-          ? "Due again"
+          ? "À revoir"
           : why === "new"
-            ? "New"
+            ? "Nouveau"
             : best
-              ? "Clean at " + percent(best)
-              : "Tried",
+              ? "Propre à " + percent(best)
+              : "Essayé",
         ...[false, () => pickPhrase(n)],
       );
     levelLamp(row, p);
@@ -231,7 +231,7 @@ async function testTiming() {
   for (const [i, t] of clicks.entries()) {
     await until(t);
     say(
-      i < 4 ? "Get ready: " + (4 - i) : "Pluck any string with it: " + (i - 3),
+      i < 4 ? "Prépare-toi : " + (4 - i) : "Pince une corde avec le clic : " + (i - 3),
     );
   }
   await until(clicks[11] + 0.6);
@@ -245,15 +245,15 @@ async function testTiming() {
     }),
     usual = midOf(late),
     wide = midOf(late.map((v) => Math.abs(v - usual)));
-  if (late.length < 5) return say("Too few plucks came through. Try again.");
-  if (wide > 0.045) return say("Too uneven to tell. Try again.");
+  if (late.length < 5) return say("Trop peu de notes sont passées. Réessaie.");
+  if (wide > 0.045) return say("Trop irrégulier pour mesurer. Réessaie.");
   learnLateness(usual);
   keep("timed." + ears.name, "on");
   live.lags = [];
   say(
-    "Saved: your notes arrive " +
+    "Enregistré : tes notes arrivent " +
       Math.round(usual * 1000) +
-      " ms after the click.",
+      " ms après le clic.",
   );
 }
 $("timing").onclick = testTiming;

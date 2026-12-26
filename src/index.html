@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -66,7 +66,7 @@
   <body data-deck="practice">
     <!-- On top until the first picture is drawn, so nothing shows half built.
          See curtain in controls.js. -->
-    <div id="curtain" role="status" aria-label="Loading">
+    <div id="curtain" role="status" aria-label="Chargement">
       <strong>STAGE<i>/</i>LIVE</strong>
       <span></span>
     </div>
@@ -231,37 +231,37 @@
             <header>
               <i class="screw"></i>
               <strong id="brand">STAGE<i>/</i>LIVE</strong>
-              <nav id="decks" aria-label="Views">
-                <button data-to="practice" title="The neck and the tab ( 1 )">
-                  <svg class="ico"><use href="#i-practice" /></svg>Practice
+              <nav id="decks" aria-label="Vues">
+                <button data-to="practice" title="Le manche et la tablature ( 1 )">
+                  <svg class="ico"><use href="#i-practice" /></svg>Pratique
                 </button>
                 <button
                   data-to="training"
-                  title="Bends, vibrato and a tuner ( 2 )"
+                  title="Bends, vibrato et accordeur ( 2 )"
                 >
-                  <svg class="ico"><use href="#i-training" /></svg>Training
+                  <svg class="ico"><use href="#i-training" /></svg>Exercices
                 </button>
                 <button
                   data-to="player"
-                  title="Watch the 3D guitarist play it ( 3 )"
+                  title="Regarder le guitariste 3D jouer ( 3 )"
                 >
-                  <svg class="ico"><use href="#i-player" /></svg>Player
+                  <svg class="ico"><use href="#i-player" /></svg>Guitariste
                 </button>
-                <button data-to="studio" title="Amp, tone and room ( 4 )">
+                <button data-to="studio" title="Ampli, son et pièce ( 4 )">
                   <svg class="ico"><use href="#i-studio" /></svg>Studio
                 </button>
-                <button data-to="takes" title="Your recordings ( 5 )">
-                  <svg class="ico"><use href="#i-takes" /></svg>Takes
+                <button data-to="takes" title="Tes enregistrements ( 5 )">
+                  <svg class="ico"><use href="#i-takes" /></svg>Prises
                 </button>
               </nav>
               <div id="tops">
-                <button id="songsBtn" title="Songs ( O )" aria-label="Songs">
+                <button id="songsBtn" title="Morceaux ( O )" aria-label="Morceaux">
                   <svg class="ico"><use href="#i-songs" /></svg>
                 </button>
                 <button
                   id="mic"
-                  title="Your guitar: audio interface or microphone"
-                  aria-label="Guitar input"
+                  title="Ta guitare : interface audio ou micro"
+                  aria-label="Entrée guitare"
                   aria-haspopup="dialog"
                   aria-pressed="false"
                 >
@@ -269,32 +269,32 @@
                 </button>
                 <button
                   id="tilt"
-                  title="Tilt the panel"
-                  aria-label="Tilt the panel"
+                  title="Incliner le panneau"
+                  aria-label="Incliner le panneau"
                   aria-pressed="true"
                 >
                   <svg class="ico"><use href="#i-cube" /></svg>
                 </button>
                 <button
                   id="skin"
-                  title="Look: like hardware, or clean and flat ( D )"
-                  aria-label="Clean look"
+                  title="Apparence : façon machine, ou sobre et plate ( D )"
+                  aria-label="Apparence sobre"
                   aria-pressed="false"
                 >
                   <svg class="ico"><use href="#i-look" /></svg>
                 </button>
                 <button
                   id="mute"
-                  title="Mute"
-                  aria-label="Mute"
+                  title="Couper le son"
+                  aria-label="Couper le son"
                   aria-pressed="false"
                 >
                   <svg class="ico"><use href="#i-sound" /></svg>
                 </button>
                 <button
                   id="more"
-                  title="More"
-                  aria-label="More"
+                  title="Plus"
+                  aria-label="Plus"
                   aria-haspopup="dialog"
                 >
                   <svg class="ico"><use href="#i-more" /></svg>
@@ -307,43 +307,43 @@
             <div id="strip">
               <i class="screw"></i>
               <h1>
-                <button id="titlebox" title="Choose another song ( O )">
-                  <span id="name">Loading instruments…</span
+                <button id="titlebox" title="Choisir un autre morceau ( O )">
+                  <span id="name">Chargement des instruments…</span
                   ><small id="by">Stage Live</small>
                 </button>
               </h1>
               <div id="who">
-                <select id="follow" aria-label="Part"></select>
+                <select id="follow" aria-label="Partie"></select>
                 <button
                   id="solo"
-                  title="Hear only this part, or bring back the band"
+                  title="Écouter seulement cette partie, ou ramener le groupe"
                 >
                   Solo
                 </button>
-                <button id="tuneChip" aria-label="Tuning">
+                <button id="tuneChip" aria-label="Accordage">
                   <svg class="ico"><use href="#i-fork" /></svg><span></span>
                 </button>
               </div>
               <div id="phraseNav">
                 <button
                   id="phrasePrev"
-                  title="Previous phrase ( , )"
-                  aria-label="Previous phrase"
+                  title="Phrase précédente ( , )"
+                  aria-label="Phrase précédente"
                 >
                   <svg class="ico"><use href="#i-prev" /></svg>
                 </button>
                 <button
                   id="phraseBtn"
-                  title="Choose a phrase ( P )"
+                  title="Choisir une phrase ( P )"
                   aria-haspopup="dialog"
                 >
-                  <b id="phraseNo">ALL</b><span id="phraseName">Whole song</span
+                  <b id="phraseNo">TOUT</b><span id="phraseName">Morceau entier</span
                   ><svg class="ico"><use href="#i-down" /></svg>
                 </button>
                 <button
                   id="phraseNext"
-                  title="Next phrase ( . )"
-                  aria-label="Next phrase"
+                  title="Phrase suivante ( . )"
+                  aria-label="Phrase suivante"
                 >
                   <svg class="ico"><use href="#i-next" /></svg>
                 </button>
@@ -355,66 +355,66 @@
                 <canvas
                   id="roll"
                   hidden
-                  aria-label="Band timeline, tap a part to follow it"
+                  aria-label="Frise du groupe, touche une partie pour la suivre"
                 ></canvas>
                 <canvas id="guide" aria-hidden="true"></canvas>
                 <div id="drillBar" data-in="training">
-                  <div class="segments" role="group" aria-label="What to train">
+                  <div class="segments" role="group" aria-label="Quoi travailler">
                     <button data-drill="bend" class="on">Bend</button>
                     <button data-drill="vibrato">Vibrato</button>
-                    <button data-drill="tune">Tuner</button>
+                    <button data-drill="tune">Accordeur</button>
                   </div>
                 </div>
                 <div id="stageKeys">
                   <p id="dots">
-                    <span class="live">Playing</span
-                    ><span class="held">Hold</span
-                    ><span class="next">Next</span>
+                    <span class="live">Joué</span
+                    ><span class="held">Tenu</span
+                    ><span class="next">Suivant</span>
                   </p>
                   <button
                     id="flip"
-                    title="Turn the guitar so its strings run like the tab"
+                    title="Tourner la guitare pour que ses cordes suivent la tablature"
                   >
-                    <svg class="ico"><use href="#i-flip" /></svg>Flip
+                    <svg class="ico"><use href="#i-flip" /></svg>Inverser
                   </button>
-                  <button id="whole" title="Show every fret">Whole neck</button>
+                  <button id="whole" title="Afficher toutes les frettes">Tout le manche</button>
                 </div>
                 <div id="views">
                   <div class="row">
                     <button
                       id="split"
-                      title="The player and a close-up of the hand, side by side"
+                      title="Le guitariste et un gros plan de la main, côte à côte"
                       hidden
                     >
-                      Split</button
-                    ><button id="wide" class="on">Full</button
-                    ><button id="closeup">Frets</button
-                    ><button id="pick">Pick</button
+                      Partagé</button
+                    ><button id="wide" class="on">Entier</button
+                    ><button id="closeup">Frettes</button
+                    ><button id="pick">Médiator</button
                     ><button
                       id="behind"
-                      title="See the thumb and palm from behind"
+                      title="Voir le pouce et la paume par derrière"
                     >
-                      Behind neck</button
-                    ><button id="eyes" title="See what the player sees">
-                      Player's eyes</button
-                    ><button id="band">Band</button>
+                      Derrière le manche</button
+                    ><button id="eyes" title="Voir ce que voit le guitariste">
+                      Vue du guitariste</button
+                    ><button id="band">Groupe</button>
                   </div>
                   <div class="row">
-                    <button id="xray" title="See the strings through the hand">
-                      See-through</button
+                    <button id="xray" title="Voir les cordes à travers la main">
+                      Transparent</button
                     ><button
                       id="look"
                       class="on"
-                      title="Switch between the player and the robot hands"
+                      title="Passer du guitariste aux mains robot"
                     >
-                      Real player</button
-                    ><button id="hands" class="on">Hands</button
-                    ><button id="reset">Reset</button>
+                      Vrai guitariste</button
+                    ><button id="hands" class="on">Mains</button
+                    ><button id="reset">Réinit.</button>
                   </div>
                 </div>
                 <button
                   id="angleBtn"
-                  title="Choose a view"
+                  title="Choisir une vue"
                   aria-haspopup="dialog"
                 >
                   <svg class="ico"><use href="#i-angle" /></svg><span></span
@@ -424,38 +424,38 @@
                   <div id="focus" hidden>
                     <button
                       id="focusHand"
-                      title="Best angle for what is being played ( F )"
+                      title="Meilleur angle pour ce qui est joué ( F )"
                     >
-                      Focus hand</button
-                    ><button id="focusBend" title="See the string being pushed">
+                      Main en gros plan</button
+                    ><button id="focusBend" title="Voir la corde poussée">
                       Bend</button
                     ><button
                       id="focusRun"
-                      title="See every fingertip in a fast run"
+                      title="Voir chaque bout de doigt dans un trait rapide"
                     >
-                      Fast run</button
-                    ><button id="focusChord" title="See each finger of a chord">
+                      Trait rapide</button
+                    ><button id="focusChord" title="Voir chaque doigt d’un accord">
                       Chord
                     </button>
                   </div>
                   <button
                     id="neckToggle"
-                    title="Show or hide the neck map ( N )"
+                    title="Afficher ou masquer la carte du manche ( N )"
                     hidden
                   >
                     <svg class="ico"><use href="#i-neck" /></svg
-                    ><span>Neck map</span>
+                    ><span>Carte du manche</span>
                   </button>
                 </div>
                 <div
                   id="neck"
-                  title="Click to switch between the hand's area and the whole neck"
+                  title="Cliquer pour passer de la zone de la main au manche entier"
                   hidden
                 >
                   <canvas
                     id="neckMap"
                     role="img"
-                    aria-label="Neck map, nut at the top and thickest string on the left"
+                    aria-label="Carte du manche, sillet en haut et corde la plus grave à gauche"
                   ></canvas>
                 </div>
                 <div id="techHand" hidden></div>
@@ -466,7 +466,7 @@
                 <canvas
                   id="dial"
                   role="img"
-                  aria-label="Pitch dial in cents"
+                  aria-label="Cadran de hauteur en cents"
                 ></canvas>
                 <i class="screw"></i><i class="screw"></i><i class="screw"></i
                 ><i class="screw"></i>
@@ -481,9 +481,9 @@
                   id="standby"
                   role="switch"
                   aria-checked="true"
-                  title="Turn the guitar amps on or off"
+                  title="Allumer ou éteindre les amplis de guitare"
                 >
-                  <small>Standby</small><i></i>
+                  <small>Veille</small><i></i>
                 </button>
                 <i class="screw"></i>
               </div>
@@ -497,13 +497,13 @@
                     <svg class="ico"><use href="#i-amp" /></svg>Amp
                   </button>
                   <button data-link="cab" class="on" aria-pressed="true">
-                    <svg class="ico"><use href="#i-cab" /></svg>Cab
+                    <svg class="ico"><use href="#i-cab" /></svg>Baffle
                   </button>
                   <button data-link="delay" class="on" aria-pressed="true">
                     <svg class="ico"><use href="#i-delay" /></svg>Delay
                   </button>
                   <button data-link="room" class="on" aria-pressed="true">
-                    <svg class="ico"><use href="#i-room" /></svg>Reverb
+                    <svg class="ico"><use href="#i-room" /></svg>Réverb
                   </button>
                 </div>
               </div>
@@ -517,7 +517,7 @@
                 <canvas
                   id="graph"
                   role="img"
-                  aria-label="Target pitch and your pitch"
+                  aria-label="Hauteur visée et ta hauteur"
                 ></canvas>
               </div>
               <div id="tunePanel" class="glass" data-in="training">
@@ -525,13 +525,17 @@
                   <b class="lamp" id="tuneName"></b>
                   <span id="tuneWhy"></span>
                   <select id="tuneKind" aria-label="Instrument">
-                    <option value="electric">Electric</option>
-                    <option value="acoustic">Acoustic</option>
-                    <option value="bass">Bass</option>
+                    <option value="electric">Électrique</option>
+                    <option value="acoustic">Acoustique</option>
+                    <option value="bass">Basse</option>
                   </select>
-                  <select id="tuneRef" aria-label="Reference pitch"></select>
+                  <span id="pitchToggle" role="group" aria-label="Diapason">
+                    <button type="button" id="pitch432" aria-pressed="true">432 Hz</button>
+                    <button type="button" id="pitch440" aria-pressed="false">440 Hz</button>
+                  </span>
+                  <select id="tuneRef" aria-label="Diapason"></select>
                 </div>
-                <div id="pegs" role="group" aria-label="Strings"></div>
+                <div id="pegs" role="group" aria-label="Cordes"></div>
                 <p id="tuneSays" role="status"></p>
               </div>
               <div id="screen" class="glass" data-in="practice player">
@@ -541,56 +545,56 @@
                     class="segments"
                     id="liveMode"
                     role="group"
-                    aria-label="Play it yourself"
+                    aria-label="Jouer soi-même"
                   >
                     <button data-live="off" class="on" aria-pressed="true">
-                      Listen
+                      Écouter
                     </button>
                     <button
                       data-live="wait"
                       aria-pressed="false"
-                      title="The tab waits for every note until you have played it ( W )"
+                      title="La tablature attend chaque note jusqu’à ce que tu l’aies jouée ( W )"
                     >
-                      Wait for me
+                      Attends-moi
                     </button>
                     <button
                       data-live="along"
                       aria-pressed="false"
-                      title="Play your part with the band and see what you hit ( A )"
+                      title="Jouer ta partie avec le groupe et voir ce que tu réussis ( A )"
                     >
-                      Play along
+                      Joue avec
                     </button>
                     <button
                       data-live="coach"
                       aria-pressed="false"
-                      title="Loops each phrase and speeds it up as you get it ( C )"
+                      title="Boucle chaque phrase et l’accélère quand tu la réussis ( C )"
                     >
                       Coach
                     </button>
                   </div>
-                  <span class="line guide">Guide</span>
-                  <span class="line mine">Your take</span>
+                  <span class="line guide">Modèle</span>
+                  <span class="line mine">Ta prise</span>
                   <span id="says" role="status"></span>
                   <button
                     id="mutes"
                     class="on"
                     aria-pressed="true"
-                    title="Show muted strikes"
+                    title="Afficher les frappes étouffées"
                   >
-                    × Mutes
+                    × Étouffées
                   </button>
                   <button
                     id="range"
                     class="on"
                     aria-pressed="true"
-                    title="Fit the phrase, or let the tab scroll"
+                    title="Cadrer la phrase, ou laisser défiler la tablature"
                   >
-                    [–] Range
+                    [–] Cadre
                   </button>
-                  <button id="zoomOut" aria-label="Show more" title="Show more">
+                  <button id="zoomOut" aria-label="Voir plus" title="Voir plus">
                     −
                   </button>
-                  <button id="zoomIn" aria-label="Show less" title="Show less">
+                  <button id="zoomIn" aria-label="Voir moins" title="Voir moins">
                     +
                   </button>
                 </div>
@@ -602,30 +606,30 @@
                   <span id="liveStreak"></span>
                   <button id="liveDo" class="hot"></button>
                   <button id="liveHear"></button>
-                  <button id="liveSkip" title="Go on to the next note ( → )">
-                    Skip
+                  <button id="liveSkip" title="Passer à la note suivante ( → )">
+                    Passer
                   </button>
                   <button
                     id="liveEnd"
-                    title="Back to listening"
-                    aria-label="Back to listening"
+                    title="Revenir à l’écoute"
+                    aria-label="Revenir à l’écoute"
                   >
                     ✕
                   </button>
                 </div>
                 <canvas
                   id="tab"
-                  aria-label="Tab of the chosen part. Click a note to go there, drag along the ruler to loop"
+                  aria-label="Tablature de la partie choisie. Clique une note pour y aller, glisse le long de la règle pour boucler"
                 ></canvas>
                 <div id="coach" hidden>
-                  <p><b>Now</b> <span id="nowMove"></span></p>
-                  <p><b>Next</b> <span id="nextMove"></span></p>
+                  <p><b>Maintenant</b> <span id="nowMove"></span></p>
+                  <p><b>Ensuite</b> <span id="nextMove"></span></p>
                 </div>
                 <div id="timeline">
                   <button
                     id="restart"
-                    title="Start over"
-                    aria-label="Start over"
+                    title="Recommencer"
+                    aria-label="Recommencer"
                   >
                     <svg class="ico"><use href="#i-back" /></svg>
                   </button>
@@ -634,9 +638,9 @@
                     type="range"
                     min="0"
                     value="0"
-                    aria-label="Seek"
+                    aria-label="Position"
                   />
-                  <select id="jump" aria-label="Go to a section"></select>
+                  <select id="jump" aria-label="Aller à une section"></select>
                 </div>
               </div>
               <div id="desk" data-in="practice player"></div>
@@ -646,14 +650,14 @@
                   id="ab"
                   data-in="takes"
                   role="group"
-                  aria-label="Listen to"
+                  aria-label="Écouter"
                 >
                   <b>A</b>
                   <button
                     id="abSwitch"
                     role="switch"
                     aria-checked="false"
-                    title="A is the guide, B is your take"
+                    title="A est le modèle, B est ta prise"
                     disabled
                   >
                     <i></i>
@@ -663,15 +667,15 @@
                 <button
                   id="prev"
                   class="small"
-                  title="Previous note ( ← )"
-                  aria-label="Previous note"
+                  title="Note précédente ( ← )"
+                  aria-label="Note précédente"
                 >
                   <svg class="ico"><use href="#i-back" /></svg>
                 </button>
                 <button
                   id="play"
                   class="hot"
-                  aria-label="Loading"
+                  aria-label="Chargement"
                   data-state="wait"
                   disabled
                 >
@@ -681,36 +685,36 @@
                 <button
                   id="next"
                   class="small"
-                  title="Next note ( → )"
-                  aria-label="Next note"
+                  title="Note suivante ( → )"
+                  aria-label="Note suivante"
                 >
                   <svg class="ico"><use href="#i-fwd" /></svg>
                 </button>
                 <button
                   id="tuneAuto"
                   aria-pressed="true"
-                  title="Find the string you pluck by itself"
+                  title="Trouver toute seule la corde que tu pinces"
                 >
-                  Auto string
+                  Corde auto
                 </button>
-                <button id="tuneBack" title="Go back and play">
-                  <span>Back to the song</span><span class="brief">Done</span>
+                <button id="tuneBack" title="Revenir et jouer">
+                  <span>Retour au morceau</span><span class="brief">Terminé</span>
                 </button>
                 <button
                   id="record"
-                  title="Record yourself and get a score ( R )"
+                  title="T’enregistrer et obtenir une note ( R )"
                 >
-                  <i class="dot"></i><span>Record</span>
+                  <i class="dot"></i><span>Enregistrer</span>
                 </button>
                 <button
                   id="loop"
                   aria-pressed="false"
-                  title="Repeat this phrase ( L )"
+                  title="Répéter cette phrase ( L )"
                 >
-                  <svg class="ico"><use href="#i-loop" /></svg><span>Loop</span>
+                  <svg class="ico"><use href="#i-loop" /></svg><span>Boucle</span>
                 </button>
                 <i class="rule"></i>
-                <label class="knob" title="Speed"
+                <label class="knob" title="Vitesse"
                   ><i></i
                   ><input
                     id="speed"
@@ -719,14 +723,14 @@
                     max="1.2"
                     step="0.05"
                     value="1"
-                    aria-label="Speed"
+                    aria-label="Vitesse"
                 /></label>
                 <div class="trio">
-                  <button id="slower" aria-label="Slower" title="Slower ( - )">
+                  <button id="slower" aria-label="Plus lent" title="Plus lent ( - )">
                     −
                   </button>
                   <output id="speedText" for="speed">100%</output>
-                  <button id="faster" aria-label="Faster" title="Faster ( = )">
+                  <button id="faster" aria-label="Plus vite" title="Plus vite ( = )">
                     +
                   </button>
                 </div>
@@ -744,7 +748,7 @@
                     min="0"
                     max="200"
                     value="100"
-                  /><button id="reading" title="Reset level to 100%">
+                  /><button id="reading" title="Remettre le niveau à 100 %">
                     100%
                   </button></span
                 >
@@ -759,12 +763,12 @@
                   aria-controls="tools"
                   aria-expanded="false"
                 >
-                  <svg class="ico"><use href="#i-tools" /></svg>Tools
+                  <svg class="ico"><use href="#i-tools" /></svg>Outils
                 </button>
                 <button
                   id="help"
-                  title="About Stage Live"
-                  aria-label="About Stage Live"
+                  title="À propos de Stage Live"
+                  aria-label="À propos de Stage Live"
                 >
                   <svg class="ico"><use href="#i-help" /></svg>
                 </button>
@@ -773,9 +777,9 @@
           </div>
           <div id="below">
             <section id="scores" class="glass" hidden>
-              <button class="done" data-ends="scoresBtn">Done</button>
+              <button class="done" data-ends="scoresBtn">Terminé</button>
               <div class="split">
-                <h2>Section scores <small id="overall"></small></h2>
+                <h2>Scores par section <small id="overall"></small></h2>
                 <button id="fixIt" class="hot"></button>
               </div>
               <p id="advice"></p>
@@ -783,12 +787,12 @@
             </section>
             <section id="shelfOfTakes" class="glass" data-in="takes">
               <div class="split">
-                <h2>Your takes <small id="takeCount"></small></h2>
+                <h2>Tes prises <small id="takeCount"></small></h2>
                 <button
                   id="demoTake"
-                  title="Hear and see how a scored take looks, without a guitar"
+                  title="Entendre et voir une prise notée, sans guitare"
                 >
-                  Play a demo take
+                  Écouter une prise démo
                 </button>
               </div>
               <div id="takeList"></div>
@@ -797,8 +801,8 @@
               <div class="split">
                 <h2>Mixer</h2>
                 <div class="row">
-                  <button id="resetLevels">Reset all</button
-                  ><button id="doneLevels">Done</button>
+                  <button id="resetLevels">Tout remettre</button
+                  ><button id="doneLevels">Terminé</button>
                 </div>
               </div>
               <div id="mix" class="row"></div>
@@ -806,69 +810,69 @@
               <small id="mixHint"></small>
             </section>
             <section id="tools" class="well" hidden>
-              <button class="done" data-ends="toolsBtn">Done</button>
+              <button class="done" data-ends="toolsBtn">Terminé</button>
               <div id="practice">
-                <h2>Loop and tempo</h2>
+                <h2>Boucle et tempo</h2>
                 <div class="row">
-                  <select id="riffs" aria-label="Learn a riff"></select
-                  ><button id="loopA" title="Start the loop at this bar ( [ )">
-                    Loop from here</button
-                  ><button id="loopB" title="End the loop at this bar ( ] )">
-                    Loop to here</button
+                  <select id="riffs" aria-label="Apprendre un riff"></select
+                  ><button id="loopA" title="Commencer la boucle à cette mesure ( [ )">
+                    Boucle d’ici</button
+                  ><button id="loopB" title="Terminer la boucle à cette mesure ( ] )">
+                    Boucle jusqu’ici</button
                   ><button
                     id="ramp"
                     aria-pressed="false"
-                    title="Add 5% after each pass, up to full speed"
+                    title="Ajouter 5 % après chaque passage, jusqu’à la vitesse normale"
                   >
-                    Speed up each pass</button
-                  ><button id="countIn" aria-pressed="false">Count-in</button
+                    Accélérer à chaque passage</button
+                  ><button id="countIn" aria-pressed="false">Décompte</button
                   ><button
                     id="click"
                     aria-pressed="false"
-                    title="Metronome ( M )"
+                    title="Métronome ( M )"
                   >
-                    Click</button
+                    Clic</button
                   ><button
                     id="tapToggle"
-                    title="Tap the rhythm and see how close you are"
+                    title="Taper le rythme et voir ta précision"
                   >
-                    Tap along
+                    Taper le rythme
                   </button>
                 </div>
                 <div id="bars" class="row"></div>
               </div>
               <div id="tapRow" hidden class="row">
-                <button id="tapPad">Tap · T</button><span id="tapStat"></span
-                ><button id="tapClear">Clear</button>
+                <button id="tapPad">Tape · T</button><span id="tapStat"></span
+                ><button id="tapClear">Effacer</button>
               </div>
               <div id="techrow">
                 <h2>Technique</h2>
                 <div class="row">
-                  <select id="tech" aria-label="Find a technique"></select
-                  ><button id="another">Next one</button
-                  ><button id="plain" class="on">Expression on</button
-                  ><button id="fingerGuide" class="on">Fingering</button
-                  ><button id="noteEdit">Note lab</button
+                  <select id="tech" aria-label="Trouver une technique"></select
+                  ><button id="another">Suivante</button
+                  ><button id="plain" class="on">Expression activée</button
+                  ><button id="fingerGuide" class="on">Doigté</button
+                  ><button id="noteEdit">Labo de notes</button
                   ><button id="jam">Jam</button>
                 </div>
               </div>
               <div id="notePanel" hidden>
                 <div class="split">
-                  <b>Note lab</b
-                  ><small>Pick a note on the tab or step with ← →</small
-                  ><button id="noteDone">Done</button>
+                  <b>Labo de notes</b
+                  ><small>Choisis une note sur la tablature ou avance avec ← →</small
+                  ><button id="noteDone">Terminé</button>
                 </div>
                 <div id="noteTools" class="row">
-                  <select id="chosenNote" aria-label="Choose string"></select
+                  <select id="chosenNote" aria-label="Choisir la corde"></select
                   ><span id="noteValue"></span><button id="pitchDn">−1</button
                   ><button id="pitchUp">+1</button
-                  ><button id="noteShort">Shorter</button
-                  ><button id="noteLong">Longer</button
-                  ><button id="hearNote">Hear note</button
-                  ><button id="noteUndo">Restore</button>
+                  ><button id="noteShort">Plus courte</button
+                  ><button id="noteLong">Plus longue</button
+                  ><button id="hearNote">Écouter la note</button
+                  ><button id="noteUndo">Rétablir</button>
                 </div>
                 <small id="deadText" hidden
-                  >Muted strike. Choose a pitched note.</small
+                  >Frappe étouffée. Choisis une note avec une hauteur.</small
                 >
               </div>
               <div id="pads" class="row" hidden>
@@ -876,32 +880,32 @@
                 <button id="pinch" class="on">Pinch</button
                 ><button id="vib">Vibrato</button
                 ><small
-                  >Hold a pad and drag up to bend or down to dive. Keys A to J
-                  and the arrows work too.</small
+                  >Maintiens un pad et glisse vers le haut pour un bend, vers le bas pour plonger. Les touches A à J
+                  et les flèches marchent aussi.</small
                 >
               </div>
               <div id="drill" hidden>
-                <h2>Drums</h2>
+                <h2>Batterie</h2>
                 <div class="row">
-                  <select id="fills" aria-label="Find drum passages"></select>
+                  <select id="fills" aria-label="Trouver des passages de batterie"></select>
                   <div id="stems" class="row"></div>
                 </div>
               </div>
-              <h2>Sound</h2>
+              <h2>Son</h2>
               <div class="row">
-                <select id="sound" aria-label="Sound">
+                <select id="sound" aria-label="Son">
                   <option>Simulation</option>
-                  <option>Practice</option>
-                  <option>Local recording</option></select
+                  <option>Pratique</option>
+                  <option>Enregistrement local</option></select
                 ><button id="feel" class="on" aria-pressed="true">
-                  Live tone</button
+                  Son live</button
                 ><button
                   id="drums"
-                  title="Show drums and isolate the drum part"
+                  title="Afficher la batterie et isoler la partie de batterie"
                   hidden
                 >
-                  Drums</button
-                ><label class="row" title="How hard the amp is pushed"
+                  Batterie</button
+                ><label class="row" title="À quel point l’ampli est poussé"
                   >Drive
                   <input id="drive" type="range" value="47" aria-label="Drive"
                 /></label>
@@ -912,14 +916,14 @@
                   id="file"
                   accept="audio/*,video/mp4,application/octet-stream"
                 />
-                Offset (s) <input id="offset" type="number" step=".01" /><span
+                Décalage (s) <input id="offset" type="number" step=".01" /><span
                   id="msg"
                 ></span>
                 <label
-                  >Bar <input id="syncBar" type="number" min="1" value="1"
+                  >Mesure <input id="syncBar" type="number" min="1" value="1"
                 /></label>
-                <button id="syncHere">Starts now</button>
-                <button id="syncClear" hidden>Clear sync</button>
+                <button id="syncHere">Commence maintenant</button>
+                <button id="syncClear" hidden>Effacer la synchro</button>
                 <small id="syncInfo"></small>
               </div>
             </section>
@@ -927,35 +931,35 @@
         </div>
         <div id="lip" aria-hidden="true">
           <i class="screw"></i><b>STAGE/LIVE</b><i class="vent"></i
-          ><small>Stereo out</small><i class="jack"></i><i class="jack"></i
-          ><i class="vent"></i><small>Guitar in</small><i class="jack"></i
+          ><small>Sortie stéréo</small><i class="jack"></i><i class="jack"></i
+          ><i class="vent"></i><small>Entrée guitare</small><i class="jack"></i
           ><i class="screw"></i>
         </div>
       </div>
       <div id="veil"></div>
-      <div id="fold" title="Drag me onto the fold"><i></i></div>
+      <div id="fold" title="Glisse-moi sur la pliure"><i></i></div>
     </main>
-    <dialog id="menu" class="dark" aria-label="More">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2>More</h2>
+    <dialog id="menu" class="dark" aria-label="Plus">
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2>Plus</h2>
       <div id="menuKeys"></div>
     </dialog>
     <dialog id="angles" class="dark" aria-labelledby="anglesTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="anglesTitle">Choose a view</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="anglesTitle">Choisir une vue</h2>
     </dialog>
     <dialog id="library" class="dark" aria-labelledby="libraryTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="libraryTitle">Songs</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="libraryTitle">Morceaux</h2>
       <input
         type="search"
         id="filterSongs"
-        placeholder="Search songs, bands, parts"
-        aria-label="Search library"
+        placeholder="Chercher morceaux, groupes, parties"
+        aria-label="Chercher dans la bibliothèque"
       />
-      <small id="noMatch" hidden>No matching songs</small>
+      <small id="noMatch" hidden>Aucun morceau trouvé</small>
       <div id="list"></div>
-      <select id="songs" aria-label="Song"></select>
+      <select id="songs" aria-label="Morceau"></select>
       <div class="row">
         <!-- An iPhone knows no ending but .txt here. The last one of these
              stands for any file, or it would offer no Guitar Pro files. -->
@@ -969,122 +973,124 @@
         <button
           id="openScore"
           class="hot"
-          title="Choose one tab or a whole pile, or drop them on the page"
+          title="Choisir une tablature ou tout un lot, ou les déposer sur la page"
         >
-          Open tabs
+          Importer une tablature
         </button>
-        <button id="pasteTab">Paste tab</button>
-        <button id="forget" title="Take this song out of your library" hidden>
-          Remove
+        <button id="pasteTab">Coller une tablature</button>
+        <button id="forget" title="Retirer ce morceau de ta bibliothèque" hidden>
+          Retirer
         </button>
-        <button id="agent" type="button">Use with AI</button>
+        <button id="agent" type="button">Utiliser avec une IA</button>
       </div>
+      <small id="formats">Formats acceptés : Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx) et tablature texte (.txt, .tab).</small>
       <small id="status"></small>
     </dialog>
     <dialog id="phrases" class="dark" aria-labelledby="phrasesTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="phrasesTitle">Choose a phrase</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="phrasesTitle">Choisir une phrase</h2>
       <div id="phraseList"></div>
     </dialog>
     <dialog id="inputBox" class="dark" aria-labelledby="inputTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="inputTitle">Your guitar</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="inputTitle">Ta guitare</h2>
       <div id="inputMore">
         <label class="field"
-          ><span>Input</span
+          ><span>Entrée</span
           ><select id="inputDevice"></select
         ></label>
         <div class="field">
-          <span>It is</span>
-          <div class="segments" id="inputKind" role="group" aria-label="Kind">
-            <button data-kind="cable">A guitar cable</button
-            ><button data-kind="room">A microphone</button>
+          <span>C’est</span>
+          <div class="segments" id="inputKind" role="group" aria-label="Type">
+            <button data-kind="cable">Un câble de guitare</button
+            ><button data-kind="room">Un micro</button>
           </div>
         </div>
         <div class="field">
-          <span>Channel</span>
+          <span>Canal</span>
           <div
             class="segments"
             id="inputLane"
             role="group"
-            aria-label="Channel"
+            aria-label="Canal"
           >
             <button data-lane="-1">Auto</button><button data-lane="0">1</button
             ><button data-lane="1">2</button>
           </div>
         </div>
         <div class="field">
-          <span>Level</span>
+          <span>Niveau</span>
           <div id="inputLevel" aria-hidden="true"><i></i></div>
           <output id="inputNote"></output>
         </div>
         <p id="inputSays" role="status"></p>
         <div class="field">
-          <span>Hear it</span>
-          <button id="monitor" aria-pressed="false">Through the amp</button
+          <span>L’entendre</span>
+          <button id="monitor" aria-pressed="false">Par l’ampli</button
           ><input
             id="monitorLevel"
             type="range"
             min="6"
             max="160"
-            aria-label="Volume of your guitar"
+            aria-label="Volume de ta guitare"
           />
         </div>
         <p><small id="monitorNote"></small></p>
         <div class="field">
-          <span>Band</span>
+          <span>Groupe</span>
           <button
             id="phones"
             aria-pressed="false"
-            title="With headphones on, the band plays while you record"
+            title="Avec un casque, le groupe joue pendant que tu enregistres"
           >
-            I wear headphones
+            Je porte un casque
           </button>
         </div>
         <div class="field">
-          <span>Timing</span>
+          <span>Latence</span>
           <button
             id="timing"
-            title="Finds out how long your notes take to get here, so that early and late are exact"
+            title="Mesure le temps que mettent tes notes à arriver, pour que l’avance et le retard soient exacts"
           >
-            Check with 8 plucks</button
+            Vérifier avec 8 notes pincées</button
           ><small id="timingSays" role="status"></small>
         </div>
       </div>
-      <button id="inputOff" class="hot">Turn on</button>
+      <button id="inputOff" class="hot">Activer</button>
     </dialog>
     <dialog id="handoff" aria-labelledby="handoffTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="handoffTitle">Give Stage to your agent</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="handoffTitle">Confier Stage à ton agent</h2>
       <p>
-        Copy this into your coding agent. It can build the player and add a
-        folder of tabs you choose.
+        Copie ceci dans ton agent de programmation. Il peut construire le lecteur et ajouter un
+        dossier de tablatures de ton choix.
       </p>
       <textarea
         rows="6"
         id="prompt"
         readonly
-        aria-label="Prompt for your agent"
+        aria-label="Consigne pour ton agent"
       >
 Set up Stage Live from https://github.com/chriskearney/stage-live. Read AGENTS.md, run the tests, and open the offline player with all four starter songs. Ask me which Guitar Pro files to add. Keep my files and personalized build local.</textarea>
-      <button id="copyPrompt" class="hot">Copy prompt</button>
+      <button id="copyPrompt" class="hot">Copier la consigne</button>
       <a
         href="https://github.com/chriskearney/stage-live/blob/main/AGENTS.md"
         target="_blank"
         rel="noopener"
-        >Agent guide</a
+        >Guide de l’agent</a
       >
     </dialog>
     <dialog id="paste" aria-labelledby="pasteTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
-      <h2 id="pasteTitle">Paste a text tab</h2>
+      <form method="dialog"><button class="shut">Fermer</button></form>
+      <h2 id="pasteTitle">Coller une tablature texte</h2>
       <p>
-        Four to seven lines per system. Bends (7b9), releases (r), hammer-ons,
-        pull-offs, slides, vibrato (~), taps (t), harmonics (&lt;12&gt;) and PM
-        are read. Add Tempo: 120 at the top. Letters above the notes (w h q e s
-        t) set the rhythm, otherwise spacing does.
+        De quatre à sept lignes par système. Les bends (7b9), relâchements (r),
+        hammer-ons, pull-offs, slides, vibrato (~), taps (t), harmoniques
+        (&lt;12&gt;) et PM sont lus. Ajoute Tempo: 120 en haut. Les lettres
+        au-dessus des notes (w h q e s t) fixent le rythme, sinon c’est
+        l’espacement qui le fait.
       </p>
-      <textarea id="pasteText" spellcheck="false" aria-label="Text tab">
+      <textarea id="pasteText" spellcheck="false" aria-label="Tablature texte">
 Title: Bend workout
 Tempo: 80
 
@@ -1094,121 +1100,131 @@ G|-5h7----------7--|-7b9---7p5-------|
 D|-----------------|-----------------|
 A|-----------------|-----------------|
 E|-----------------|-----------------|</textarea>
-      <button id="pasteGo" class="hot">Open this tab</button>
+      <button id="pasteGo" class="hot">Ouvrir cette tablature</button>
     </dialog>
     <dialog id="about" aria-labelledby="aboutTitle">
-      <form method="dialog"><button class="shut">Close</button></form>
+      <form method="dialog"><button class="shut">Fermer</button></form>
       <h2 id="aboutTitle">Stage Live</h2>
       <p id="description"></p>
-      <h3>Five views</h3>
+      <h3>Cinq vues</h3>
       <p>
-        <b>Practice</b> shows the neck and the tab. The orange button picks a
-        phrase and Loop repeats it. The number in each dot is the finger to use:
-        orange dots sound now, brown ones stay down with the rest of the chord,
-        and hollow ones come next. <b>Training</b> drills one bend or vibrato at
-        a time against a pitch dial and has a tuner. <b>Player</b> is the 3D
-        guitarist, with close-ups of the fretting hand, the pick, the thumb and
-        the band. <b>Studio</b> sets the amp. <b>Takes</b> keeps what you
-        record.
+        <b>Pratique</b> montre le manche et la tablature. Le bouton orange choisit
+        une phrase et Boucle la répète. Le chiffre dans chaque point est le doigt
+        à utiliser : les points orange sonnent maintenant, les bruns restent
+        posés avec le reste de l’accord, et les points creux viennent ensuite.
+        <b>Exercices</b> travaille un bend ou un vibrato à la fois face à un
+        cadran de hauteur, et contient un accordeur. <b>Guitariste</b> est le
+        guitariste 3D, avec des gros plans de la main gauche, du médiator, du
+        pouce et du groupe. <b>Studio</b> règle l’ampli. <b>Prises</b> garde ce
+        que tu enregistres.
       </p>
-      <h3>Two looks</h3>
+      <h3>Deux apparences</h3>
       <p>
-        The half circle at the top switches between a machine of metal, valves
-        and tape, and a flat, dark page that fills the window. On a phone it is
-        called Clean look, behind the three dots. Everything works the same in
-        both.
+        Le demi-cercle en haut passe d’une machine de métal, de lampes et de
+        bande à une page sombre et plate qui remplit la fenêtre. Sur téléphone,
+        elle s’appelle Apparence sobre, derrière les trois points. Tout
+        fonctionne pareil dans les deux.
       </p>
-      <h3>Phones and foldables</h3>
+      <h3>Téléphones et pliables</h3>
       <p>
-        One finger turns the guitarist, two zoom and move the picture, and two
-        taps put it back. On the tab, two fingers stretch it and one pulls it
-        along. A foldable can stand half folded on the table, or open like a
-        book: then you read on one half and press on the other. If the page does
-        not notice by itself, choose <b>Half folded</b> behind the three dots
-        and drag the line onto the fold. From a web address, <b>Share</b> and
-        <b>Add to Home Screen</b> open it on the whole screen, also without a
-        network.
+        Un doigt fait tourner le guitariste, deux doigts zooment et déplacent
+        l’image, et deux tapes la remettent en place. Sur la tablature, deux
+        doigts l’étirent et un seul la fait défiler. Un pliable peut tenir à
+        moitié plié sur la table, ou s’ouvrir comme un livre : tu lis alors sur
+        une moitié et tu appuies sur l’autre. Si la page ne le remarque pas
+        toute seule, choisis <b>À moitié plié</b> derrière les trois points et
+        glisse la ligne sur la pliure. Depuis une adresse web, <b>Partager</b>
+        puis <b>Ajouter à l’écran d’accueil</b> l’ouvrent en plein écran, même
+        sans réseau.
       </p>
-      <h3>Tuning</h3>
+      <h3>Accordage</h3>
       <p>
-        The fork beside the part shows the tuning it needs. It turns orange when
-        your guitar was last tuned another way. Press it to open the tuner for
-        exactly that tuning: it finds the string you pluck and shows which way
-        to turn which peg. Tap a string to hear how it should sound. It works
-        for electric, acoustic and bass, with a list of other tunings.
+        Le diapason à côté de la partie montre l’accordage qu’il faut. Il
+        devient orange quand ta guitare a été accordée autrement la dernière
+        fois. Appuie dessus pour ouvrir l’accordeur sur exactement cet
+        accordage : il trouve la corde que tu pinces et montre dans quel sens
+        tourner quelle mécanique. Touche une corde pour entendre comment elle
+        doit sonner. Il marche pour l’électrique, l’acoustique et la basse, avec
+        une liste d’autres accordages.
       </p>
-      <h3>Your guitar</h3>
+      <h3>Ta guitare</h3>
       <p>
-        The microphone key opens your input. An audio interface with a cable is
-        best: nothing else is heard, so the band can keep playing. A microphone
-        works too, and with headphones on, the band can play as well.
+        La touche micro ouvre ton entrée. Une interface audio avec un câble est
+        idéale : rien d’autre n’est entendu, donc le groupe peut continuer à
+        jouer. Un micro marche aussi, et avec un casque, le groupe peut jouer
+        également.
       </p>
-      <h3>Playing it yourself</h3>
+      <h3>Jouer soi-même</h3>
       <p>
-        The switch above the tab decides what the page does while you play.
-        <b>Wait for me</b> holds the tab at every note until you have played it,
-        and says what was wrong: which fret, which string, how far a bend was
-        off. <b>Play along</b> leaves your part to you and colors every note:
-        green when it was right, yellow when it was early or late, red when it
-        was missed. <b>Coach</b> loops one phrase after the other, faster every
-        time you get it right, slower when it does not work yet, without a hand
-        on the mouse. The line under the seek bar and the lamps in the list of
-        phrases show what you can already play. Single notes are told most
-        surely. In chords, strings that only double another one cannot be told
-        apart.
+        Le sélecteur au-dessus de la tablature décide de ce que fait la page
+        pendant que tu joues. <b>Attends-moi</b> retient la tablature à chaque
+        note jusqu’à ce que tu l’aies jouée, et dit ce qui n’allait pas : quelle
+        frette, quelle corde, de combien un bend était à côté. <b>Joue avec</b>
+        te laisse ta partie et colore chaque note : vert quand elle était juste,
+        jaune quand elle était en avance ou en retard, rouge quand elle a été
+        manquée. <b>Coach</b> boucle une phrase après l’autre, plus vite chaque
+        fois que tu la réussis, plus lentement quand ça ne marche pas encore,
+        sans toucher la souris. La ligne sous la barre de position et les
+        voyants de la liste des phrases montrent ce que tu sais déjà jouer. Les
+        notes seules sont reconnues le plus sûrement. Dans les accords, les
+        cordes qui ne font que doubler une autre ne peuvent pas être
+        distinguées.
       </p>
-      <h3>Recording and scores</h3>
+      <h3>Enregistrement et scores</h3>
       <p>
-        Record counts you in, plays the phrase once and compares your pitch,
-        bends, vibrato and timing with the tab. Through a microphone only the
-        click is heard, so the speakers do not end up in your take. Single notes
-        are measured most exactly. Chords are checked for the right notes.
-        Scores and advice are estimates. Your recordings stay in this browser
-        and are never uploaded. Safari does not give files opened from disk a
-        microphone, so record in Chrome or Edge.
+        Enregistrer fait un décompte, joue la phrase une fois et compare ta
+        justesse, tes bends, ton vibrato et ton rythme avec la tablature. Par un
+        micro, seul le clic s’entend, pour que les haut-parleurs ne finissent
+        pas dans ta prise. Les notes seules sont mesurées le plus exactement.
+        Les accords sont vérifiés pour les bonnes notes. Les scores et les
+        conseils sont des estimations. Tes enregistrements restent dans ce
+        navigateur et ne sont jamais envoyés. Safari ne donne pas le micro aux
+        fichiers ouverts depuis le disque, alors enregistre dans Chrome ou Edge.
       </p>
-      <h3>Your songs</h3>
+      <h3>Tes morceaux</h3>
       <p>
-        Open tabs reads Guitar Pro files (.gp3, .gp4, .gp5, .gpx, .gp) and text
-        tabs. Choose or drop as many as you like. They stay in this browser
-        until you press Remove. To play your own audio with the chart, choose
-        Local recording in Tools, then use the offset or sync points to line it
-        up.
+        Ouvrir des tablatures lit les fichiers Guitar Pro (.gp3, .gp4, .gp5,
+        .gpx, .gp) et les tablatures texte. Choisis-en ou déposes-en autant que
+        tu veux. Ils restent dans ce navigateur jusqu’à ce que tu appuies sur
+        Retirer. Pour jouer ton propre audio avec la partition, choisis
+        Enregistrement local dans Outils, puis utilise le décalage ou les points
+        de synchro pour l’aligner.
       </p>
-      <h3>Shortcuts</h3>
+      <h3>Raccourcis</h3>
       <p id="shortcuts">
-        <kbd>Space</kbd> play <kbd>←</kbd> <kbd>→</kbd> step through notes
-        <kbd>,</kbd> <kbd>.</kbd> change phrase <kbd>L</kbd> loop <kbd>-</kbd>
-        <kbd>=</kbd> speed <kbd>W</kbd> wait for me <kbd>A</kbd> play along
-        <kbd>C</kbd> coach <kbd>R</kbd> record <kbd>M</kbd> click
-        <kbd>T</kbd> tuner <kbd>1</kbd> to <kbd>5</kbd> views <kbd>O</kbd> songs
-        <kbd>P</kbd> phrases <kbd>F</kbd> focus the hand <kbd>N</kbd> neck map
-        <kbd>D</kbd> look <kbd>[</kbd> <kbd>]</kbd> loop from or to this bar
+        <kbd>Espace</kbd> lecture <kbd>←</kbd> <kbd>→</kbd> passer d’une note à l’autre
+        <kbd>,</kbd> <kbd>.</kbd> changer de phrase <kbd>L</kbd> boucle <kbd>-</kbd>
+        <kbd>=</kbd> vitesse <kbd>W</kbd> attends-moi <kbd>A</kbd> joue avec
+        <kbd>C</kbd> coach <kbd>R</kbd> enregistrer <kbd>M</kbd> clic
+        <kbd>T</kbd> accordeur <kbd>1</kbd> à <kbd>5</kbd> vues <kbd>O</kbd> morceaux
+        <kbd>P</kbd> phrases <kbd>F</kbd> main en gros plan <kbd>N</kbd> carte du manche
+        <kbd>D</kbd> apparence <kbd>[</kbd> <kbd>]</kbd> boucle depuis ou jusqu’à cette mesure
       </p>
-      <h3>Details</h3>
+      <h3>Détails</h3>
       <p>
-        Drag along the ruler of the tab to loop any stretch. In the Player view,
-        drag to rotate, shift-drag to pan and scroll to zoom. 1 is the index
-        finger, 2 middle, 3 ring and 4 pinky. Fingering, pick direction and drum
-        sticking are worked out by the player when the tab does not give them.
-        Note lab changes the pitch or length of single notes and saves that in
-        your browser. Expression switches the bends, slides and vibrato of the
-        simulation off. Jam plays notes from your keyboard. Half frets are
-        quarter tones.
+        Glisse le long de la règle de la tablature pour boucler n’importe quel
+        passage. Dans la vue Guitariste, glisse pour tourner, Maj + glisser pour
+        déplacer et molette pour zoomer. 1 est l’index, 2 le majeur, 3
+        l’annulaire et 4 l’auriculaire. Le doigté, le sens du médiator et les
+        coups de baguette sont calculés par le lecteur quand la tablature ne les
+        donne pas. Le labo de notes change la hauteur ou la durée de notes
+        seules et l’enregistre dans ton navigateur. Expression coupe les bends,
+        les slides et le vibrato de la simulation. Jam joue des notes depuis ton
+        clavier. Les demi-frettes sont des quarts de ton.
       </p>
       <p>
-        Stage Live is MIT licensed. Score import uses
+        Stage Live est sous licence MIT. L’import des partitions utilise
         <a
           href="https://github.com/CoderLine/alphaTab/tree/9f1aa10460df1b326123d28a2222f7b20d081e61"
           >alphaTab 1.9.0</a
         >
-        (MPL 2.0). The original project and its demos are by
+        (MPL 2.0). Le projet d’origine et ses démos sont de
         <a
           href="https://github.com/Cube3868/stage-live"
           target="_blank"
           rel="noopener"
           >Cube3868</a
-        >. The source of this version is on
+        >. Le code source de cette version est sur
         <a
           href="https://github.com/chriskearney/stage-live"
           target="_blank"
@@ -1216,37 +1232,40 @@ E|-----------------|-----------------|</textarea>
           >GitHub</a
         >.
       </p>
-      <h3>Samples</h3>
+      <h3>Échantillons</h3>
       <p>
-        Acoustic parts use
+        Les parties acoustiques utilisent la
         <a
           href="https://github.com/freepats/spanish-classical-guitar"
           target="_blank"
-          >FreePats Spanish classical guitar</a
+          >guitare classique espagnole FreePats</a
         >
-        by roberto@zenvoid.org, CC0. Cello section, upright piano and
-        glockenspiel from
+        de roberto@zenvoid.org, CC0. La section de violoncelles, le piano droit
+        et le glockenspiel viennent de
         <a href="https://versilian-studios.com/vsco-community/" target="_blank"
-          >Versilian Studios’ VSCO 2 Community Edition</a
-        >, CC0. The string pad uses cello samples. Keyboard and sampler parts
-        are approximations. Other charts are community arrangements. Tuning,
-        timing, effects, instrumentation and song lengths can differ from the
-        records.
+          >VSCO 2 Community Edition de Versilian Studios</a
+        >, CC0. Le pad de cordes utilise des échantillons de violoncelle. Les
+        parties de clavier et d’échantillonneur sont des approximations. Les
+        autres partitions sont des arrangements de la communauté. L’accordage,
+        le tempo, les effets, l’instrumentation et la durée des morceaux peuvent
+        différer des disques.
       </p>
       <p>
-        FreePats’
+        La
         <a href="https://github.com/freepats/electric-guitar-FSBS-direct"
-          >Fender guitar</a
+          >guitare Fender</a
         >
-        and Andrea Biasior’s
+        de FreePats et la
         <a href="https://github.com/freepats/electric-bass-YR">Yamaha RBX</a>
-        (CC0). Drum samples provided by DrumGizmo.org. Lars Muldjord’s
+        d’Andrea Biasior (CC0). Échantillons de batterie fournis par
+        DrumGizmo.org. Le
         <a href="https://github.com/freepats/muldjordkit"
-          >MuldjordKit, FreePats edition</a
+          >MuldjordKit, édition FreePats</a
         >
-        under
+        de Lars Muldjord, sous
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        Samples trimmed, normalized, resampled, mixed to mono and compressed.
+        Échantillons coupés, normalisés, rééchantillonnés, mixés en mono et
+        compressés.
       </p>
     </dialog>
     <script>

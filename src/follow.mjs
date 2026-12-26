@@ -4,11 +4,12 @@
 // from its neighbours. Sound goes in block by block, verdicts come out within
 // about a tenth of a second. No browser code, so tests/follow.test.mjs runs it.
 import { Listener } from "./pitch.mjs";
+import { concertPitch } from "./concert.mjs";
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const middle = (a) => [...a].sort((x, y) => x - y)[a.length >> 1] ?? NaN;
-const freq = (m) => 440 * 2 ** ((m - 69) / 12);
+const freq = (m) => concertPitch() * 2 ** ((m - 69) / 12);
 const real = (v) => v === v; // not NaN
 
 /* Half the sample rate, block after block without a seam */

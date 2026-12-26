@@ -55,11 +55,11 @@ async function record() {
   if (deck === "training") return recordDrill();
   if (k > 1)
     return notifyImport(
-      "Takes are scored for guitar and bass. Pick one of those parts.",
+      "Les prises sont notées pour la guitare et la basse. Choisis une de ces parties.",
     );
   if (mode === 2)
     return notifyImport(
-      "Set Sound back to Simulation in Tools to record a take.",
+      "Remets Son sur Simulation dans Outils pour enregistrer une prise.",
     );
   pause();
   if (live.mode === "coach") setLive("off");
@@ -71,10 +71,10 @@ function startTake(pcm = null) {
   const range = loopRange || rangeOf(phraseList[phraseAt(pos)]);
   if ((range[1] - range[0]) / speed > 90000)
     return notifyImport(
-      "Pick a phrase first. Takes are at most 90 seconds long.",
+      "Choisis d’abord une phrase. Les prises durent 90 secondes au plus.",
     );
   if (!guideGroups(range).length)
-    return notifyImport("There is nothing to play here. Pick another phrase.");
+    return notifyImport("Il n’y a rien à jouer ici. Choisis une autre phrase.");
   setTap(false);
   loopRange = range;
   current = null;
@@ -85,7 +85,7 @@ function startTake(pcm = null) {
     late: pcm ? 0 : lateness(),
   };
   document.body.dataset.rec = "";
-  $("record").lastElementChild.textContent = "Stop";
+  $("record").lastElementChild.textContent = "Arrêter";
   pos = range[0];
   hi = range[1];
   if (!playing) toggle();
@@ -97,7 +97,7 @@ function startTake(pcm = null) {
 function tapingOff() {
   taping = null;
   delete document.body.dataset.rec;
-  $("record").lastElementChild.textContent = "Record";
+  $("record").lastElementChild.textContent = "Enregistrer";
   $("says").textContent = "";
   dirty = true;
 }
@@ -146,7 +146,7 @@ function collectTake({ blocks, start, range, speed }) {
   return pcm;
 }
 function demoTake() {
-  if (k > 1) return notifyImport("Pick a guitar part for the demo take.");
+  if (k > 1) return notifyImport("Choisis une partie de guitare pour la prise démo.");
   if (deck === "training" || deck === "studio") setDeck("practice");
   pause();
   $("notice").hidden = true;
@@ -154,7 +154,7 @@ function demoTake() {
   const range = loopRange || rangeOf(phraseList[phraseAt(pos)]),
     notes = guideGroups(range).flatMap((g) => g.notes);
   if (!notes.length)
-    return notifyImport("There is nothing to play here. Pick another phrase.");
+    return notifyImport("Il n’y a rien à jouer ici. Choisis une autre phrase.");
   loopRange = range;
   startTake(
     pluck(
@@ -212,7 +212,7 @@ async function keepTake(take) {
   scoreTake(take);
   if (!take.heard) {
     notifyImport(
-      "Nothing was heard. Check that the right microphone or input is chosen, and that your guitar is loud enough.",
+      "Rien n’a été entendu. Vérifie que le bon micro ou la bonne entrée est choisi, et que ta guitare est assez forte.",
     );
     return;
   }
@@ -251,14 +251,14 @@ function showTake(take) {
 }
 // The whole take is too high or too low: say so once, with the way out.
 const movedBy = (move) =>
-    "Everything sounds " +
+    "Tout sonne " +
     steps(Math.abs(move)) +
-    (move > 0 ? " higher" : " lower") +
-    " than the tab",
+    (move > 0 ? " plus haut" : " plus bas") +
+    " que la tablature",
   retune = () =>
-    "Tune to " +
+    "Accorde-toi en " +
     spell(part[2]) +
-    " with the fork beside the part, or check the fret you start on.";
+    " avec le diapason à côté de la partie, ou vérifie la frette de départ.";
 const percent = (v) => Math.round(v * 100) + "%",
   gradeColor = (v) =>
     v >= 0.85 ? "#5fe3c4" : v >= 0.6 ? "#ffb55a" : "#ff8a68";
@@ -283,10 +283,10 @@ function showScores() {
   card = worst;
   $("overall").textContent =
     percent(t.score) +
-    " overall · " +
+    " au total · " +
     percent(t.speed) +
-    " speed" +
-    (t.demo ? " · demo take" : "");
+    " de la vitesse" +
+    (t.demo ? " · prise démo" : "");
   $("cards").replaceChildren(
     ...t.parts.map((p, i) => {
       const b = document.createElement("button"),
@@ -317,9 +317,9 @@ function pickCard(i, first = false) {
     (p.tips.length
       ? p.tips.slice(0, 2).join(". ") + "."
       : p.score > 0.9
-        ? "Spot on."
-        : "Nearly there. Play it again for a cleaner take.");
-  $("fixIt").textContent = "Practice " + p.name + "  ›";
+        ? "Pile poil."
+        : "Presque. Rejoue pour une prise plus propre.");
+  $("fixIt").textContent = "Travailler " + p.name + "  ›";
   marked = [p.from, Math.min(p.to, t.range[1])];
   $("says").textContent = first
     ? percent(t.score) +
@@ -417,13 +417,13 @@ function tapingFrame() {
     off -= Math.round(off / 1200) * 1200;
     words =
       Math.abs(off) < 15
-        ? "On pitch"
+        ? "Juste"
         : Math.abs(off) < 300
-          ? Math.round(Math.abs(off)) + " cents " + (off < 0 ? "flat" : "sharp")
+          ? Math.round(Math.abs(off)) + " cents " + (off < 0 ? "trop bas" : "trop haut")
           : pitch(Math.round(midi));
   }
   $("says").textContent =
-    "Recording" + (t.pcm ? " a demo take" : "") + (words ? " · " + words : "");
+    "Enregistrement" + (t.pcm ? " d’une prise démo" : "") + (words ? " · " + words : "");
 }
 
 /* Playback of a take in step with the band */
@@ -523,7 +523,7 @@ function showTakes() {
   if (!takeRows.length) {
     const p = document.createElement("p");
     p.textContent =
-      "Nothing recorded for this song yet. Press Record, or play a demo take to see how scoring works.";
+      "Rien d’enregistré pour ce morceau. Appuie sur Enregistrer, ou écoute une prise démo pour voir comment la notation marche.";
     $("takeList").replaceChildren(p);
     return;
   }
@@ -531,7 +531,7 @@ function showTakes() {
     ...takeRows.map((t) => {
       const row = document.createElement("div");
       row.innerHTML =
-        "<b></b><span></span><button>Open</button><button>Delete</button>";
+        "<b></b><span></span><button>Ouvrir</button><button>Supprimer</button>";
       row.classList.toggle("sel", current?.id === t.id);
       row.children[0].textContent = percent(t.score);
       row.children[0].style.color = gradeColor(t.score);
@@ -541,12 +541,12 @@ function showTakes() {
         t.part +
         " · " +
         percent(t.speed) +
-        " speed · " +
+        " de la vitesse · " +
         new Date(t.at).toLocaleString([], {
           dateStyle: "medium",
           timeStyle: "short",
         }) +
-        (t.demo ? " · demo" : "");
+        (t.demo ? " · démo" : "");
       row.children[1].append(small);
       row.children[2].onclick = () => {
         takeOn = true;
@@ -555,9 +555,9 @@ function showTakes() {
       const bin = row.children[3];
       bin.onclick = async () => {
         // A recording cannot be made again, so ask once.
-        if (bin.textContent === "Delete") {
-          bin.textContent = "Sure?";
-          setTimeout(() => (bin.textContent = "Delete"), 3500);
+        if (bin.textContent === "Supprimer") {
+          bin.textContent = "Sûr ?";
+          setTimeout(() => (bin.textContent = "Supprimer"), 3500);
           return;
         }
         await takeShelf.remove(t.id).catch(() => {});

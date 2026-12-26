@@ -57,8 +57,8 @@ test("GP7 round trip preserves all four parts", () => {
   assert.deepEqual(parts(next), parts(demo));
 });
 test("rejects empty and oversized input", () => {
-  assert.throws(() => readScore(new Uint8Array()), /non-empty/);
-  assert.throws(() => readScore(new Uint8Array(8388609)), /8 MiB/);
+  assert.throws(() => readScore(new Uint8Array()), /non vide/);
+  assert.throws(() => readScore(new Uint8Array(8388609)), /8 Mio/);
 });
 
 test("moves a chord note nobody could reach to the same pitch under the hand", () => {

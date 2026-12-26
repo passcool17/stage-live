@@ -103,7 +103,7 @@ function drawWave() {
     mid = h * 0.6,
     tall = h * 0.31;
   say(
-    ...[g, taping ? "Recording" : current ? current.name : "No take yet"],
+    ...[g, taping ? "Enregistrement" : current ? current.name : "Pas encore de prise"],
     ...[18, 22, "#f3eee6", face(18), "left"],
   );
   say(
@@ -420,7 +420,7 @@ function takeGraph(g, { w, h, top, low, left, right, key, curve }) {
   if (!events.length)
     return say(
       g,
-      "Pick a guitar or bass part",
+      "Choisis une partie de guitare ou de basse",
       w / 2,
       h / 2,
       "#8f8373",
@@ -456,8 +456,8 @@ function takeGraph(g, { w, h, top, low, left, right, key, curve }) {
     say(g, percent(t.score), w - 20, 27, "#ff9d3c", face(34, 800), "right");
   }
   if (keyed) {
-    key(w - away - 172, "#ff9d3c", "Guide");
-    key(w - away - 90, "#5fe3c4", t?.demo ? "Demo" : "You");
+    key(w - away - 172, "#ff9d3c", "Modèle");
+    key(w - away - 90, "#5fe3c4", t?.demo ? "Démo" : "Toi");
   }
   const at = x(clamp(pos, range[0], range[1]));
   shine(g, "#ff7a1a", at, (top + low) / 2, 26);

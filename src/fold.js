@@ -78,7 +78,7 @@ function placeParts() {
   else $("angleBtn").before($("views"));
   $(layout ? "views" : "viewTools").prepend($("focus"));
   fitWords();
-  if (!layout) $("tuneHead").append($("tuneKind"), $("tuneRef"));
+  if (!layout) $("tuneHead").append($("tuneKind"), $("pitchToggle"), $("tuneRef"));
   tuneKey = "";
 }
 const foldLine = $("fold");
@@ -136,31 +136,31 @@ function nameAngle() {
   );
   $("angleBtn").querySelector("span").textContent = on
     ? $(on).textContent.trim()
-    : "View";
+    : "Vue";
 }
 
 /* What there is no room for: behind the three dots */
 const menuItems = () => [
-  ["songs", "Songs", openSongs],
-  ["fork", "Tuner", openTuner],
-  ["mixer", "Mixer", () => $("mixer").click()],
-  ["tools", "Tools", () => $("toolsBtn").click()],
+  ["songs", "Morceaux", openSongs],
+  ["fork", "Accordeur", openTuner],
+  ["mixer", "Mixage", () => $("mixer").click()],
+  ["tools", "Outils", () => $("toolsBtn").click()],
   ...(deck === "practice" && humanFits()
     ? [
-        ["flip", "Flip the neck", () => $("flip").click(), flipped],
-        ["practice", "Whole neck", () => $("whole").click(), wholeNeck],
+        ["flip", "Inverser le manche", () => $("flip").click(), flipped],
+        ["practice", "Tout le manche", () => $("whole").click(), wholeNeck],
       ]
     : []),
-  ["mic", "Only my part", () => $("solo").click(), solo],
-  ["look", "Clean look", () => $("skin").click(), skinned],
-  ["sound", "Mute", () => $("mute").click(), $("mute").ariaPressed === "true"],
+  ["mic", "Seulement ma partie", () => $("solo").click(), solo],
+  ["look", "Apparence sobre", () => $("skin").click(), skinned],
+  ["sound", "Couper le son", () => $("mute").click(), $("mute").ariaPressed === "true"],
   // Wide enough to be a phone that unfolds
   ...(matchMedia("(pointer: coarse)").matches &&
   Math.min(innerWidth, innerHeight) > 540 &&
   !hinged()
-    ? [["fold", "Half folded", swapHalves, halved()]]
+    ? [["fold", "À moitié plié", swapHalves, halved()]]
     : []),
-  ["help", "About", () => $("about").showModal()],
+  ["help", "À propos", () => $("about").showModal()],
 ];
 function swapHalves() {
   keep("halves", halved() ? "off" : "on");

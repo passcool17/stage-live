@@ -18,7 +18,7 @@ function notifyImport(message, stay = false, action = null) {
   words.textContent = message;
   box.replaceChildren(words);
   if (action) button(...action);
-  if (action || stay) button("Close");
+  if (action || stay) button("Fermer");
   box.hidden = false;
   $("face").scrollTop = 0;
   if (!stay) dismiss = setTimeout(() => (box.hidden = true), 6500);
@@ -41,12 +41,12 @@ async function readScoreFile(file, scriptURL) {
       timer = setTimeout(
         () =>
           reject(
-            Error("This tab took too long to read. Try a smaller arrangement."),
+            Error("Cette tablature a mis trop de temps à se lire. Essaie un arrangement plus petit."),
           ),
         20000,
       );
       worker.onerror = () =>
-        reject(Error("The tab reader stopped. Try a different file."));
+        reject(Error("La lecture de la tablature s’est arrêtée. Essaie un autre fichier."));
       worker.onmessage = ({ data }) =>
         data.error ? reject(Error(data.error)) : resolve(data.score);
       worker.postMessage({ bytes: new Uint8Array(data), name: file.name }, [
@@ -65,7 +65,7 @@ async function openFiles(list) {
     many = files.length > 1;
   if (!files.length)
     return notifyImport(
-      "Choose Guitar Pro files (.gp3–.gp5, .gpx, .gp) or text tabs (.txt, .tab).",
+      "Choisis des fichiers Guitar Pro (.gp3–.gp5, .gpx, .gp) ou des tablatures texte (.txt, .tab).",
     );
   importing = true;
   openButton.disabled = true;
@@ -80,11 +80,11 @@ async function openFiles(list) {
     try {
       notifyImport(
         many
-          ? "Reading " + (n + 1) + " of " + files.length + " · " + file.name
-          : "Reading " + file.name + "…",
+          ? "Lecture " + (n + 1) + " sur " + files.length + " · " + file.name
+          : "Lecture de " + file.name + "…",
       );
       if (!file.size || file.size > 8388608)
-        throw Error("Choose a non-empty tab up to 8 MiB.");
+        throw Error("Choisis une tablature non vide de 8 Mio au plus.");
       const id = await fingerprint(file, await file.arrayBuffer());
       index = tracksBySong.findIndex((s) => s.id === id && !s.gone);
       if (index >= 0) {
@@ -121,21 +121,21 @@ async function openFiles(list) {
   }
   const visit = stored
     ? ""
-    : " This browser would not store them, so they last until you close the page.";
+    : " Ce navigateur n’a pas voulu les garder, alors ils restent jusqu’à ce que tu fermes la page.";
   if (many) {
     if (!$("library").open) openSongs();
     notifyImport(
-      (added ? "Added " + count(added, "song") + ". " : "") +
-        (known ? count(known, "song") + " already here. " : "") +
+      (added ? (added > 1 ? added + " morceaux ajoutés" : added + " morceau ajouté") + ". " : "") +
+        (known ? (known > 1 ? known + " morceaux déjà présents. " : known + " morceau déjà présent. ") : "") +
         (failed.length
-          ? "Could not read " + failed.map(([name]) => name).join(", ") + "."
-          : "Pick one from the list.") +
+          ? "Impossible de lire " + failed.map(([name]) => name).join(", ") + "."
+          : "Choisis-en un dans la liste.") +
         visit,
       failed.length > 0,
     );
     return;
   }
-  if (failed.length) return notifyImport("Import failed. " + failed[0][1]);
+  if (failed.length) return notifyImport("Import échoué. " + failed[0][1]);
   setBand(false);
   load(index);
   $("library").close();
@@ -143,13 +143,13 @@ async function openFiles(list) {
   notifyImport(
     tracksBySong[index].name +
       " · " +
-      count(tracksBySong[index].tracks.length, "part") +
+      (tracksBySong[index].tracks.length > 1 ? tracksBySong[index].tracks.length + " parties" : "1 partie") +
       ". " +
-      (tracksBySong[index].warnings?.join(" · ") || "Press Play to start.") +
+      (tracksBySong[index].warnings?.join(" · ") || "Appuie sur Lecture pour commencer.") +
       visit +
       (news ? " " + news : ""),
     false,
-    news ? ["Tune now", openTuner] : null,
+    news ? ["Accorder", openTuner] : null,
   );
 }
 openButton.onclick = () => picker.click();
@@ -167,11 +167,11 @@ restoreShelf();
 function forgetReset() {
   clearTimeout(forgetTimer);
   $("forget").hidden = !song?.mine;
-  $("forget").textContent = "Remove";
+  $("forget").textContent = "Retirer";
 }
 $("forget").onclick = async () => {
-  if ($("forget").textContent === "Remove") {
-    $("forget").textContent = "Click again to remove";
+  if ($("forget").textContent === "Retirer") {
+    $("forget").textContent = "Clique encore pour retirer";
     forgetTimer = setTimeout(forgetReset, 4000);
     return;
   }
@@ -182,21 +182,21 @@ $("forget").onclick = async () => {
   removeEntry(si);
   $("library").close();
   load(0);
-  notifyImport(name + " removed. Your file is untouched.");
+  notifyImport(name + " retiré. Ton fichier n’est pas modifié.");
 };
 
 $("agent").onclick = () => {
   pause();
   $("library").close();
-  $("copyPrompt").textContent = "Copy prompt";
+  $("copyPrompt").textContent = "Copier la consigne";
   $("handoff").showModal();
 };
 $("copyPrompt").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("prompt").value);
-    $("copyPrompt").textContent = "Copied";
+    $("copyPrompt").textContent = "Copié";
   } catch {
     $("prompt").select();
-    $("copyPrompt").textContent = "Selected · copy text";
+    $("copyPrompt").textContent = "Sélectionné · copie le texte";
   }
 };

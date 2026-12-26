@@ -4,7 +4,8 @@ let tuneKind = "electric",
   tuneTo = usual(6), // the tuning you are after, thickest string first
   tuneFrom = usual(6), // how the guitar was tuned when you started
   tuneBack = "", // the view you came from
-  tuneA = clamp(+keep("tuneA") || 440, 430, 450),
+  tuneA = clamp(+keep("tuneA") || 432, 430, 450),
+
   tuner = new Tuner(tuneTo),
   tuneHeard = null, // the last reading that went in
   tuneShown = null, // what the dial shows: { i, cents, turning, live }
@@ -17,7 +18,7 @@ let tuneKind = "electric",
   tuneNote = null, // the string being played to you
   tuneLit = -1,
   tuneKey = "";
-const KINDS = { electric: "Electric", acoustic: "Acoustic", bass: "Bass" };
+const KINDS = { electric: "Électrique", acoustic: "Acoustique", bass: "Basse" };
 const tuning = () => deck === "training" && drillMode === "tune";
 const guitarOf = (p) =>
   p[1] === 1 ? "bass" : /acoustic/i.test(p[0]) ? "acoustic" : "electric";
@@ -92,7 +93,7 @@ function hearString(i = stringToHear()) {
     tuneNote = null;
     if (same) return;
   }
-  const midi = tuneTo[i] + 12 * Math.log2(tuneA / 440),
+  const midi = tuneTo[i],
     long = 3.2,
     s = ac.createBufferSource(),
     b = ac.createBuffer(1, Math.ceil(long * 44100), 44100),
@@ -144,11 +145,10 @@ function tuneListen() {
   if (midi === midi) {
     // Once the string has settled, a longer look gives the last cent.
     if (time - tuneAttack > 0.34) {
-      const hz = exact(ears.ring, ac.sampleRate, freq(midi)),
-        fine = 69 + 12 * Math.log2(hz / 440);
+      const hz = exact(ears.ring, ac.sampleRate, freq(midi) * concertRatio()),
+        fine = 69 + 12 * Math.log2(hz / concertPitch());
       if (Math.abs(fine - midi) < 0.2) midi = fine;
     }
-    midi -= 12 * Math.log2(tuneA / 440);
   }
   const was = tuner.i;
   tuneShown = tuner.hear(midi, time, tuneKind === "bass" ? 4 : 3);
@@ -173,11 +173,11 @@ function listStrings() {
       b.children[1].prepend(pegLetter(i));
       b.children[1].lastChild.textContent = Math.floor(m / 12) - 1;
       b.title =
-        "String " +
+        "Corde " +
         (n - i) +
         ", " +
         noteName(m, inFlats(tuneTo)) +
-        ". Tap to hear it";
+        ". Touche pour l’entendre";
       b.setAttribute("aria-label", b.title);
       b.onclick = () => {
         holdString(i);
@@ -189,36 +189,36 @@ function listStrings() {
   $("pegs").style.setProperty("--n", n);
 }
 const PEG_WAY = (side, tighter) =>
-  tighter === side > 0 ? "counterclockwise" : "clockwise";
+  tighter === side > 0 ? "dans le sens antihoraire" : "dans le sens horaire";
 // The line under the strings: [words, colour of its lamp]
 function tuneWords() {
   const n = tuneTo.length,
-    name = (i) => "string " + (n - i) + ", " + pegLetter(i),
+    name = (i) => "corde " + (n - i) + ", " + pegLetter(i),
     ends = (i) =>
-      i === 0 ? ", the thickest" : i === n - 1 ? ", the thinnest" : "";
-  if (tuneNote) return ["This is " + name(tuneNote.i) + ". Match it.", "wait"];
+      i === 0 ? ", la plus grave" : i === n - 1 ? ", la plus aiguë" : "";
+  if (tuneNote) return ["Voici la " + name(tuneNote.i) + ". Accorde-la pareil.", "wait"];
   if (!ears.on)
-    return ["Turn your input on, or tap a string to hear its note.", "wait"];
+    return ["Active ton entrée, ou touche une corde pour entendre sa note.", "wait"];
   const s = tuneShown,
     live = s && tuneHeard && tuneHeard.time - (s.at ?? 0) < 2.5;
   if (s?.live) s.at = tuneHeard.time;
   if (s && live && !tuner.done[s.i]) {
     const [words, way] = advice(s.cents, s.turning),
       peg = human?.guitar?.pegs?.[s.i];
-    if (!way) return ["Hold it…", "good"];
+    if (!way) return ["Tiens-la…", "good"];
     return [
       words +
         (peg && Math.abs(s.cents) > 9
-          ? ": turn the peg " + PEG_WAY(peg.side, way > 0)
+          ? " : tourne la mécanique " + PEG_WAY(peg.side, way > 0)
           : ""),
       way > 0 ? "low" : "high",
     ];
   }
   if (tuner.ready)
     return [
-      "All " +
-        (["", "", "", "", "four", "five", "six", "seven"][n] || n) +
-        " in tune. Off you go!",
+      "Les " +
+        (["", "", "", "", "quatre", "cinq", "six", "sept"][n] || n) +
+        " cordes sont accordées. C’est parti !",
       "good",
     ];
   const next = tuner.only >= 0 ? tuner.only : nextString(),
@@ -228,18 +228,18 @@ function tuneWords() {
     return [
       name(s.i)[0].toUpperCase() +
         name(s.i).slice(1) +
-        " is in tune." +
-        (tuner.only < 0 && !tuner.done[next] ? " Now " + name(next) + "." : ""),
+        " est accordée." +
+        (tuner.only < 0 && !tuner.done[next] ? " Maintenant la " + name(next) + "." : ""),
       "good",
     ];
   if (done && todo.length && todo.every((c) => tuner.done[c.i]))
     return [
-      "You are in " +
+      "Tu es en " +
         tuneTitle(tuneTo) +
-        ". Check the other strings too: they shift a little.",
+        ". Vérifie aussi les autres cordes : elles bougent un peu.",
       "good",
     ];
-  return ["Pluck " + name(next) + ends(next) + ".", "wait"];
+  return ["Pince la " + name(next) + ends(next) + ".", "wait"];
 }
 // Everything written in words, only when something changed
 function showTuner() {
@@ -258,24 +258,24 @@ function showTuner() {
   $("tuneName").textContent = tuneTitle(tuneTo);
   $("tuneWhy").textContent =
     (tuneFrom.join() === tuneTo.join() || tuner.ready ? "" : why) +
-    (capo && same ? (why ? ". " : "") + "Then capo on fret " + capo : "");
+    (capo && same ? (why ? ". " : "") + "Puis capo à la frette " + capo : "");
   $("tuneSays").textContent = words;
   $("tuneSays").dataset.lamp = lamp;
   $("tuneKind").value = tuneKind;
-  $("tuneRef").value = tuneA;
+  applyConcert(tuneA);
   const auto = $("tuneAuto"),
     big = $("play"),
     hear = pegLetter(stringToHear());
   press(auto, ears.on && tuner.only < 0);
   auto.classList.toggle("hot", !ears.on);
-  auto.textContent = ears.on ? "Auto string" : "Turn input on";
+  auto.textContent = ears.on ? "Corde auto" : "Activer l’entrée";
   auto.title = ears.on
-    ? "Find the string you pluck by itself"
-    : "Listen to your guitar: audio interface or microphone";
-  big.dataset.say = tuneNote ? "Stop" : "Hear " + hear;
+    ? "Trouver toute seule la corde que tu pinces"
+    : "Écouter ta guitare : interface audio ou micro";
+  big.dataset.say = tuneNote ? "Arrêter" : "Écouter " + hear;
   big.setAttribute(
     "aria-label",
-    tuneNote ? "Stop the note" : "Hear the " + hear + " string",
+    tuneNote ? "Arrêter la note" : "Écouter la corde de " + hear,
   );
   const todo = changes(tuneFrom, tuneTo);
   $("tuneBack").classList.toggle(
@@ -311,7 +311,7 @@ const stepsAway = (cents) =>
   ({ 1: "½", 2: "1", 3: "1½", 4: "2", 5: "2½" }[
     Math.round(Math.abs(cents) / 100)
   ] || Math.round(Math.abs(cents) / 200)) +
-  " step";
+  " ton";
 
 /* On the headstock: the note at every peg, and which way to turn */
 function drawPegs(g, w, h) {
@@ -581,7 +581,7 @@ function drawTuner(size, px) {
   if (m == null) {
     say(
       g,
-      ears.on ? "Pluck a string" : "Input off",
+      ears.on ? "Pince une corde" : "Entrée coupée",
       0,
       0,
       "#8f8373",
@@ -599,7 +599,7 @@ function drawTuner(size, px) {
     ...["#a4978a", face(R * 0.13, 700)],
   );
   say(
-    ...[g, "String " + (tuneTo.length - i), 0, -R * 0.35],
+    ...[g, "Corde " + (tuneTo.length - i), 0, -R * 0.35],
     ...["#a4978a", face(R * 0.09, 700)],
   );
   const off = Math.round(cents);
@@ -607,10 +607,10 @@ function drawTuner(size, px) {
     g,
     !live
       ? tuneNote
-        ? "Listen"
-        : "Pluck it"
+        ? "Écoute"
+        : "Pince-la"
       : good
-        ? "In tune"
+        ? "Accordée"
         : Math.abs(off) > 99
           ? stepsAway(cents)
           : (off > 0 ? "+" : "−") + Math.abs(off) + " cents",
@@ -650,7 +650,7 @@ function leaveTuner() {
 
 /* The list of tunings */
 function openTunings() {
-  $("phrasesTitle").textContent = "Choose a tuning";
+  $("phrasesTitle").textContent = "Choisir un accordage";
   listTunings();
   $("phrases").showModal();
 }
@@ -675,7 +675,7 @@ function listTunings() {
     // Small screens leave no room for these two on the page.
     const kinds = document.createElement("div");
     kinds.className = "field";
-    kinds.append($("tuneKind"), $("tuneRef"));
+    kinds.append($("tuneKind"), $("pitchToggle"), $("tuneRef"));
     list.append(kinds);
   }
   // What this song asks for, part by part
@@ -687,7 +687,7 @@ function listTunings() {
     else asked.set(key, { p, parts: [p[0]] });
   }
   if (asked.size) {
-    title("This song");
+    title("Ce morceau");
     for (const { p, parts } of asked.values())
       list.append(
         row(
@@ -704,7 +704,7 @@ function listTunings() {
   }
   const note = document.createElement("p");
   note.textContent =
-    "The number says how many strings to change from how your guitar is tuned now.";
+    "Le chiffre dit combien de cordes changer par rapport à l’accordage actuel de ta guitare.";
   list.append(note);
 }
 $("tuneKind").onchange = (e) => {
@@ -717,12 +717,22 @@ $("tuneKind").onchange = (e) => {
 };
 for (let hz = 430; hz <= 450; hz++)
   $("tuneRef").add(new Option("A = " + hz + " Hz", hz));
-$("tuneRef").onchange = (e) => {
-  tuneA = +e.target.value;
+function applyConcert(hz) {
+  tuneA = clamp(+hz || 432, 430, 450);
+  setConcertA(tuneA);
   keep("tuneA", tuneA);
+  $("tuneRef").value = tuneA;
+  $("pitch432").setAttribute("aria-pressed", tuneA === 432 ? "true" : "false");
+  $("pitch440").setAttribute("aria-pressed", tuneA === 440 ? "true" : "false");
   tuneKey = "";
+}
+$("tuneRef").onchange = (e) => {
+  applyConcert(e.target.value);
   e.target.blur();
 };
+$("pitch432").onclick = () => applyConcert(432);
+$("pitch440").onclick = () => applyConcert(440);
+applyConcert(tuneA);
 
 /* The fork beside the part: which tuning it needs, and whether you have it */
 function tuneChip() {
@@ -736,8 +746,8 @@ function tuneChip() {
   chip.lastElementChild.textContent = tuneTitle(need, part[4]);
   chip.classList.toggle("off", off);
   chip.title = off
-    ? changeWords(have, need) + ". Click to tune ( T )"
-    : "Your guitar is in this tuning. Click to check it ( T )";
+    ? changeWords(have, need) + ". Clique pour accorder ( T )"
+    : "Ta guitare est dans cet accordage. Clique pour le vérifier ( T )";
 }
 // What to say when a song needs another tuning than your guitar has now
 function tuneNews() {
@@ -747,7 +757,7 @@ function tuneNews() {
   return need.join() === have.join()
     ? ""
     : song.name +
-        " is in " +
+        " est en " +
         tuneTitle(need, part[4]) +
         ". " +
         changeWords(have, need) +
@@ -755,7 +765,7 @@ function tuneNews() {
 }
 function tuneNotice() {
   const news = !tuning() && tuneNews();
-  if (news) notifyImport(news, false, ["Tune now", openTuner]);
+  if (news) notifyImport(news, false, ["Accorder", openTuner]);
 }
 // The tuning a song is known for, for the list: that of its busiest guitar.
 function songTuning({ tuned, tracks }) {

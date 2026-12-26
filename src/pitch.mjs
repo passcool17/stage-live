@@ -106,7 +106,7 @@ export class Listener {
       }
       exact = (where + peak(like(where - 1), best, like(where + 1))) / many;
     }
-    return [69 + 12 * Math.log2(this.fine / exact / 440), top];
+    return [69 + 12 * Math.log2(this.fine / exact / (globalThis.__stageConcertA || 440)), top];
   }
 }
 
@@ -283,7 +283,7 @@ export function pluck(voices, seconds, rate) {
         gate =
           Math.min(1, t / 0.0025) *
           Math.min(1, Math.max(0, (long + 0.02 - t) / 0.02));
-      phase += (2 * Math.PI * 440 * 2 ** ((midi(t) - 69) / 12)) / rate;
+      phase += (2 * Math.PI * (globalThis.__stageConcertA || 440) * 2 ** ((midi(t) - 69) / 12)) / rate;
       let v = 0;
       for (let k = 0; k < parts.length; k++)
         v +=

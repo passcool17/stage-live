@@ -55,7 +55,7 @@ async function fetchSong(i, told) {
     tracksBySong[i] = score;
     if (wanted === i) load(i, told);
   } catch {
-    notifyImport("Could not read " + name + " back. Open its file again.");
+    notifyImport("Impossible de relire " + name + ". Ouvre son fichier à nouveau.");
   }
 }
 async function restoreShelf() {

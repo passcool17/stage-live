@@ -20,7 +20,7 @@ const E = usual(6),
 test("tunings have the names guitarists use", () => {
   assert.equal(tuningName(E), "");
   assert.equal(tuningName(DROP), "Drop D");
-  assert.equal(tuningName(by(-1)), "Half step down");
+  assert.equal(tuningName(by(-1)), "1 demi-ton plus bas");
   assert.equal(tuningName(DROP.map((m) => m - 2)), "Drop C");
   assert.equal(tuningName([38, 43, 50, 55, 59, 62]), "Open G");
   assert.equal(tuningName([26, 33, 38, 43]), "Drop D");
@@ -39,17 +39,17 @@ test("tunings have the names guitarists use", () => {
 });
 
 test("says in words which strings to change", () => {
-  assert.equal(changeWords(E, DROP), "String 6 down a whole step, E to D");
-  assert.equal(changeWords(DROP, E), "String 6 up a whole step, D to E");
-  assert.equal(changeWords(E, by(-1)), "All strings down a half step");
-  assert.equal(changeWords(by(-1), E), "All strings up a half step");
+  assert.equal(changeWords(E, DROP), "Corde 6 plus bas d’un ton, E à D");
+  assert.equal(changeWords(DROP, E), "Corde 6 plus haut d’un ton, D à E");
+  assert.equal(changeWords(E, by(-1)), "Toutes les cordes plus bas d’un demi-ton");
+  assert.equal(changeWords(by(-1), E), "Toutes les cordes plus haut d’un demi-ton");
   assert.equal(
     changeWords(E, [38, 45, 50, 55, 59, 62]),
-    "String 6 down a whole step, E to D; string 1 down a whole step, E to D",
+    "Corde 6 plus bas d’un ton, E à D; corde 1 plus bas d’un ton, E à D",
   );
   assert.equal(
     changeWords(E, [38, 43, 50, 55, 59, 62]),
-    "Strings 6, 5 and 1 change: tune to D G D G B D",
+    "Les cordes 6, 5 et 1 changent : accorde-toi en D G D G B D",
   );
   assert.equal(changeWords(E, E), "");
   assert.equal(changes(E, DROP).length, 1);
@@ -63,7 +63,7 @@ test("every string keeps its letter on a guitar tuned down a half step", () => {
   assert.equal(spell(DROP.map((m) => m - 1)), "C♯ G♯ C♯ F♯ A♯ D♯");
   assert.equal(
     changeWords([39, ...by(-1).slice(1)], [...by(-1).slice(0, 5), 64]),
-    "String 1 up a half step, E♭ to E",
+    "Corde 1 plus haut d’un demi-ton, E♭ à E",
   );
 });
 
@@ -132,11 +132,11 @@ test("the advice always leads towards the note", () => {
     assert.equal(way, 1, c + ": " + words);
   }
   for (const c of [240, 100, 60, 20, 9, 5]) assert.equal(advice(c)[1], -1);
-  assert.deepEqual(advice(-200)[0], "Tighten a whole step");
-  assert.deepEqual(advice(2), ["In tune", 0]);
+  assert.deepEqual(advice(-200)[0], "Tends d’un ton");
+  assert.deepEqual(advice(2), ["Accordée", 0]);
   // Turned the wrong way it says so; turned the right way it does not nag.
-  assert.deepEqual(advice(-40, -1), ["Other way", 1]);
-  assert.notEqual(advice(-40, 1)[0], "Other way");
+  assert.deepEqual(advice(-40, -1), ["Dans l’autre sens", 1]);
+  assert.notEqual(advice(-40, 1)[0], "Dans l’autre sens");
 });
 
 test("a steady string is measured to a cent", () => {

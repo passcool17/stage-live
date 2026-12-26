@@ -1,27 +1,27 @@
 const names = {
-  PH: "Pinch harmonic",
+  PH: "Harmonique pincée",
   B: "Bend",
-  BR: "Bend & release",
-  PB: "Pre-bend",
+  BR: "Bend et relâchement",
+  PB: "Pré-bend",
   V: "Vibrato",
-  W: "Whammy bar",
+  W: "Barre de vibrato",
   T: "Tap",
   S: "Slide",
   H: "Hammer-on",
   P: "Pull-off",
-  NH: "Natural harmonic",
-  AH: "Artificial harmonic",
-  SH: "Semi-harmonic",
+  NH: "Harmonique naturelle",
+  AH: "Harmonique artificielle",
+  SH: "Semi-harmonique",
   SL: "Slap",
   PO: "Pop",
-  TR: "Tremolo pick",
+  TR: "Trémolo au médiator",
   PM: "Palm mute",
-  X: "Dead note",
-  G: "Grace note",
-  Q: "Quarter tone",
-  LR: "Let ring",
-  GN: "Ghost note",
-  SW: "Volume swell",
+  X: "Note étouffée",
+  G: "Note d’agrément",
+  Q: "Quart de ton",
+  LR: "Laisser sonner",
+  GN: "Note fantôme",
+  SW: "Gonflement de volume",
 };
 function tags(e) {
   let f = e[5] || {},
@@ -148,7 +148,7 @@ function express(e, s, when, dur, m, env, tail) {
     upper.loop = true;
     upper.loopStart = row.start;
     upper.loopEnd = row.end;
-    upper.playbackRate.value = 2 ** ((target - row[1] - row[4] / 100) / 12);
+    upper.playbackRate.value = 2 ** ((target - row[1] - row[4] / 100) / 12) * concertRatio();
     blend.gain.setValueAtTime(0, when);
     blend.gain.linearRampToValueAtTime(
       0.82,
@@ -179,7 +179,7 @@ function express(e, s, when, dur, m, env, tail) {
     if (hz * h > 9800) continue;
     let o = ac.createOscillator(),
       a = gain(0);
-    o.frequency.value = hz * h;
+    o.frequency.value = hz * h * concertRatio();
     let v = amplitude * (f.h === "SH" ? 0.53 : 1);
     a.gain.setValueAtTime(0, when);
     a.gain.linearRampToValueAtTime(
@@ -206,7 +206,7 @@ function findTech() {
           if (a.at(-1)?.[0] !== e[0] || a.at(-1)[1] !== j) a.push([e[0], j, e]);
         }
   let sel = $("tech");
-  sel.replaceChildren(new Option("Find a technique…", ""));
+  sel.replaceChildren(new Option("Trouver une technique…", ""));
   for (let [code, label] of Object.entries(names))
     if (techList[code]) {
       let a = techList[code];
@@ -241,7 +241,7 @@ $("another").onclick = () => visit(true);
 $("plain").onclick = () => {
   bypass = !bypass;
   $("plain").classList.toggle("on", !bypass);
-  $("plain").textContent = bypass ? "Expression off" : "Expression on";
+  $("plain").textContent = bypass ? "Expression coupée" : "Expression activée";
   dirty = true;
   if (playing) seek(pos);
 };

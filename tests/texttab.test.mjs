@@ -93,6 +93,6 @@ test("tunings, capo, bass and bad input", () => {
   );
   const bass = readTab(tab(["G", "D", "A", "E"])).tracks[0];
   assert.deepEqual([bass[1], bass[2]], [1, [28, 33, 38, 43]]);
-  assert.throws(() => readTab("just some words"), /No tab found/);
-  assert.throws(() => readTab(" "), /non-empty/);
+  assert.throws(() => readTab("just some words"), /Aucune tablature trouvée/);
+  assert.throws(() => readTab(" "), /non vide/);
 });

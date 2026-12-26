@@ -448,7 +448,7 @@ function sound(event, when) {
     s = ac.createBufferSource();
     s.buffer = unpack(row);
     let rate = dr ? rr : 2 ** ((m + detuning - row[1] - row[4] / 100) / 12);
-    s.playbackRate.value = rate;
+    s.playbackRate.value = rate * concertRatio();
     if (dr) {
       amount = dShape(pad, str, s, when, pan, env, vol);
       dur = s.buffer.duration / rate;
@@ -696,10 +696,10 @@ function showPlay(state, count = "") {
   key.setAttribute(
     "aria-label",
     {
-      play: "Play",
+      play: "Lecture",
       pause: "Pause",
-      again: "Play again",
-      count: "Stop counting in",
+      again: "Rejouer",
+      count: "Arrêter le décompte",
     }[state],
   );
   key
@@ -837,15 +837,15 @@ function focus(j) {
   }
   marked = null;
   dirty = true;
-  $("closeup").textContent = ["Frets", "Frets", "Overhead", "Keys", "Meters"][
+  $("closeup").textContent = ["Frettes", "Frettes", "Du dessus", "Touches", "Vumètres"][
     k
   ];
   $("pick").hidden = k > 1;
   $("hands").hidden = k >= 3;
-  $("hands").textContent = k === 2 ? "Sticks" : "Hands";
+  $("hands").textContent = k === 2 ? "Baguettes" : "Mains";
   drumMenu();
-  if (bowed()) $("closeup").textContent = "Fingerboard";
-  if (bells()) $("closeup").textContent = "Bars";
+  if (bowed()) $("closeup").textContent = "Touche";
+  if (bells()) $("closeup").textContent = "Lames";
   if (tapMode) resetTap();
   if (playing && (solo || mode === 1)) seek(pos);
 }
@@ -882,20 +882,20 @@ function load(i, told = false) {
   $("seek").max = song.dur - 1;
   $("status").textContent =
     song.tracks.length +
-    (song.tracks.length === 1 ? " part · " : " parts · ") +
+    (song.tracks.length === 1 ? " partie · " : " parties · ") +
     song.bars.length +
-    " bars · " +
+    " mesures · " +
     song.format;
   $("description").textContent =
-    "The simulated audio, fingering and drum sticking are estimates. Use the part selector to follow an instrument, then click Solo to isolate it.";
-  $("follow").replaceChildren(new Option("Auto · whole band", -1));
+    "L’audio simulé, le doigté et les coups de baguette sont des estimations. Utilise le sélecteur de partie pour suivre un instrument, puis clique sur Solo pour l’isoler.";
+  $("follow").replaceChildren(new Option("Auto · tout le groupe", -1));
   $("mix").replaceChildren();
   queue = [];
   channels.forEach(([name, type, notes, events], j) => {
     $("follow").add(new Option(name, j));
     let b = document.createElement("button");
     b.textContent = name;
-    b.title = "Mute or restore " + name;
+    b.title = "Couper ou rétablir " + name;
     b.onclick = () => {
       muted[j] = !muted[j];
       dirty = true;
@@ -919,7 +919,7 @@ function load(i, told = false) {
   $("jump").replaceChildren();
   song.bars.forEach(([t, a, b, bpm, label], j) => {
     if (j === 0 || label || j % 16 === 0)
-      $("jump").add(new Option(fmt(t) + "  " + (label || "Bar " + (j + 1)), t));
+      $("jump").add(new Option(fmt(t) + "  " + (label || "Mesure " + (j + 1)), t));
   });
   optionsList.forEach((b, j) => b.classList.toggle("sel", j === i));
   forgetReset();

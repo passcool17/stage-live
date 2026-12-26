@@ -11,7 +11,11 @@ export const examples = [
   "Low Orbit",
   "Copper Rain",
   "Fault Lines",
-].map((title) => "examples/" + title + ".gp5");
+].map((title) => "examples/" + title + ".gp5").concat([
+  "examples/Jeux interdits.txt",
+  "examples/Bourree en mi mineur.txt",
+  "examples/Greensleeves.txt",
+]);
 
 export function collect(inputs) {
   const paths = [];
@@ -44,7 +48,7 @@ export function catalog(paths) {
         ? readTab(data.toString("utf8"), basename(path))
         : readScore(data, basename(path));
       score.id = id;
-      score.format = examples.includes(path) ? "Original demo" : score.format;
+      score.format = examples.includes(path) ? "Démo originale" : score.format;
       songs.set(id, score);
     } catch (e) {
       throw Error("Cannot read " + basename(path) + ": " + e.message);

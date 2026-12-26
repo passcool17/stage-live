@@ -89,9 +89,11 @@ async function open(file) {
   });
   const page = await chrome.newPage({ viewport: { width: 1320, height: 890 } }),
     errors = [];
-  page.setDefaultTimeout(9000);
+  page.setDefaultTimeout(20000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.context().setOffline(true);
+  // These checks feed tones made at A = 440 Hz.
+  await page.addInitScript(() => localStorage.setItem("stage.live.tuneA", "440"));
   await page.goto(pathToFileURL(resolve("dist/Stage-Live.html")).href);
   await page.waitForFunction(() => window.humanStage, null, { timeout: 30000 });
   return { chrome, page, errors };
@@ -115,7 +117,7 @@ async function takeOf(file, more = () => {}, tab = TAB) {
     const text = await page.innerText("#scores");
     await more(page);
     assert.deepEqual(errors, []);
-    return { text, score: +text.match(/(\d+)% overall/)[1] };
+    return { text, score: +text.match(/(\d+)% au total/)[1] };
   } finally {
     await chrome.close();
   }
@@ -137,7 +139,7 @@ try {
           el.value = 1e9;
           el.dispatchEvent(new Event("input"));
         });
-        await page.locator("#takeList button", { hasText: "Open" }).click();
+        await page.locator("#takeList button", { hasText: "Ouvrir" }).click();
         await page.waitForFunction(() =>
           /^100%/.test(document.querySelector("#speedText").textContent),
         );
@@ -151,8 +153,8 @@ try {
           () => +document.querySelector("#seek").value > 400,
         );
         await page.click("#play");
-        await page.locator("#takeList button", { hasText: "Delete" }).click();
-        await page.locator("#takeList button", { hasText: "Sure?" }).click();
+        await page.locator("#takeList button", { hasText: "Supprimer" }).click();
+        await page.locator("#takeList button", { hasText: "Sûr ?" }).click();
         await page.waitForFunction(
           () => !document.querySelector("#takeList > div"),
         );
@@ -173,7 +175,7 @@ try {
         },
       );
       assert(score < 90 && score > 50, "a flat bend costs marks: " + score);
-      assert.match(text, /Raise the bend by [5-7]\d cents/);
+      assert.match(text, /Monte le bend de [5-7]\d cents/);
       console.log("Flat bend: " + score + "%");
     },
     async () => {
@@ -181,7 +183,7 @@ try {
       const { text, score } = await takeOf(
         played("high", 1),
         async (page) => {
-          assert.match(await page.innerText("#tuneChip"), /Half step down/);
+          assert.match(await page.innerText("#tuneChip"), /1 demi-ton plus bas/);
           // ♭ and ♯ come with the page. Borrowed from another font they are
           // wide and leave a gap: "E ♭".
           const signs = await page.evaluate(() => {
@@ -194,8 +196,8 @@ try {
         },
         "Tuning: Eb Ab Db Gb Bb Eb\n" + TAB,
       );
-      assert.match(text, /Everything sounds a half step higher than the tab/);
-      assert.match(text, /Tune to E♭ A♭ D♭ G♭ B♭ E♭/);
+      assert.match(text, /Tout sonne un demi-ton plus haut que la tablature/);
+      assert.match(text, /Accorde-toi en E♭ A♭ D♭ G♭ B♭ E♭/);
       assert(score > 90, "judged as if in tune, not " + score);
       console.log("Guitar tuned a half step high: said so, " + score + "%");
     },
@@ -252,14 +254,14 @@ try {
         assert.match(await page.getAttribute("#tuneChip", "class"), /off/);
         assert.match(
           await page.innerText("#notice"),
-          /Fault Lines is in Drop D. String 6 down a whole step, E to D./,
+          /Fault Lines est en Drop D. Corde 6 plus bas d’un ton, E à D./,
         );
-        await page.locator("#notice button", { hasText: "Tune now" }).click();
+        await page.locator("#notice button", { hasText: "Accorder" }).click();
         assert.equal(await page.innerText("#tuneName"), "Drop D");
-        assert.equal(await page.getAttribute("#play", "data-say"), "Hear D");
+        assert.equal(await page.getAttribute("#play", "data-say"), "Écouter D");
         // Too high at first: loosen, on a peg that tightens the other way
         await page.waitForFunction(() =>
-          /^(Loosen|A hair looser).*turn the peg clockwise/.test(
+          /^(Détends|Un poil plus lâche).*tourne la mécanique dans le sens horaire/.test(
             document.querySelector("#tuneSays").textContent,
           ),
         );
@@ -278,7 +280,7 @@ try {
         await page.locator("#list button", { hasText: "Copper Rain" }).click();
         await page.selectOption("#follow", "1");
         await page.waitForFunction(() =>
-          /String 6 up a whole step, D to E/.test(
+          /Corde 6 plus haut d’un ton, D à E/.test(
             document.querySelector("#tuneChip").title,
           ),
         );

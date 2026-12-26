@@ -1,5 +1,9 @@
 # Stage Live
 
+
+French edition of this fork: [passcool17.github.io/stage-live](https://passcool17.github.io/stage-live/). The player interface is in French. The reference pitch defaults to A = 432 Hz and can be switched to 440 Hz (or any value from 430 to 450 Hz) in the tuner; the choice is kept in the browser. Song playback, the tuner tone and pitch detection follow that reference. Recorded takes are played back as recorded, without a pitch shift. Three public-domain pieces are included as text tablature: Jeux interdits (Romance anonyme), Bourrée en mi mineur (J. S. Bach, BWV 996) and Greensleeves (Traditional), transcribed from Mutopia Project editions (Bourrée and Greensleeves marked public domain there; the Spanish Romance edition is CC BY-SA 2.5, by jeff covey).
+
+
 Open a Guitar Pro file or paste a text tab and learn it phrase by phrase. See where every finger sits, how far a bend is pushed and which way the pick moves. Plug your guitar in, and the tab waits until you have played the right note, follows you through the song or coaches you up to speed.
 
 **[Open the app](https://chriskearney.github.io/stage-live/)** · [Agent guide](AGENTS.md) · [Original project](https://github.com/Cube3868/stage-live) · [47-song web player](https://cubesverse.com/stage/)

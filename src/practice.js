@@ -4,7 +4,7 @@ let loopRange = null, // [from ms, to ms, first bar, last bar]
   counted = [], // when each click of the count-in sounds
   clicked = -1,
   syncPoints = [];
-const fingerNames = ["index", "middle", "ring", "pinky"];
+const fingerNames = ["index", "majeur", "annulaire", "auriculaire"];
 const barEnd = (i) => song.bars[i + 1]?.[0] ?? song.dur;
 const isOn = (id) => $(id).classList.contains("on");
 const flip = (id) => {
@@ -77,7 +77,7 @@ function findRiffs() {
 }
 function riffMenu() {
   const menu = $("riffs");
-  menu.replaceChildren(new Option("Learn a riff…", ""));
+  menu.replaceChildren(new Option("Apprendre un riff…", ""));
   if (k > 1) return;
   // Named sections first, for the parts of them this instrument plays
   const marks = song.bars.flatMap((b, i) => (b[4] ? [i] : [])),
@@ -95,7 +95,7 @@ function riffMenu() {
       if (part[3][next]?.[0] < barEnd(to) - 1)
         g.append(
           new Option(
-            song.bars[from][4] + " · bars " + (from + 1) + "–" + (to + 1),
+            song.bars[from][4] + " · mesures " + (from + 1) + "–" + (to + 1),
             from + "-" + to,
           ),
         );
@@ -107,9 +107,9 @@ function riffMenu() {
     list.append(
       new Option(
         (to > from
-          ? "Bars " + (from + 1) + "–" + (to + 1)
-          : "Bar " + (from + 1)) +
-          (times > 1 ? " · played " + times + "×" : "") +
+          ? "Mesures " + (from + 1) + "–" + (to + 1)
+          : "Mesure " + (from + 1)) +
+          (times > 1 ? " · joué " + times + "×" : "") +
           (name ? " · " + name : ""),
         from + "-" + to,
       ),
@@ -220,67 +220,67 @@ const stringName = (s) => {
   const n = part[2].length,
     name = openLetter(s);
   return s === n - 1 && n > 5
-    ? "high " + name
+    ? name + " aigu"
     : s === 0 && n > 5
-      ? "low " + name
+      ? name + " grave"
       : name;
 };
 const steps = (semis) =>
   ({
-    0.5: "a quarter step",
-    1: "a half step",
-    2: "a full step",
-    3: "a step and a half",
-    4: "two steps",
+    0.5: "un quart de ton",
+    1: "un demi-ton",
+    2: "un ton",
+    3: "un ton et demi",
+    4: "deux tons",
   })[Math.round(semis * 2) / 2] || +semis.toFixed(1) + " semitones";
 function noteWords(e) {
   const f = e[5] || {},
     who =
       f.a === "tapping"
-        ? "Tap with the picking hand,"
+        ? "Tape avec la main du médiator,"
         : e.finger && e[3] > 0
           ? fingerNames[e.finger - 1][0].toUpperCase() +
             fingerNames[e.finger - 1].slice(1) +
-            " finger,"
+            ","
           : "";
   const where =
     e[3] < 0
-      ? "muted " + stringName(e[2]) + " string"
+      ? "corde de " + stringName(e[2]) + " étouffée"
       : e[3] === 0
-        ? "open " + stringName(e[2]) + " string"
-        : stringName(e[2]) + " string, fret " + fret(e[3]);
+        ? "corde de " + stringName(e[2]) + " à vide"
+        : "corde de " + stringName(e[2]) + ", frette " + fret(e[3]);
   const how = [];
-  if (f.j === "H") how.push("hammer on, no pick");
-  if (f.j === "P") how.push("pull off, flicking the string as you leave");
+  if (f.j === "H") how.push("hammer-on, sans médiator");
+  if (f.j === "P") how.push("pull-off, en tirant la corde en partant");
   if (f.b) {
     const top = Math.max(...f.b.filter((_, i) => i % 2)) / 2,
       neck = neckNow(),
       push = neck ? neck.bendPush(e[2], Math.max(1, e[3]), top) : 0;
     how.push(
-      (f.b[1] ? "pre-bend " : "bend up ") +
+      (f.b[1] ? "pré-bend " : "bend de ") +
         steps(top) +
         (push
-          ? " (push " +
+          ? " (pousse de " +
             (push * 1000).toFixed(0) +
-            " mm " +
-            (neck.bendDir(e[2]) > 0 ? "up" : "down") +
+            " mm vers le " +
+            (neck.bendDir(e[2]) > 0 ? "haut" : "bas") +
             ")"
           : "") +
         (f.b.at(-1) < Math.max(...f.b.filter((_, i) => i % 2))
-          ? ", then release"
+          ? ", puis relâche"
           : ""),
     );
   }
-  if (f.s > 0 && f.d) how.push("slide to fret " + fret(e[3] + f.d));
-  if (f.v) how.push("vibrato from the wrist");
+  if (f.s > 0 && f.d) how.push("slide vers la frette " + fret(e[3] + f.d));
+  if (f.v) how.push("vibrato du poignet");
   if (f.h)
     how.push(
       f.h === "NH"
-        ? "touch above the fret wire, don't press"
+        ? "effleure au-dessus de la frette, sans appuyer"
         : names[f.h].toLowerCase(),
     );
   if (e[4] < 0) how.push("palm mute");
-  if (f.o) how.push("let it ring");
+  if (f.o) how.push("laisse sonner");
   const line =
     (who ? who + " " : "") + where + (how.length ? ": " + how.join(", ") : "");
   return line[0].toUpperCase() + line.slice(1);
@@ -294,8 +294,8 @@ function moveWords(frame) {
       .map((g, i) =>
         g && g.a.some((e) => notes.includes(e))
           ? fingerNames[i] +
-            (g.a.length > 1 ? " barre " : " " + stringName(g.a[0][2]) + " ") +
-            "fret " +
+            (g.a.length > 1 ? " barré " : " " + stringName(g.a[0][2]) + " ") +
+            "frette " +
             fret(g.f)
           : null,
       )
@@ -304,20 +304,20 @@ function moveWords(frame) {
       dead = notes.filter((e) => e[3] < 0).length,
       ring = notes.length - dead;
     line = ring
-      ? (ring > 1 ? ring + " strings: " : "One string: ") +
-        [...held, open && open + " open", dead && dead + " muted"]
+      ? (ring > 1 ? ring + " cordes : " : "Une corde : ") +
+        [...held, open && open + " à vide", dead && dead + " étouffée" + (dead > 1 ? "s" : "")]
           .filter(Boolean)
           .join(", ") +
         (notes.some((e) => e[4] < 0) ? ", palm mute" : "")
-      : "Muted strum over " + dead + " strings";
+      : "Gratté étouffé sur " + dead + " cordes";
   }
   const pick = frame.strokes.length && !fingerBass();
   return (
     line +
     (pick
       ? frame.stroke > 0
-        ? " · ↓\u00a0downstroke"
-        : " · ↑\u00a0upstroke"
+        ? " · ↓\u00a0vers le bas"
+        : " · ↑\u00a0vers le haut"
       : "")
   );
 }
@@ -334,11 +334,11 @@ function coach() {
   $("nowMove").textContent = jam
     ? noteWords(jam.e)
     : i < 0
-      ? "Get ready"
+      ? "Prépare-toi"
       : moveWords(frames[i][1]);
   $("nextMove").textContent = frames[i + 1]
     ? moveWords(frames[i + 1][1])
-    : "End of the part";
+    : "Fin de la partie";
   for (const line of $("coach").children) fitLine(line);
 }
 
@@ -373,8 +373,8 @@ const syncKey = () => "stage-sync-" + (song.id || song.name);
 function showSync(save) {
   const n = syncPoints.length;
   $("syncInfo").textContent = n
-    ? n + (n === 1 ? " sync point" : " sync points")
-    : "Play, then press Starts now as that bar begins. Two or more points follow the band's tempo.";
+    ? n + (n === 1 ? " point de synchro" : " points de synchro")
+    : "Lance la lecture, puis appuie sur Commence maintenant quand cette mesure commence. Deux points ou plus suivent le tempo du groupe.";
   $("syncClear").hidden = !n;
   $("offset").disabled = !!n;
   if (save)
@@ -465,5 +465,5 @@ $("pasteTab").onclick = () => {
 $("pasteGo").onclick = () => {
   const text = $("pasteText").value;
   $("paste").close();
-  openFiles([new File([text], "Pasted tab.txt", { type: "text/plain" })]);
+  openFiles([new File([text], "Tablature collée.txt", { type: "text/plain" })]);
 };

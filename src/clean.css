@@ -320,7 +320,7 @@
     box-shadow: none;
   }
   .trio output::before {
-    content: "Speed";
+    content: "Vitesse";
     color: var(--ink2);
     font-weight: 600;
   }

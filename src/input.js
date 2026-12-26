@@ -80,19 +80,19 @@ async function openMic(id = null) {
     const disk = safari && location.protocol === "file:";
     notifyImport(
       disk
-        ? "Safari does not let a page opened from your disk hear your guitar. Open this same file in Edge or Chrome."
+        ? "Safari ne laisse pas une page ouverte depuis ton disque entendre ta guitare. Ouvre ce même fichier dans Edge ou Chrome."
         : e.name === "NotFoundError"
-          ? "No input found. Plug in your audio interface or a microphone."
+          ? "Aucune entrée trouvée. Branche ton interface audio ou un micro."
           : e.name === "NotReadableError"
-            ? "Another app is using this input. Close it, then try again."
-            : "The input is blocked. Allow the microphone for this page in your browser, then try again. Audio interfaces count as a microphone too.",
+            ? "Une autre appli utilise cette entrée. Ferme-la, puis réessaie."
+            : "L’entrée est bloquée. Autorise le micro pour cette page dans ton navigateur, puis réessaie. Les interfaces audio comptent aussi comme un micro.",
       true,
-      tuning() ? null : ["Show me a demo take", () => demoTake()],
+      tuning() ? null : ["Montre-moi une prise démo", () => demoTake()],
     );
     return false;
   }
   const track = ears.stream.getAudioTracks()[0];
-  ears.name = plainName(track.label) || "Microphone";
+  ears.name = plainName(track.label) || "Micro";
   ears.id = track.getSettings?.().deviceId;
   ears.power = [0, 0];
   ears.lane = 0;
@@ -120,7 +120,7 @@ async function openMic(id = null) {
   ears.source.connect(ears.node).connect(mute).connect(ac.destination);
   track.onended = () => {
     closeMic();
-    notifyImport("The input was unplugged.");
+    notifyImport("L’entrée a été débranchée.");
   };
   ears.on = true;
   press("mic", true);
@@ -277,7 +277,7 @@ $("inputDevice").onchange = (e) => changeInput(e.target.value);
 async function showInput() {
   const on = ears.on,
     pick = $("inputDevice");
-  $("inputOff").textContent = on ? "Turn off" : "Turn on";
+  $("inputOff").textContent = on ? "Désactiver" : "Activer";
   $("inputOff").classList.toggle("hot", !on);
   $("inputMore").hidden = !on;
   for (const b of $("inputKind").children)
@@ -287,8 +287,8 @@ async function showInput() {
   press("monitor", !!ears.amp);
   $("monitorLevel").value = +(keep("monitorLevel") || 60);
   $("monitorNote").textContent = direct()
-    ? "If it feels late, listen through your interface instead."
-    : "Only with headphones: next to speakers a microphone howls.";
+    ? "Si ça semble en retard, écoute plutôt par ton interface."
+    : "Seulement avec un casque : près des haut-parleurs, un micro siffle.";
   if (!on) return;
   const list = await listInputs().catch(() => []),
     now =
@@ -344,12 +344,12 @@ function inputFrame() {
   $("inputLevel").dataset.state = top > -1 ? "hot" : top > -30 ? "good" : "low";
   $("inputSays").textContent =
     top > -1
-      ? "Too loud: turn the gain on your interface down a little."
+      ? "Trop fort : baisse un peu le gain de ton interface."
       : top < -58
-        ? "Nothing yet. Play a string, and check the cable and your guitar's volume knob."
+        ? "Rien pour l’instant. Joue une corde, et vérifie le câble et le volume de ta guitare."
         : top < -30
-          ? "Quiet, but fine. Turn the gain up if notes get missed."
-          : "Good level.";
+          ? "Faible, mais correct. Monte le gain si des notes sont manquées."
+          : "Bon niveau.";
   const near = Math.round(cents);
   $("inputNote").textContent =
     cents === cents

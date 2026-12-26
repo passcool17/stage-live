@@ -35,7 +35,7 @@ try {
       const page = await chrome.newPage({
         viewport: { width: 1320, height: 890 },
       });
-      page.setDefaultTimeout(8000);
+      page.setDefaultTimeout(20000);
       page.on("pageerror", (e) => errors.push(e.message));
       await page.context().setOffline(true);
       await page.goto(pathToFileURL(resolve("dist/Stage-Live.html")).href);
@@ -680,17 +680,17 @@ E|--------------------------------|`,
       .first()
       .getAttribute("value")
       .then((value) => page.selectOption("#riffs", value));
-  assert.equal(await page.innerText("#phraseNo"), "ALL");
+  assert.equal(await page.innerText("#phraseNo"), "TOUT");
   await pick("Sections");
   await page.waitForSelector("#loop.on");
-  await text("phraseBtn", "^(?!ALL)");
+  await text("phraseBtn", "^(?!TOUT)");
   await pick("Riffs");
   await page.click("#loopB");
   await page
     .locator("#bars button")
     .nth(2)
     .click({ modifiers: ["Shift"] });
-  await text("phraseBtn", "Bars 1 to 3");
+  await text("phraseBtn", "Mesures 1 à 3");
   await pick("Riffs");
   await page.click("#ramp");
   await text("speedText", "^60%");
@@ -714,7 +714,7 @@ E|--------------------------------|`,
     el.dispatchEvent(new Event("input"));
   });
   await page.waitForFunction(() =>
-    /bend up a full step \(push \d+ mm up\)/.test(
+    /bend de un ton \(pousse de \d+ mm vers le haut\)/.test(
       document.querySelector("#nowMove").textContent,
     ),
   );

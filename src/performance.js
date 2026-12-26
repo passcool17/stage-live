@@ -188,10 +188,10 @@ function articulation(frame) {
   if (f.h === "PH") return "Pinch";
   if (f.r) return "Tremolo";
   if (k === 1 && fingerBass())
-    return frame.pickNo % 2 ? "Index pluck" : "Middle pluck";
+    return frame.pickNo % 2 ? "Pincé de l’index" : "Pincé du majeur";
   return (
-    (frame.stroke > 0 ? "↓ Down" : "↑ Up") +
-    (frame.strokes.length > 1 ? "strum" : "pick")
+    (frame.stroke > 0 ? "↓ Bas" : "↑ Haut") +
+    (frame.strokes.length > 1 ? " (gratté)" : "")
   );
 }
 function fingerBass() {
@@ -457,10 +457,10 @@ function playStrings(model) {
       (parts.length
         ? parts.join(" · ")
         : F.a === "tapping"
-          ? "Right hand"
+          ? "Main droite"
           : e[3] < 0
-            ? "Mute"
-            : "Open") +
+            ? "Étouffé"
+            : "À vide") +
       "   |   " +
       articulation(A);
   }

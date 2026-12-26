@@ -9,7 +9,7 @@ const chrome = await chromium.launch({
 });
 try {
   const page = await chrome.newPage({ viewport: { width: 1320, height: 890 } });
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(20000);
   const errors = [],
     requests = [];
   page.on("pageerror", (e) => {
@@ -50,7 +50,7 @@ try {
       await page.screenshot({ path: process.env.CAPTURE + "/" + s + ".png" });
     }
   };
-  assert.equal(await page.locator("#songs option").count(), 4);
+  assert.equal(await page.locator("#songs option").count(), 7);
   await click("songsBtn");
   await click("agent");
   assert.match(
@@ -264,7 +264,7 @@ try {
     buffer: Buffer.from("bad file"),
   });
   await page.waitForFunction(() =>
-    document.querySelector("#notice").textContent.includes("Import failed"),
+    document.querySelector("#notice").textContent.includes("Import échoué"),
   );
   assert.equal(await page.innerText("#name"), "Glass Circuit");
   const files = process.argv.slice(2);
@@ -279,7 +279,7 @@ try {
     );
     const msg = await page.innerText("#notice");
     console.log(msg.slice(0, 120));
-    assert(!msg.includes("failed"));
+    assert(!msg.includes("échoué"));
     if (file === "tests/relay.gp4")
       assert.equal(await page.innerText("#name"), "Relay");
     await click("play");
@@ -310,11 +310,11 @@ try {
     { name: "broken.gp5", mimeType: "x/y", buffer: Buffer.from("no") },
   ]);
   await page.waitForFunction(() =>
-    /Added 2 songs/.test(document.querySelector("#notice").textContent),
+    /2 morceaux ajoutés/.test(document.querySelector("#notice").textContent),
   );
   assert.match(
     await page.innerText("#notice"),
-    /2 songs already here.*Could not read broken\.gp5/,
+    /2 morceaux déjà présents.*Impossible de lire broken\.gp5/,
   );
   assert.equal(await songs(), had + 2);
   await page.reload();

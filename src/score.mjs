@@ -58,7 +58,7 @@ function timeline(score, settings) {
   generator.generate();
   const played = generator.tickLookup.masterBars;
   if (!played.length || played.length > 4000)
-    throw Error("Unsupported score length.");
+    throw Error("Durée de partition non prise en charge.");
   const changes = [{ tick: 0, ms: 0, bpm: score.tempo || 120 }];
   for (const bar of played)
     for (const item of bar.tempoChanges) {
@@ -98,7 +98,7 @@ function timeline(score, settings) {
   ]);
   const dur = ms(played.at(-1).end);
   if (!Number.isFinite(dur) || dur < 100 || dur > 7200000)
-    throw Error("Unsupported running time.");
+    throw Error("Durée non prise en charge.");
   return { played, bars, dur, ms };
 }
 
@@ -175,13 +175,13 @@ function effects(n, b) {
   return f;
 }
 
-export function readScore(bytes, filename = "Untitled") {
-  if (!bytes.length) throw Error("Choose a non-empty file.");
-  if (bytes.length > 8388608) throw Error("Choose a score smaller than 8 MiB.");
+export function readScore(bytes, filename = "Sans titre") {
+  if (!bytes.length) throw Error("Choisis un fichier non vide.");
+  if (bytes.length > 8388608) throw Error("Choisis une partition de moins de 8 Mio.");
   const settings = new Settings();
   const score = importer.ScoreLoader.loadScoreFromBytes(bytes, settings);
   if (score.masterBars.length > 4000 || score.tracks.length > 64)
-    throw Error("Score exceeds the import limits.");
+    throw Error("La partition dépasse les limites d’import.");
   const { played, bars, dur, ms } = timeline(score, settings);
   const tracks = [],
     warnings = [];
@@ -190,7 +190,7 @@ export function readScore(bytes, filename = "Untitled") {
     for (const staff of tr.staves) {
       const instrument = voice(tr, staff);
       if (!instrument) {
-        warnings.push("Unsupported string count on " + cleanText(tr.name));
+        warnings.push("Nombre de cordes non pris en charge sur " + cleanText(tr.name));
         continue;
       }
       const [name, kind, tune] = instrument,
@@ -205,7 +205,7 @@ export function readScore(bytes, filename = "Untitled") {
             const t = ms(tick),
               end = ms(tick + beat.playbackDuration);
             for (const note of beat.notes) {
-              if (++total > 150000) throw Error("Score exceeds 150,000 notes.");
+              if (++total > 150000) throw Error("La partition dépasse 150 000 notes.");
               const string = kind < 2 ? note.string - 1 : note.realValue;
               if (
                 !Number.isInteger(string) ||
@@ -261,14 +261,14 @@ export function readScore(bytes, filename = "Untitled") {
       const capo = kind < 2 && staff.capo;
       tracks.push([name, kind, tune, events, ...(capo ? [capo] : [])]);
     }
-  if (!tracks.length) throw Error("No supported notes in this score.");
-  if (tracks.length > 32) throw Error("Choose a score with at most 32 parts.");
+  if (!tracks.length) throw Error("Aucune note prise en charge dans cette partition.");
+  if (tracks.length > 32) throw Error("Choisis une partition de 32 parties au plus.");
   return {
-    artist: cleanText(score.artist) || "My tabs",
+    artist: cleanText(score.artist) || "Mes tablatures",
     name:
       cleanText(score.title) ||
       cleanText(filename.replace(/\.gp[x345]?$/i, "")) ||
-      "Untitled",
+      "Sans titre",
     album: cleanText(score.album),
     offset: 0,
     dur,

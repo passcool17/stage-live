@@ -1295,7 +1295,7 @@ header {
     inset -1px 0 0 #fff9;
 }
 .trio output::before {
-  content: "SPEED";
+  content: "VITESSE";
   font-size: 18px;
 }
 #ab {
@@ -2282,6 +2282,12 @@ kbd {
 #songs {
   display: none;
 }
+#library #formats {
+  display: block;
+  margin-top: 10px;
+  color: var(--dim);
+  line-height: 1.35;
+}
 #library #status {
   display: block;
   margin-top: 10px;
@@ -2471,4 +2477,17 @@ dialog textarea {
   #curtain span::before {
     animation: none;
   }
+}
+
+#pitchToggle {
+  display: inline-flex;
+  gap: 4px;
+}
+#pitchToggle button {
+  min-height: 36px;
+  padding: 4px 8px;
+  font: inherit;
+}
+#pitchToggle button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
 }

@@ -184,7 +184,7 @@ function listPhrases() {
     phraseList = [
       {
         ...{ from: 0, to: song.bars.length - 1, start: 0, end: song.dur },
-        ...{ section: "", id: 1, times: 1, name: "Whole song" },
+        ...{ section: "", id: 1, times: 1, name: "Morceau entier" },
       },
     ];
 }
@@ -198,7 +198,7 @@ const rangeOf = (p) => [p.start, p.end, p.from, p.to];
 const twoDigits = (n) => String(n).padStart(2, "0");
 // What the orange key says about the chosen passage
 function chosen() {
-  if (!loopRange) return ["ALL", "Whole song"];
+  if (!loopRange) return ["TOUT", "Morceau entier"];
   if (loopRange.name) return loopRange.name;
   const [start, end, from, to] = loopRange,
     i = phraseList.findIndex((p) => p.start === start && p.end === end);
@@ -206,8 +206,8 @@ function chosen() {
   return [
     from === to ? String(from + 1) : from + 1 + "–" + (to + 1),
     from === to
-      ? "Bar " + (from + 1)
-      : "Bars " + (from + 1) + " to " + (to + 1),
+      ? "Mesure " + (from + 1)
+      : "Mesures " + (from + 1) + " à " + (to + 1),
   ];
 }
 function setPassage(range) {
@@ -246,12 +246,12 @@ function phraseRow(number, name, note, sel, act) {
 function openPhrases() {
   if (deck === "training") return openDrills();
   listPhrases();
-  $("phrasesTitle").textContent = "Choose a phrase";
+  $("phrasesTitle").textContent = "Choisir une phrase";
   const list = $("phraseList"),
     [number] = chosen(),
     now = phraseAt(pos);
   list.replaceChildren(
-    phraseRow("ALL", "Whole song", fmt(song.dur), !loopRange, () =>
+    phraseRow("TOUT", "Morceau entier", fmt(song.dur), !loopRange, () =>
       setPassage(null),
     ),
     ...nextRows(),
@@ -270,10 +270,10 @@ function openPhrases() {
           const { from, start } = p,
             { to, end } = phraseList[last],
             range = [start, end, from, to];
-          range.name = ["ALL", section];
+          range.name = ["TOUT", section];
           list.append(
             phraseRow(
-              "ALL",
+              "TOUT",
               section,
               fmt(start),
               loopRange?.[0] === start && loopRange[1] === end,
@@ -421,7 +421,7 @@ const moveName = (e) => {
   if (f.j === "H") return "HAMMER-ON";
   if (f.j === "P") return "PULL-OFF";
   if (f.v) return "VIBRATO";
-  if (e[3] < 0) return "MUTE";
+  if (e[3] < 0) return "ÉTOUFFÉ";
   return e[4] < 0 ? "PALM MUTE" : "";
 };
 function drawGuide(changed = false) {
@@ -636,7 +636,7 @@ function drawGuide(changed = false) {
       ...[x, y, f, NECK_INK.live],
       e[5]?.a === "tapping" ? "T" : e.finger || "",
     );
-    const word = e[3] ? moveName(e) : "OPEN";
+    const word = e[3] ? moveName(e) : "À VIDE";
     if (word && !said.has(word)) {
       said.add(word);
       g.font = face(17, 800);
@@ -679,7 +679,7 @@ function drawGuide(changed = false) {
     g.lineWidth = 1.5;
     g.strokeStyle = "#ffd3c8";
     g.stroke();
-    say(g, "YOU", x, y + 0.5, "#fff4ec", face(Math.min(16, tall * 1.7), 800));
+    say(g, "TOI", x, y + 0.5, "#fff4ec", face(Math.min(16, tall * 1.7), 800));
   }
 }
 const openLetter = (s) => letter(part[2][s], inFlats(part[2]));
@@ -715,7 +715,7 @@ function deckFrame() {
   $("speedText").textContent = Math.round(speed * 100) + "%";
   turnSpeed();
   $("hint").textContent =
-    number === "ALL" && !loopRange && deck !== "training"
+    number === "TOUT" && !loopRange && deck !== "training"
       ? twoDigits(phraseAt(pos) + 1) + "  " + phraseList[phraseAt(pos)].name
       : "";
 }

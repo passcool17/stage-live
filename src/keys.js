@@ -182,7 +182,7 @@ function keysVoice(label, m, when, dur, env) {
       .reduce((a, b) => (Math.abs(a[1] - m) < Math.abs(b[1] - m) ? a : b));
     let s = ac.createBufferSource();
     s.buffer = unpack(row);
-    s.playbackRate.value = 2 ** ((m - row[1]) / 12);
+    s.playbackRate.value = 2 ** ((m - row[1]) / 12) * concertRatio();
     s.loop = type !== 5;
     s.loopStart = row.start;
     s.loopEnd = row.end;
@@ -191,7 +191,7 @@ function keysVoice(label, m, when, dur, env) {
   }
   let o = ac.createOscillator(),
     voice = label.includes("guide");
-  o.frequency.value = freq(m);
+  o.frequency.value = freq(m) * concertRatio();
   if (voice) o.type = "sine";
   else {
     let harmonics =

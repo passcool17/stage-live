@@ -100,6 +100,8 @@ async function open(name, check) {
   page.setDefaultTimeout(20000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.context().setOffline(true);
+  // These checks feed tones made at A = 440 Hz.
+  await page.addInitScript(() => localStorage.setItem("stage.live.tuneA", "440"));
   await page.addInitScript(
     `(${guitarist})(${JSON.stringify(pluck.toString())}, ${JSON.stringify(NOTES)})`,
   );
@@ -137,18 +139,18 @@ const checks = {
     await page.reads("liveScore", "^1 / 8$");
     // Two frets too low. The tab stays, says so and shows it on the neck.
     await play(page, NOTES[0].midi - 2);
-    await page.reads("liveSays", "That was fret 3. Go two frets higher");
+    await page.reads("liveSays", "C’était la frette 3. Va deux frettes plus haut");
     assert.equal(await page.innerText("#liveScore"), "1 / 8");
     // The string beside it, at the same fret
     await page.waitForTimeout(500);
     await play(page, NOTES[0].midi + 4);
-    await page.reads("liveSays", "That was the B string. Go to the G");
+    await page.reads("liveSays", "C’était la corde de B. Va sur celle de G");
     for (const [i, { midi }] of NOTES.entries()) {
       await page.reads("liveScore", `^${i + 1} / 8$`);
       await page.waitForTimeout(450);
       await play(page, midi);
     }
-    await page.reads("liveSays", "^7 of 8 at the first try");
+    await page.reads("liveSays", "^7 sur 8 du premier coup");
     await page.reads("liveScore", "^1 / 8$");
     // Off again: nothing is left on the tab.
     await page.keyboard.press("w");
@@ -158,19 +160,19 @@ const checks = {
   async along(page) {
     await page.evaluate(() => guitarist.join((i) => (i === 3 ? 1 : 0)));
     await page.keyboard.press("a");
-    await page.reads("liveSays", "Press Play");
+    await page.reads("liveSays", "Appuie sur Lecture");
     await page.click("#play");
-    await page.reads("liveSays", "The B string: fret 8, not fret 9");
-    await page.reads("liveSays", "^88% right");
+    await page.reads("liveSays", "La corde de B : frette 8, pas frette 9");
+    await page.reads("liveSays", "^88% juste");
     // Once more, in a loop: the next round is counted for itself.
     await page.click("#loop");
     await page.click("#play");
     await page.reads("liveScore", "^100%$");
-    await page.reads("liveSays", "^88% right");
+    await page.reads("liveSays", "^88% juste");
     await page.click("#play");
     // What was played is remembered.
     await page.click("#phraseBtn");
-    assert.match(await page.innerText("#phraseList"), /NEXT UP/i);
+    assert.match(await page.innerText("#phraseList"), /À TRAVAILLER/i);
     await page.keyboard.press("Escape");
     console.log("Play along: 7 of 8 notes right, twice in a loop");
   },
@@ -179,7 +181,7 @@ const checks = {
     await page.click("[data-live=coach]");
     await page.reads("speedText", "60%");
     await page.reads("speedText", "75%");
-    await page.reads("liveSays", "clean. Up to 75%");
+    await page.reads("liveSays", "propre. On monte à 75");
     assert.equal(await page.locator("#liveSteps .done").count(), 3);
     await page.keyboard.press("c");
     assert.equal(await page.getAttribute("body", "data-live"), null);
@@ -196,7 +198,7 @@ const checks = {
       for (let i = 4; i < 12; i++)
         guitarist.play(50, 0.3, first + i * 0.6 + 0.05);
     });
-    await page.reads("timingSays", "^Saved: your notes arrive [4-7]. ms");
+    await page.reads("timingSays", "^Enregistré : tes notes arrivent [4-7]. ms");
     console.log("Timing: " + (await page.innerText("#timingSays")));
   },
 };

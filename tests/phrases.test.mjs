@@ -49,7 +49,7 @@ test("phrases cover every note once, in order, a few bars at a time", () => {
 });
 
 test("a phrase is named after what is played", () => {
-  assert.match(names(tab("-7b9---7---5---7-"))[0], /^Opening bend/);
+  assert.match(names(tab("-7b9---7---5---7-"))[0], /^Bend d’ouverture/);
   assert.match(names(tab("-5h7-5h7-5h7-5h7-"))[0], /^Hammer-ons/);
   assert.match(names(tab("-9---7---5---2---"))[0], /descent/i);
   assert.match(names(tab("-5---5---5---5---", "-5---5---5---5---"))[0], /hord/);
@@ -84,7 +84,7 @@ test("tunings have names", () => {
     down = (n) => usual.map((m) => m - n);
   assert.equal(tuningName(usual), "");
   assert.equal(tuningName([28, 33, 38, 43]), "");
-  assert.equal(tuningName(down(1)), "Half step down");
+  assert.equal(tuningName(down(1)), "1 demi-ton plus bas");
   assert.equal(tuningName([38, ...usual.slice(1)]), "Drop D");
   assert.equal(tuningName([37, ...down(1).slice(1)]), "Drop C♯");
   assert.equal(tuningName([38, 45, 50, 55, 57, 62]), "DADGAD");

@@ -31,18 +31,18 @@ const OPEN = [
   ["Open E", [40, 47, 52, 56, 59, 64]],
   ["Open A", [40, 45, 52, 57, 61, 64]],
   ["Open C", [36, 43, 48, 55, 60, 64]],
-  ["Open D minor", [38, 45, 50, 53, 57, 62]],
-  ["Open E minor", [40, 47, 52, 55, 59, 64]],
+  ["Open D mineur", [38, 45, 50, 53, 57, 62]],
+  ["Open E mineur", [40, 47, 52, 55, 59, 64]],
 ];
 const SHIFTS = {
-  "-5": "2½ steps down",
-  "-4": "2 steps down",
-  "-3": "1½ steps down",
-  "-2": "Whole step down",
-  "-1": "Half step down",
+  "-5": "2 tons et demi plus bas",
+  "-4": "2 tons plus bas",
+  "-3": "1 ton et demi plus bas",
+  "-2": "1 ton plus bas",
+  "-1": "1 demi-ton plus bas",
   0: "",
-  1: "Half step up",
-  2: "Whole step up",
+  1: "1 demi-ton plus haut",
+  2: "1 ton plus haut",
 };
 // What a tuning is called. Empty for the usual one.
 export function tuningName(tune) {
@@ -66,11 +66,11 @@ export function tunings(strings) {
     drop = (by) => moved(base, by, -2);
   return [
     [
-      "Usual",
+      "Courants",
       [0, -1, -2, ...(six ? [-3, -4] : [])].map((by) => moved(base, by)),
     ],
-    ["Dropped", (six ? [0, -1, -2, -3] : [0]).map(drop)],
-    ["Open and others", six ? OPEN.map(([, t]) => t) : []],
+    ["Drop", (six ? [0, -1, -2, -3] : [0]).map(drop)],
+    ["Open et autres", six ? OPEN.map(([, t]) => t) : []],
   ].filter(([, list]) => list.length);
 }
 
@@ -92,15 +92,15 @@ export function whichString(midi, target, last = []) {
 }
 
 const STEPS = {
-  1: "a half step",
-  2: "a whole step",
-  3: "a step and a half",
-  4: "two steps",
-  5: "two and a half steps",
+  1: "d’un demi-ton",
+  2: "d’un ton",
+  3: "d’un ton et demi",
+  4: "de deux tons",
+  5: "de deux tons et demi",
 };
 export const stepWords = (semis) =>
   STEPS[Math.abs(Math.round(semis))] ||
-  Math.abs(Math.round(semis)) + " semitones";
+  Math.abs(Math.round(semis)) + " demi-tons";
 
 // The strings to turn, and which way: [{ i, from, to, by }]
 export const changes = (from, to) =>
@@ -111,34 +111,34 @@ export const changes = (from, to) =>
   );
 // "Turn string 6 down a whole step, E to D" or "All six down a half step"
 export function changeWords(from, to) {
-  if (from.length !== to.length) return "Tune to " + spell(to);
+  if (from.length !== to.length) return "Accorde-toi en " + spell(to);
   const list = changes(from, to),
     n = to.length;
   if (!list.length) return "";
   const { by } = list[0],
-    way = by < 0 ? "down " : "up ";
+    way = by < 0 ? "plus bas " : "plus haut ";
   if (list.length === n && list.every((c) => c.by === by))
-    return "All strings " + way + stepWords(by);
+    return "Toutes les cordes " + way + stepWords(by);
   if (list.length > 2)
     return (
-      "Strings " +
+      "Les cordes " +
       list
         .map((c) => n - c.i)
         .join(", ")
-        .replace(/, (\d+)$/, " and $1") +
-      " change: tune to " +
+        .replace(/, (\d+)$/, " et $1") +
+      " changent : accorde-toi en " +
       spell(to)
     );
   return list
     .map(
       (c, k) =>
-        (k ? "string " : "String ") +
+        (k ? "corde " : "Corde ") +
         (n - c.i) +
-        (c.by < 0 ? " down " : " up ") +
+        (c.by < 0 ? " plus bas " : " plus haut ") +
         stepWords(c.by) +
         ", " +
         letter(c.from, inFlats(from)) +
-        " to " +
+        " à " +
         letter(c.to, inFlats(to)),
     )
     .join("; ");
@@ -239,21 +239,21 @@ const middle = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
 // What to do about it, for a string `cents` away from its note
 export function advice(cents, turning = 0) {
   const far = Math.abs(cents),
-    way = cents < 0 ? "Tighten" : "Loosen";
-  if (far <= 3) return ["In tune", 0];
+    way = cents < 0 ? "Tends" : "Détends";
+  if (far <= 3) return ["Accordée", 0];
   // Turning is only wrong when it takes the note further away.
   if (turning && far > 12 && Math.sign(cents) === turning)
-    return ["Other way", cents < 0 ? 1 : -1];
+    return ["Dans l’autre sens", cents < 0 ? 1 : -1];
   if (far >= 70) {
     const semis = Math.round(far / 100);
     return [
-      way + " " + (semis > 0 ? stepWords(semis) : "a little"),
+      way + " " + (semis > 0 ? stepWords(semis) : "un peu"),
       cents < 0 ? 1 : -1,
     ];
   }
-  if (far > 14) return [way + " a little", cents < 0 ? 1 : -1];
+  if (far > 14) return [way + " un peu", cents < 0 ? 1 : -1];
   return [
-    cents < 0 ? "A hair tighter" : "A hair looser",
+    cents < 0 ? "Un poil plus tendu" : "Un poil plus lâche",
     ...[cents < 0 ? 1 : -1],
   ];
 }

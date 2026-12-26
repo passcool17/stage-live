@@ -61,7 +61,7 @@ function buildMixer() {
     slider.max = 200;
     slider.step = 1;
     slider.oninput = () => setLevel(j, +slider.value);
-    amount.title = "Reset " + label + " to 100%";
+    amount.title = "Remettre " + label + " à 100 %";
     amount.setAttribute("aria-label", amount.title);
     amount.onclick = () => setLevel(j, 100);
     row.append(text, slider, amount);
@@ -84,18 +84,18 @@ function updateMixer() {
   if (key === mixerState) return;
   mixerState = key;
   $("quickWrap").hidden = mode === 2 || !$("panel").hidden;
-  $("quick").setAttribute("aria-label", part[0] + " volume");
-  $("quickWrap").title = part[0] + " volume";
+  $("quick").setAttribute("aria-label", "Volume : " + part[0]);
+  $("quickWrap").title = "Volume : " + part[0];
   $("quickWrap").style.setProperty("--color", colors[k]);
   $("faders").hidden = $("resetLevels").hidden = mode === 2;
   $("mixHint").textContent =
     mode === 2
-      ? "Local recordings have a single mixed audio track. Select Simulation to change individual volumes."
+      ? "Les enregistrements locaux ont une seule piste audio mixée. Choisis Simulation pour régler chaque volume."
       : solo || mode === 1
-        ? "Only " +
+        ? "Seulement " +
           part[0] +
-          " is playing. Other levels apply when the band returns."
-        : "100% is the original level. Tap a percentage to reset it.";
+          " joue. Les autres niveaux s’appliquent au retour du groupe."
+        : "100 % est le niveau d’origine. Touche un pourcentage pour le remettre.";
   levelUI.forEach(({ row }, j) => {
     let audible = solo || mode === 1 ? fi === j : !muted[j];
     row.classList.toggle("quiet", !audible);

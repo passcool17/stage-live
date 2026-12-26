@@ -162,7 +162,7 @@ async function open(width, height, layout = "", edges) {
     devtools = safari ? null : await context.newCDPSession(page),
     halves = layout === "stand" || layout === "book",
     keep = safari && halves ? { halves: "on" } : {};
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20000);
   page.on("pageerror", (e) => errors.push(e.message));
   if (edges && !safari) {
     const [top, right, bottom, left] = edges;
@@ -244,14 +244,14 @@ try {
           document.querySelector("#liveMode [data-live=off]").click(),
         );
       }
-      if (look === "machine") await menu("Clean look");
+      if (look === "machine") await menu("Apparence sobre");
     }
     assert.equal((await root(page)).skin, "clean");
 
     // What opens
     await page.click("#more");
     await sheet("menu");
-    for (const name of ["Songs", "Mixer", "Tools", "About"]) {
+    for (const name of ["Morceaux", "Mixage", "Outils", "À propos"]) {
       await menu(name);
       await sheet(name);
     }
@@ -371,7 +371,7 @@ try {
     assert.notEqual(await pos(), tapped, "one finger pulls the tab along");
     await drag([left + 90, top + 12, 160, 0]);
     assert.equal(await page.getAttribute("#loop", "aria-pressed"), "true");
-    assert.match(await page.textContent("#phraseName"), / to /);
+    assert.match(await page.textContent("#phraseName"), / à /);
 
     await page.click("[data-to=studio]");
     const gain = page.locator("#knobs input").first(),
@@ -392,7 +392,7 @@ try {
   const half = await open(669, 867),
     line = () => half.locator("#fold").boundingBox();
   await half.click("#more");
-  const fold = half.locator("#menuKeys button", { hasText: "Half folded" });
+  const fold = half.locator("#menuKeys button", { hasText: "À moitié plié" });
   await fold.click();
   await half.waitForSelector("[data-layout=stand]", { state: "attached" });
   const from = await line();

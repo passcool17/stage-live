@@ -1,21 +1,21 @@
 const hitNames = [
-  "Kick",
-  "Snare",
-  "Hi-hat",
-  "Open hat",
-  "L crash",
+  "Grosse caisse",
+  "Caisse claire",
+  "Charleston",
+  "Charleston ouvert",
+  "Crash G",
   "Ride",
   "Tom 1",
   "Tom 2",
   "Tom 3",
   "Aux",
-  "Floor tom",
-  "R crash",
+  "Tom basse",
+  "Crash D",
   "China",
   "Splash",
-  "L ride",
-  "Bell",
-  "L kick",
+  "Ride G",
+  "Cloche",
+  "Grosse caisse G",
 ];
 const midiDrum = {
   35: 16,
@@ -46,12 +46,12 @@ function piece(m) {
 function drumName(m) {
   return (
     {
-      44: "Hat pedal",
-      37: "Rim",
+      44: "Pédale charleston",
+      37: "Cercle",
       60: "Bongo",
-      61: "Low bongo",
+      61: "Bongo grave",
       63: "Conga",
-      64: "Low conga",
+      64: "Conga grave",
       69: "Cabasa",
       70: "Maracas",
       73: "Güiro",
@@ -66,7 +66,7 @@ function isolated(m) {
   return iso === 6 ? !foot : iso === 7 ? foot : iso === g;
 }
 const family = [0, 1, 3, 3, 4, 4, 2, 2, 2, 5, 2, 4, 4, 4, 4, 4, 0],
-  groups = ["Kick", "Snare", "Toms", "Hats", "Cymbals", "Aux", "Hands", "Feet"],
+  groups = ["Grosse caisse", "Caisse claire", "Toms", "Charlestons", "Cymbales", "Aux", "Mains", "Pieds"],
   palette = ["#ff8663", "#ffcd60", "#73e2cc", "#ade6ff", "#c2a1ff", "#faa5bd"];
 let iso = -1,
   openHat = null,
@@ -141,7 +141,7 @@ function drillSetup() {
   drumIndex = channels.findIndex((t) => t[1] === 2);
   $("drums").hidden = drumIndex < 0;
   iso = -1;
-  $("drums").textContent = "Drums";
+  $("drums").textContent = "Batterie";
 }
 function drumMenu() {
   $("drill").hidden = k !== 2;
@@ -178,13 +178,13 @@ function drumMenu() {
     ...Array.from(avail).sort(),
   ]) {
     let b = document.createElement("button");
-    b.textContent = groups[g] || "All kit";
+    b.textContent = groups[g] || "Toute la batterie";
     b.title =
       g === 6
-        ? "Both sticks without pedals"
+        ? "Les deux baguettes sans les pédales"
         : g === 7
-          ? "Kick and hi-hat pedal"
-          : "Hear " + b.textContent.toLowerCase();
+          ? "Grosse caisse et pédale de charleston"
+          : "Écouter : " + b.textContent.toLowerCase();
     b.style.setProperty("--d", palette[g] || "#f1eee5");
     b.classList.toggle("lit", iso === g);
     b.onclick = () => {
@@ -200,12 +200,12 @@ function drumMenu() {
     $("stems").append(b);
   }
   let top = new Set();
-  menu.replaceChildren(new Option("Find a drum passage…", ""));
+  menu.replaceChildren(new Option("Trouver un passage de batterie…", ""));
   for (let [title, score] of [
-    ["Tom runs", (b) => b.toms * 3 + b.p.size * (b.toms > 0)],
-    ["Kick patterns", (b) => b.feet],
-    ["Snare runs", (b) => b.sn],
-    ["Busy bars", (b) => b.n + b.p.size * 1.7],
+    ["Descentes de toms", (b) => b.toms * 3 + b.p.size * (b.toms > 0)],
+    ["Motifs de grosse caisse", (b) => b.feet],
+    ["Roulements de caisse claire", (b) => b.sn],
+    ["Mesures chargées", (b) => b.n + b.p.size * 1.7],
   ]) {
     let group = document.createElement("optgroup");
     group.label = title;
@@ -214,7 +214,7 @@ function drumMenu() {
       top.add(b.i);
       group.append(
         new Option(
-          fmt(b.t) + "  •  Bar " + (b.i + 1) + "  /  " + b.n + " hits",
+          fmt(b.t) + "  •  Mesure " + (b.i + 1) + "  /  " + b.n + " coups",
           b.t,
         ),
       );

@@ -30,7 +30,7 @@ async function setLive(mode) {
   if (mode === live.mode) return;
   if (mode !== "off") {
     if (k > 1)
-      return notifyImport("Pick a guitar or a bass part to play along with.");
+      return notifyImport("Choisis une partie de guitare ou de basse pour jouer avec.");
     if (taping) dropTake();
     if (tapMode) setTap(false);
     notePanelState(false);
@@ -50,8 +50,8 @@ async function setLive(mode) {
   if (mode === "along")
     tell(
       bandMayPlay()
-        ? "Press Play. The band leaves your part to you."
-        : "Press Play. Only a click sounds, so the microphone hears just you.",
+        ? "Appuie sur Lecture. Le groupe te laisse ta partie."
+        : "Appuie sur Lecture. Seul un clic sonne, pour que le micro n’entende que toi.",
     );
 }
 for (const b of $("liveMode").children)
@@ -225,8 +225,8 @@ function playFrame() {
   tell(...noSound);
 }
 const noSound = [
-  "Your guitar is not coming through.",
-  ["Check the input", () => $("mic").click()],
+  "Ta guitare n’arrive pas.",
+  ["Vérifier l’entrée", () => $("mic").click()],
 ];
 // Your pitch, laid over the guide
 function drawYou() {
@@ -331,7 +331,7 @@ function timing(round, late, notes) {
 }
 // What went wrong, in words, and where on the neck that was
 const howMany = (n, thing) =>
-  (["no", "one", "two", "three", "four", "five", "six"][n] || n) +
+  (["zéro", "une", "deux", "trois", "quatre", "cinq", "six"][n] || n) +
   " " +
   thing +
   (n === 1 ? "" : "s");
@@ -340,36 +340,36 @@ function slipOf({ notes }, { strings, by, bend, heard }) {
     tune = part[2],
     at = performance.now(),
     slip = (words, spots = []) => ({ words, spots, at }),
-    place = (f) => (f ? "fret " + fret(f) : "open"),
+    place = (f) => (f ? "frette " + fret(f) : "à vide"),
     writtenFret = (s) => notes.find((n) => n.string === s).e[3];
   if (strings) {
     const wrong = strings.filter((s) => s.heard != null);
     if (wrong.length) {
       const [{ string: s, heard: m }] = wrong;
       return slip(
-        "The " +
+        "La corde de " +
           stringName(s) +
-          " string: " +
+          " : " +
           place(writtenFret(s)) +
-          ", not " +
+          ", pas " +
           place(m - tune[s]),
         wrong.map((o) => ({ s: o.string, f: o.heard - tune[o.string] })),
       );
     }
     const names = strings.map((o) => stringName(o.string));
     return slip(
-      "The " +
-        names.join(" and ") +
-        (names[1] ? " strings do" : " string does") +
-        " not ring",
+      "La corde de " +
+        names.join(" et de ") +
+        (names[1] ? "" : "") +
+        (names[1] ? " ne sonnent pas" : " ne sonne pas"),
       strings.map((o) => ({ s: o.string, f: writtenFret(o.string) })),
     );
   }
   if (by)
     return slip(
-      "All of it is " +
-        howMany(Math.abs(by), "fret") +
-        (by > 0 ? " too high" : " too low"),
+      "Tout est " +
+        howMany(Math.abs(by), "frette") +
+        (by > 0 ? " trop haut" : " trop bas"),
       notes
         .filter((n) => n.e[3] > 0)
         .map((n) => ({ s: n.string, f: n.e[3] + by })),
@@ -377,8 +377,8 @@ function slipOf({ notes }, { strings, by, bend, heard }) {
   if (bend != null)
     return slip(
       bend < 0
-        ? "Bend it further: " + steps(-bend) + " to go"
-        : "Bent " + steps(bend) + " too far",
+        ? "Bende plus loin : encore " + steps(-bend) + ""
+        : "Bendé " + steps(bend) + " de trop",
     );
   if (heard == null) return null;
   const off = heard - midi,
@@ -386,17 +386,17 @@ function slipOf({ notes }, { strings, by, bend, heard }) {
     f = e[3] + whole;
   if (!whole)
     return slip(
-      "The right fret, but " +
+      "La bonne frette, mais " +
         Math.round(Math.abs(off) * 100) +
         " cents " +
-        (off < 0 ? "flat" : "sharp"),
+        (off < 0 ? "trop bas" : "trop haut"),
     );
   if (whole % 12 === 0)
     return slip(
-      "The right note, but an octave too " + (off > 0 ? "high" : "low"),
+      "La bonne note, mais une octave trop " + (off > 0 ? "haut" : "bas"),
     );
   if (notes[0].bend && Math.abs(off - notes[0].bend[1]) < 0.5)
-    return slip("The right pitch, but bend up to it from " + place(e[3]), [
+    return slip("La bonne hauteur, mais bende jusqu’à elle depuis la " + place(e[3]), [
       { s: string, f },
     ]);
   // The same fret on the string beside it
@@ -406,34 +406,34 @@ function slipOf({ notes }, { strings, by, bend, heard }) {
   if (beside != null)
     return slip(
       timed()
-        ? "The " + stringName(string) + " string, not the " + stringName(beside)
-        : "That was the " +
+        ? "La corde de " + stringName(string) + ", pas celle de " + stringName(beside)
+        : "C’était la corde de " +
             stringName(beside) +
-            " string. Go to the " +
+            ". Va sur celle de " +
             stringName(string),
       [{ s: beside, f: e[3] }],
     );
   if (f < 0 || f > 24)
     return slip(
-      "That was " + pitch(Math.round(heard)) + ", not " + pitch(midi),
+      "C’était " + pitch(Math.round(heard)) + ", pas " + pitch(midi),
     );
   // In time it is too late to go anywhere.
   if (timed())
     return slip(
-      "The " +
+      "La corde de " +
         stringName(string) +
-        " string: " +
+        " : " +
         place(e[3]) +
-        ", not " +
+        ", pas " +
         place(f),
       [{ s: string, f }],
     );
   return slip(
-    "That was " +
-      (f ? "fret " + fret(f) : "the open string") +
-      ". Go " +
-      howMany(Math.abs(whole), "fret") +
-      (whole > 0 ? " lower" : " higher"),
+    "C’était " +
+      (f ? "la frette " + fret(f) : "la corde à vide") +
+      ". Va " +
+      howMany(Math.abs(whole), "frette") +
+      (whole > 0 ? " plus bas" : " plus haut"),
     [{ s: string, f }],
   );
 }
@@ -445,7 +445,7 @@ function allOff({ notes }, { heard, by }) {
   if (!off || Math.abs(off) > 3 || offs.length < (live.tuned ? 10 : 3)) return;
   if (offs.some((v) => v !== off)) return;
   live.offs = [];
-  notifyImport(movedBy(off) + ".", false, ["Open the tuner", openTuner]);
+  notifyImport(movedBy(off) + ".", false, ["Ouvrir l’accordeur", openTuner]);
 }
 
 /* The end of a round */
@@ -464,9 +464,9 @@ function roundOver(round) {
     if (judged < Math.min(4, n)) return tell("");
     return tell(
       right === n
-        ? "Every note at the first try! Now in time?"
-        : Math.floor(right) + " of " + judged + " at the first try.",
-      ["Play along", () => setLive("along")],
+        ? "Toutes les notes du premier coup ! Et en rythme ?"
+        : Math.floor(right) + " sur " + judged + " du premier coup.",
+      ["Joue avec", () => setLive("along")],
     );
   }
   if (live.mode !== "along") return;
@@ -474,17 +474,17 @@ function roundOver(round) {
   const weak = weakest(round);
   tell(
     [
-      share === 1 ? "Every note!" : percent(share) + " right.",
+      share === 1 ? "Toutes les notes !" : percent(share) + " juste.",
       round.better &&
         (round.speed > 0.99
-          ? "Learned!"
-          : "Clean at " + percent(round.speed) + " speed."),
+          ? "Appris !"
+          : "Propre à " + percent(round.speed) + " de la vitesse."),
       evenness(round),
-      weak && "Weakest: " + weak.name + ".",
+      weak && "Le plus faible : " + weak.name + ".",
     ]
       .filter(Boolean)
       .join(" "),
-    weak && ["Loop that", () => loopSpot(weak)],
+    weak && ["Boucler ça", () => loopSpot(weak)],
   );
 }
 function evenness({ lates }) {
@@ -492,11 +492,11 @@ function evenness({ lates }) {
   const usual = midOf(lates),
     wide = midOf(lates.map((v) => Math.abs(v - usual)));
   return tested() && Math.abs(usual) > 0.025
-    ? "Mostly " + (usual < 0 ? "early." : "late.")
+    ? "Surtout " + (usual < 0 ? "en avance." : "en retard.")
     : wide < 0.018
-      ? "Right on the beat."
+      ? "Pile sur le temps."
       : wide > 0.045
-        ? "Uneven in time."
+        ? "Rythme irrégulier."
         : "";
 }
 // The group of notes that went worst, if one was bad
@@ -541,11 +541,11 @@ function showLive() {
         ? slip.words
         : "";
   hearAct = waiting()
-    ? ["Hear it", hearDue]
+    ? ["L’entendre", hearDue]
     : bandMayPlay()
-      ? ["Guide " + (live.guide ? "on" : "off"), hearGuide]
+      ? ["Modèle " + (live.guide ? "activé" : "coupé"), hearGuide]
       : [
-          layout ? "Headphones" : "I wear headphones",
+          layout ? "Casque" : "Je porte un casque",
           () => $("phones").click(),
         ];
   const key = [
@@ -563,7 +563,7 @@ function showLive() {
       ? percent(share)
       : "–";
   $("liveScore").style.color = share === share ? gradeColor(share) : "";
-  $("liveStreak").textContent = streak > 2 ? streak + " in a row" : "";
+  $("liveStreak").textContent = streak > 2 ? streak + " de suite" : "";
   $("liveSays").textContent =
     news || live.words || (waiting() && due ? nowWords() : "");
   $("liveSays").classList.toggle("bad", !!news);
@@ -599,8 +599,8 @@ function drawMeter() {
   g.fillRect(4, y - 0.5, w - 8, 1);
   g.fillStyle = "#ffffff66";
   g.fillRect(w / 2 - 0.5, y - 9, 1, 18);
-  say(g, "early", 5, 7, "#a4978a", face(12, 600), "left");
-  say(g, "late", w - 5, 7, "#a4978a", face(12, 600), "right");
+  say(g, "en avance", 5, 7, "#a4978a", face(12, 600), "left");
+  say(g, "en retard", w - 5, 7, "#a4978a", face(12, 600), "right");
   live.ticks.forEach((off, i, all) => {
     g.globalAlpha = 0.15 + 0.85 * ((i + 1) / all.length) ** 2;
     g.fillStyle = Math.abs(off) < LOOSE ? "#5fe3c4" : "#ffb55a";

@@ -110,7 +110,7 @@ function trace(e) {
 const midiOf = (e) => (k < 2 ? part[2][e[2]] + Math.max(0, e[3]) : e[2]);
 const drumRow = (m) =>
   [0, 1, 6, 6, 8, 7, 5, 4, 3, 9, 2, 8, 8, 8, 7, 7, 0][piece(m)];
-const DRUM_ROWS = "Kick,Snare,Floor,Tom 3,Tom 2,Tom 1,Hat,Ride,Crash,Aux".split(
+const DRUM_ROWS = "Grosse caisse,Caisse claire,Tom basse,Tom 3,Tom 2,Tom 1,Charleston,Ride,Crash,Aux".split(
   ",",
 );
 // Only the drums this part plays get a lane.
@@ -125,7 +125,7 @@ function drumLanes() {
   }
   return lanesOf.get(part);
 }
-const BANDS = ["Sub", "Low", "Body", "Mid", "High", "Air"];
+const BANDS = ["Sub", "Grave", "Corps", "Médium", "Aigu", "Air"];
 
 function drawDisplay() {
   if (!sheet.clientWidth) return;
@@ -642,7 +642,7 @@ sheet.onpointerup = (e) => {
       const passage = [a, b, ix(song.bars, a + 1), ix(song.bars, b - 2)],
         [beatA, beatB] = [a, b].map(beatName);
       if (song.bars[passage[2]][0] !== a || barEnd(passage[3]) !== b)
-        passage.name = ["A–B", beatA + " to " + beatB];
+        passage.name = ["A–B", beatA + " à " + beatB];
       loopRange = passage;
       repeat = true;
       seek(a);

@@ -1,3 +1,4 @@
+import { concertPitch } from "./concert.mjs";
 // Compares a recorded take with the chart and says what to work on.
 import { trackPitch, vibrato } from "./pitch.mjs";
 import { noteName } from "./phrases.mjs";
@@ -67,7 +68,7 @@ function chordPower(pcm, rate, at, long) {
   const power = new Float32Array(12);
   // A few exact frequencies are cheaper than a transform of everything.
   for (let m = 38; m < 86; m++) {
-    const w = (2 * Math.PI * 440 * 2 ** ((m - 69) / 12)) / rate,
+    const w = (2 * Math.PI * concertPitch() * 2 ** ((m - 69) / 12)) / rate,
       k = 2 * Math.cos(w);
     let a = 0,
       b = 0;
@@ -235,45 +236,45 @@ export function tips(notes, push) {
           : 0;
         add(
           Math.abs(off) * 1.5,
-          (off < 0 ? "Raise the bend by " : "Ease the bend back by ") +
+          (off < 0 ? "Monte le bend de " : "Relâche le bend de ") +
             cents(off) +
             (Math.abs(mm) >= 0.8
-              ? ", about " +
+              ? ", environ " +
                 Math.abs(mm).toFixed(Math.abs(mm) < 2 ? 1 : 0) +
                 " mm " +
-                (off < 0 ? "further" : "less")
+                (off < 0 ? "de plus" : "de moins")
               : ""),
         );
       } else if (r.bend.slow > 0.09)
         add(
           35,
-          "Reach the top of the bend " +
+          "Atteins le haut du bend " +
             Math.round(r.bend.slow * 1000) +
-            " ms sooner",
+            " ms plus tôt",
         );
     }
     if (r.vib) {
       const { rate, depth } = r.vib;
-      if (depth < 12) add(42, "Add vibrato: the note barely moves");
+      if (depth < 12) add(42, "Ajoute du vibrato : la note bouge à peine");
       else {
         if (rate < 4)
           add(
             40,
-            "Speed up your vibrato from " +
+            "Accélère ton vibrato de " +
               rate.toFixed(1) +
-              " to about 5.5 Hz",
+              " à environ 5,5 Hz",
           );
         if (rate > 8)
           add(
             30,
-            "Slow your vibrato from " + rate.toFixed(1) + " to about 5.5 Hz",
+            "Ralentis ton vibrato de " + rate.toFixed(1) + " à environ 5,5 Hz",
           );
         if (depth > 62)
           add(
             depth * 0.7,
-            "Narrow your vibrato from ±" +
+            "Réduis ton vibrato de ±" +
               Math.round(depth) +
-              " to about ±40 cents",
+              " à environ ±40 cents",
           );
       }
     }
@@ -282,21 +283,21 @@ export function tips(notes, push) {
       continue;
     }
     if (n.chord) {
-      if (r.pitch < 0.75) add(45, "Let every string of the chord ring");
+      if (r.pitch < 0.75) add(45, "Laisse sonner chaque corde de l’accord");
     } else if (!n.top && Math.abs(r.off ?? 0) > 22 && Math.abs(r.off) < 90)
       add(
         Math.abs(r.off),
         r.off > 0
-          ? "Press lighter: it sounds " + cents(r.off) + " sharp"
-          : "Check the tuning: it sounds " + cents(r.off) + " flat",
+          ? "Appuie moins fort : ça sonne " + cents(r.off) + " trop haut"
+          : "Vérifie l’accordage : ça sonne " + cents(r.off) + " trop bas",
       );
     if (Math.abs(r.late ?? 0) > 0.05)
       add(
         Math.abs(r.late) * 500,
-        (r.late > 0 ? "Come in " : "Wait ") +
+        (r.late > 0 ? "Entre " : "Attends ") +
           Math.round(Math.abs(r.late) * 1000) +
           " ms " +
-          (r.late > 0 ? "sooner" : "longer"),
+          (r.late > 0 ? "plus tôt" : "plus longtemps"),
       );
   }
   const missed = list.filter(([, t]) => t === "miss").length,
@@ -306,9 +307,9 @@ export function tips(notes, push) {
     const [{ note, wrong: off }] = wrong;
     out.push([
       70 + wrong.length * 12,
-      (wrong.length > 1 ? wrong.length + " wrong notes: " : "You played ") +
+      (wrong.length > 1 ? wrong.length + " fausses notes : " : "Tu as joué ") +
         noteName(note.midi + off) +
-        " instead of " +
+        " au lieu de " +
         noteName(note.midi),
     ]);
   }
@@ -317,9 +318,9 @@ export function tips(notes, push) {
       60 + missed * 12,
       missed === notes.length
         ? notes.length > 1
-          ? "None of these notes came through"
-          : "This note did not come through"
-        : missed + (missed > 1 ? " notes" : " note") + " did not come through",
+          ? "Aucune de ces notes n’est passée"
+          : "Cette note n’est pas passée"
+        : missed + (missed > 1 ? " notes ne sont pas passées" : " note n’est pas passée"),
     ]);
   out.sort((a, b) => b[0] - a[0]);
   return [...new Set(out.map(([, t]) => t))];
