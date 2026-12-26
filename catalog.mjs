@@ -25,6 +25,22 @@ export const examples = [
   "examples/Scarborough Fair.txt",
   "examples/Amazing Grace.txt",
   "examples/Ode a la joie.txt",
+  "examples/Riffs Drop D.txt",
+  "examples/Palm-mute gallop.txt",
+  "examples/Gamme pentatonique rock.txt",
+  "examples/Étude shred alterné.txt",
+  "examples/Asturias (Albéniz).txt",
+  "examples/Capricho Árabe (Tárrega).txt",
+  "examples/Étude en si mineur (Fernando Sor).txt",
+  "examples/Sonate au clair de lune (Beethoven).txt",
+  "examples/Travis picking.txt",
+  "examples/Arpèges mineurs.txt",
+  "examples/Blues acoustique.txt",
+  "examples/Valse acoustique.txt",
+  "examples/Whiskey in the Jar.txt",
+  "examples/Danny Boy.txt",
+  "examples/Drunken Sailor.txt",
+  "examples/Foggy Dew.txt",
 ]);
 
 export function collect(inputs) {

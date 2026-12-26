@@ -50,7 +50,7 @@ try {
       await page.screenshot({ path: process.env.CAPTURE + "/" + s + ".png" });
     }
   };
-  assert.equal(await page.locator("#songs option").count(), 17);
+  assert.equal(await page.locator("#songs option").count(), 33);
   await click("songsBtn");
   await click("agent");
   assert.match(
