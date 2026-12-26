@@ -70,7 +70,7 @@ export function tunings(strings) {
       [0, -1, -2, ...(six ? [-3, -4] : [])].map((by) => moved(base, by)),
     ],
     ["Drop", (six ? [0, -1, -2, -3] : [0]).map(drop)],
-    ["Open et autres", six ? OPEN.map(([, t]) => t) : []],
+    ["Ouverts et autres", six ? OPEN.map(([, t]) => t) : []],
   ].filter(([, list]) => list.length);
 }
 

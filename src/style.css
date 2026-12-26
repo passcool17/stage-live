@@ -1079,7 +1079,9 @@ header {
 }
 #coach b {
   display: inline-block;
-  width: 3em;
+  width: auto;
+  min-width: max-content;
+  margin-right: 0.55em;
   color: var(--hot);
 }
 #coach p + p,

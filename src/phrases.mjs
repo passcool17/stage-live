@@ -159,7 +159,7 @@ export function namePhrase(list) {
     );
     return bits[0] + ", " + at;
   }
-  const text = bits.slice(0, 2).join(" & ");
+  const text = bits.slice(0, 2).join(" et ");
   return (
     text[0].toUpperCase() + text.slice(1) + (bits.length < 2 ? ", " + at : "")
   );

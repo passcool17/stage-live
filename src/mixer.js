@@ -55,13 +55,13 @@ function buildMixer() {
       slider = document.createElement("input"),
       amount = document.createElement("button");
     text.htmlFor = slider.id = "level" + j;
-    text.textContent = label;
+    text.textContent = partLabel(label);
     slider.type = "range";
     slider.min = 0;
     slider.max = 200;
     slider.step = 1;
     slider.oninput = () => setLevel(j, +slider.value);
-    amount.title = "Remettre " + label + " à 100 %";
+    amount.title = "Remettre " + partLabel(label) + " à 100 %";
     amount.setAttribute("aria-label", amount.title);
     amount.onclick = () => setLevel(j, 100);
     row.append(text, slider, amount);
@@ -84,8 +84,8 @@ function updateMixer() {
   if (key === mixerState) return;
   mixerState = key;
   $("quickWrap").hidden = mode === 2 || !$("panel").hidden;
-  $("quick").setAttribute("aria-label", "Volume : " + part[0]);
-  $("quickWrap").title = "Volume : " + part[0];
+  $("quick").setAttribute("aria-label", "Volume : " + partLabel(part[0]));
+  $("quickWrap").title = "Volume : " + partLabel(part[0]);
   $("quickWrap").style.setProperty("--color", colors[k]);
   $("faders").hidden = $("resetLevels").hidden = mode === 2;
   $("mixHint").textContent =
@@ -93,7 +93,7 @@ function updateMixer() {
       ? "Les enregistrements locaux ont une seule piste audio mixée. Choisis Simulation pour régler chaque volume."
       : solo || mode === 1
         ? "Seulement " +
-          part[0] +
+          partLabel(part[0]) +
           " joue. Les autres niveaux s’appliquent au retour du groupe."
         : "100 % est le niveau d’origine. Touche un pourcentage pour le remettre.";
   levelUI.forEach(({ row }, j) => {

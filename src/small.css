@@ -1481,3 +1481,65 @@
   line-height: 1.15;
   white-space: normal;
 }
+
+
+/* QA fixes: tuning sheet toolbar, exercise title, touch targets */
+#phraseList > .field {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+#phraseList > .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  font-size: 16px;
+  text-overflow: clip;
+}
+#phraseList #tuneRef {
+  grid-column: 2;
+  grid-row: 1;
+}
+#phraseList #pitchToggle {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  gap: 8px;
+}
+#phraseList #pitchToggle button {
+  flex: 1;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 16px;
+}
+#library .row button,
+#openScore {
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  #phraseBtn {
+    height: auto;
+    min-height: var(--bar);
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  #phraseBtn span {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.12;
+    font-size: 14px;
+  }
+  #coach p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  #liveMode button,
+  #openScore {
+    min-height: 44px;
+  }
+}

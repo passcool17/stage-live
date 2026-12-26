@@ -1,3 +1,25 @@
+// Part names written in English on the built-in songs, shown in French.
+const PART_FR = {
+  "lead guitar": "Guitare lead",
+  lead: "Lead",
+  rhythm: "Rythmique",
+  "rhythm guitar": "Guitare rythmique",
+  "finger bass": "Basse aux doigts",
+  bass: "Basse",
+  drums: "Batterie",
+  acoustic: "Acoustique",
+  "clean guitar": "Guitare claire",
+  guitar: "Guitare",
+};
+function partLabel(name) {
+  const key = String(name || "").trim().toLowerCase();
+  if (PART_FR[key]) return PART_FR[key];
+  return String(name || "").replace(
+    /\b(Lead guitar|Finger bass|Rhythm guitar|Clean guitar|Rhythm|Drums|Acoustic|Bass)\b/gi,
+    (m) => PART_FR[m.toLowerCase()] || m,
+  );
+}
+
 const $ = (s) => document.getElementById(s),
   clamp = (x, l, h) => Math.min(h, Math.max(l, x)),
   mix = (a, b, t) => a + (b - a) * t,
@@ -891,7 +913,8 @@ function load(i, told = false) {
   $("follow").replaceChildren(new Option("Auto · tout le groupe", -1));
   $("mix").replaceChildren();
   queue = [];
-  channels.forEach(([name, type, notes, events], j) => {
+  channels.forEach(([raw, type, notes, events], j) => {
+    const name = partLabel(raw);
     $("follow").add(new Option(name, j));
     let b = document.createElement("button");
     b.textContent = name;

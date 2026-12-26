@@ -162,6 +162,9 @@ function tuneListen() {
 
 /* The strings as keys, thickest first */
 const pegLetter = (i, tune = tuneTo) => letter(tune[i], inFlats(tune));
+const SOLFEGE = { C: "Do", D: "Ré", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+const solfege = (name) =>
+  name.replace(/[A-G]/, (n) => SOLFEGE[n]).replace("♯", " dièse").replace("♭", " bémol");
 function listStrings() {
   const n = tuneTo.length;
   $("pegs").replaceChildren(
@@ -302,7 +305,7 @@ function showTuner() {
           : (cents > 0 ? "+" : cents < 0 ? "−" : "") +
             Math.abs(Math.round(cents))
         : tuneFrom[i] !== tuneTo[i]
-          ? "from " + pegLetter(i, tuneFrom)
+          ? "depuis " + solfege(pegLetter(i, tuneFrom))
           : "";
   });
 }
@@ -692,7 +695,7 @@ function listTunings() {
       list.append(
         row(
           wants(p),
-          tuneTitle(wants(p), p[4]) + " · " + parts.slice(0, 3).join(", "),
+          tuneTitle(wants(p), p[4]) + " · " + parts.slice(0, 3).map(partLabel).join(", "),
           spell(wants(p)),
           guitarOf(p),
         ),

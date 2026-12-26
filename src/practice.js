@@ -305,7 +305,7 @@ function moveWords(frame) {
       ring = notes.length - dead;
     line = ring
       ? (ring > 1 ? ring + " cordes : " : "Une corde : ") +
-        [...held, open && open + " à vide", dead && dead + " étouffée" + (dead > 1 ? "s" : "")]
+        [...held, open && (open > 1 ? open + " cordes à vide" : "1 corde à vide"), dead && dead + " étouffée" + (dead > 1 ? "s" : "")]
           .filter(Boolean)
           .join(", ") +
         (notes.some((e) => e[4] < 0) ? ", palm mute" : "")

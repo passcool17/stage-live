@@ -115,7 +115,7 @@ function fitLine(line) {
   const words = (line.lastElementChild ?? line).lastChild,
     wide = () => line.clientWidth / line.scrollWidth,
     high = () => line.clientHeight / line.scrollHeight;
-  for (const extra of [/ \([^)]*\)/g, /(?<=[↓↑])\s\w+/g, /, about .*? mm \w+/])
+  for (const extra of [/ \([^)]*\)/g, /(?<=[↓↑])\s(?:down|up)\b/g, /, about .*? mm \w+/])
     if (Math.min(wide(), high()) < 0.85 && words?.data)
       words.data = words.data.replace(extra, "");
   if (wide() < 1)
