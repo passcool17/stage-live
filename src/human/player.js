@@ -65,13 +65,13 @@ export class Player {
         alphaTest: 0.35,
         roughness: 0.6,
         side: THREE.DoubleSide,
-        color: 0xb9a596,
+        color: 0xf0dcc8,
       }),
       brow: new S({
         map: brow,
         transparent: true,
         roughness: 0.8,
-        color: 0x8a7060,
+        color: 0xc4a07a,
         depthWrite: false,
       }),
       lash: new S({

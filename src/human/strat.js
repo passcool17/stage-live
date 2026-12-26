@@ -182,8 +182,8 @@ const headFace = () => {
   t.offset.set(-HEAD_X / HEAD_W, -HEAD_Y / HEAD_H);
   return t;
 };
-// The blue under stage lights, and what gives the same blue on the bench
-const PAINT = [0x06466f, 0x0d66a0];
+// Fiesta Red under stage lights, and what gives the same red on the bench
+const PAINT = [0x9e1b1e, 0xd12c26];
 function looks() {
   const P = THREE.MeshPhysicalMaterial,
     S = THREE.MeshStandardMaterial,
