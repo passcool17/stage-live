@@ -279,7 +279,8 @@ function playerNotes(start, end) {
     if (e[5]?.b || e[5]?.w || e[5]?.s || e[5]?.v || jam) {
       let small = document.createElement("small");
       small.textContent =
-        (amount >= 0 ? "+" : "") + amount.toFixed(2) + " semitones";
+        (amount >= 0 ? "+" : "") + amount.toFixed(2).replace(".", ",") +
+        (Math.abs(amount) > 1 ? " demi-tons" : " demi-ton");
       badge.append(small);
     }
   } else if (k === 2) {

@@ -132,15 +132,15 @@ export function namePhrase(list) {
   if (most(f.trems)) return "Trémolo au médiator, " + at;
   if (most(f.harms)) return "Harmoniques";
   if (most(f.chords)) {
-    const kind = f.fifths > f.chords * 0.6 ? "Power chords" : "Accords";
-    if (some(f.mutes)) return kind + " avec palm mutes";
+    const kind = f.fifths > f.chords * 0.6 ? "Accords de puissance" : "Accords";
+    if (some(f.mutes)) return kind + " avec palm mute";
     if (some(f.dead)) return kind + " avec grattés étouffés";
     return kind + ", " + at;
   }
   if (some(f.chords) && f.chords + f.mutes > f.n * 0.6)
     return "Riff d’accords et de palm mute";
   if (most(f.mutes)) return "Riff en palm mute, " + at;
-  if (some(f.chords)) return "Accords et fills, " + at;
+  if (some(f.chords)) return "Accords et passages, " + at;
   const fast = f.gap < 135,
     bits = [];
   if (f.bends >= 4 || (f.bends > 1 && most(f.bends)))
@@ -368,7 +368,7 @@ export function nameGroup(list) {
     return (a.fx.v ? "Vibrato " : "Tenu ") + noteName(a.top.midi);
   }
   const twin = f.n === 2 ? "Double " : "";
-  if (f.chords > f.n / 2) return f.n + " chords";
+  if (f.chords > f.n / 2) return f.n + " accords";
   if (f.bends > 1) return f.bends + " bends";
   if (f.pulls > 1) return twin ? "Doubles pull-offs" : "Pull-offs";
   if (f.hams > 1) return twin ? "Doubles hammer-ons" : "Hammer-ons";

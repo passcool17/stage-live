@@ -78,7 +78,7 @@ function pickTexture(when, env, kind, muted, soft, up, t) {
 }
 $("feel").onclick = () => {
   detailed = !detailed;
-  $("feel").textContent = detailed ? "Live tone" : "Classic tone";
+  $("feel").textContent = detailed ? "Son live" : "Son classique";
   $("feel").classList.toggle("on", detailed);
   $("feel").setAttribute("aria-pressed", String(detailed));
   dirty = true;

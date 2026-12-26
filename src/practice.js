@@ -232,7 +232,9 @@ const steps = (semis) =>
     2: "un ton",
     3: "un ton et demi",
     4: "deux tons",
-  })[Math.round(semis * 2) / 2] || +semis.toFixed(1) + " semitones";
+  })[Math.round(semis * 2) / 2] ||
+  String(+semis.toFixed(1)).replace(".", ",") +
+    (Math.abs(semis) > 1 ? " demi-tons" : " demi-ton");
 function noteWords(e) {
   const f = e[5] || {},
     who =

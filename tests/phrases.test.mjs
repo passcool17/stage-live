@@ -52,7 +52,7 @@ test("a phrase is named after what is played", () => {
   assert.match(names(tab("-7b9---7---5---7-"))[0], /^Bend d’ouverture/);
   assert.match(names(tab("-5h7-5h7-5h7-5h7-"))[0], /^Hammer-ons/);
   assert.match(names(tab("-9---7---5---2---"))[0], /descent/i);
-  assert.match(names(tab("-5---5---5---5---", "-5---5---5---5---"))[0], /hord/);
+  assert.match(names(tab("-5---5---5---5---", "-5---5---5---5---"))[0], /Accords de puissance/);
 });
 
 test("a take is scored in groups that keep every note once", () => {
